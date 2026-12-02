@@ -4,7 +4,7 @@ Date: 2026-11-21
 
 The 32K ROM cartridge, built: the bare PCB, its parts and sockets, and its shell and screw.  The machine's cartridge: it holds the released 32K ROM.
 
-10 lines, 6 parts on the schematic.  Cost: **$39.67** for one assembly at these quantities.  6 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_CART_32K.csv](BOM_CART_32K.csv).  The other BOMs are listed in [BOM.md](BOM.md).
+11 lines, 6 parts on the schematic.  Cost: **$39.72** for one assembly at these quantities.  7 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_CART_32K.csv](BOM_CART_32K.csv).  The other BOMs are listed in [BOM.md](BOM.md).
 
 | Qty | References | Part number | Manufacturer | Description | Value | Unit $ | Total $ | Price from | Notes |
 |--:|---|---|---|---|---|--:|--:|---|---|
@@ -16,5 +16,6 @@ The 32K ROM cartridge, built: the bare PCB, its parts and sockets, and its shell
 | 1 | U1 | ED241DT | On Shore | IC socket, DIP-24 0.3" |  | 0.40 | 0.40 | est.: On Shore ED241DT | Not on the schematic. |
 | 1 | U3 | ED281DT | On Shore | IC socket, DIP-28 0.3" |  | 0.45 | 0.45 | est.: On Shore ED281DT | Not on the schematic. |
 | 1 | U2 | ED28DT | On Shore | IC socket, DIP-28 0.6" |  | 0.45 | 0.45 | est.: On Shore ED28DT | Not on the schematic. |
-| 1 |  |  |  | Cartridge shell, 32K height (front and back halves) |  | 3.50 | 3.50 | est.: 3D print or moulding, not quoted | Not on the schematic.  Not designed yet: two halves round the card and J8's body, 44 x 19.25 mm outside (EXPANSION.md "Shell keepouts"); one design takes either card, only its height differs |
-| 1 |  |  |  | M3 x 6 pan head screw (card to shell at H1) |  | 0.10 | 0.10 | est.: any M3 x 6 machine screw | Not on the schematic. |
+| 1 |  |  |  | Cartridge shell, 32K height (front sleeve and back plate, case/cart_shell_*.stl) |  | 3.50 | 3.50 | est.: 3D print, not quoted | Not on the schematic.  45.6 x 20.85 mm outside, fills J8's opening in the case's top (CASE.md, "Cartridge shell"); src/scripts/gen_cart_shell.py |
+| 1 |  |  |  | M3 x 8 button head screw (down through the shell's cap) |  | 0.10 | 0.10 | est.: any M3 x 8 machine screw | Not on the schematic. |
+| 1 |  |  |  | M3 hex nut, ISO 4032 (in the back plate's block) |  | 0.05 | 0.05 | est.: any M3 nut | Not on the schematic. |

@@ -520,8 +520,10 @@ air and a 2 mm wall each end, and the keepout 1 mm more.
 
 | Slot | Shell outside | Keepout (courtyard) | From the footprint origin |
 |---|---|---|---|
-| J8 cartridge | 44 x 19.25 mm | 46 x 21.25 mm | x -6.5 to 39.5, y -7.25 (side B) to 14 (side A) |
+| J8 cartridge | 45.6 x 20.85 mm | 46 x 21.25 mm | x -6.5 to 39.5, y -7.25 (side B) to 14 (side A) |
 | J9-J12 card | 78.6 x 24.2 mm | 79 x 24.6 mm | x -15.37 to 63.63, y -7.25 (side B) to 17.35 (side A) |
+
+The cartridge's shell is drawn and fills its opening the same way (CASE.md, "Cartridge shell").
 
 **An expansion card's shell fills its opening.**  The opening for a slot
 in the case's top is the slot's keepout, so a card's shell is the keepout
