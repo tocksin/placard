@@ -569,9 +569,11 @@ theirs. It is 73.6 mm long and stands 1 mm above the main board.
 The screw clamps the card between the two bosses and holds the halves
 together, and the two hooks hold the top end shut. A hook's catching face
 slopes 45 degrees, because a level one would need supports. The screw
-keeps the halves from sliding, so the slope can't work loose. The front
-has no sticker recess: its face lies on the bed, where a recess would need
-a bridged ceiling. The face is flat, so a sticker goes straight on.
+keeps the halves from sliding, so the slope can't work loose. A groove
+1 mm wide and 0.4 mm deep outlines a 36 x 36 mm area for a sticker on the
+front's face, above the screw and above the case's top. It is a groove
+and not a full indent because the face lies on the bed, where an indent
+would need a bridged ceiling; the groove's ceiling is a 1 mm bridge.
 
 The card is held at H1, along both side edges and along its top edge.
 The longest stretch of edge between two held points is 34 mm.
@@ -595,9 +597,9 @@ is thinner than 1.2 mm.
 | Fit: neither half cuts into the card, its chips, sockets, capacitors and leads, the slot, the screw, the nut or the other half | Pass |
 | Fit: the front, hooked on and swinging shut from 20 degrees, clears the back with the card on it | Pass (at 16 and 20 degrees it sits 0.4 mm out on the hooks) |
 | Watertight, bed size | 2 of 2 files |
-| Overhangs and islands (`case_print_check.py`) | Back: none. Front: only the head recess's helper layers at 1.8, 2.0 and 2.2 mm, which are bridges up to 7.2 mm long |
+| Overhangs and islands (`case_print_check.py`) | Back: none. Front: the sticker groove's ceiling at 0.4 mm, a bridge 1 mm long, and the head recess's helper layers at 1.8, 2.0 and 2.2 mm, which are bridges up to 7.2 mm long |
 | Fastener (`fdm_fastener_check.py`, `case/checks/cart_shell_front_fasteners.json`) | Head recess and tool path clear |
-| Slivers (`fdm_sliver_check.py`) | Front: none. Back: two spots of about 0.6 mm2 at the hooks' roots, which is the room the front's top wall swings through |
+| Slivers (`fdm_sliver_check.py`) | Front: only the sticker groove, which is meant to be 1 mm wide. Back: two spots of about 0.6 mm2 at the hooks' roots, which is the room the front's top wall swings through |
 
 The shell has not been printed yet, so the hooks' fit is from the model
 only. The seated height of the card in J8 is taken as 3 mm from the board
