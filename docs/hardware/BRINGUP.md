@@ -1,6 +1,6 @@
 # Bring-up: build order and a test for each chip
 
-Date: 2026-11-17
+Date: 2026-12-02
 
 This is the order to put the chips in, with a quick test after each one.
 Every test needs only a multimeter with DC volts and a frequency counter
@@ -74,8 +74,11 @@ fits it, just before it goes in, not all at the start.  So a chip always
 carries the equations current when it is fitted, and a fault found in one
 step is fixed in the source before the later chips are made.  You need a
 programmer that handles the ATF22V10C (every PLD is an ATF22V10C-7PX) and
-the AT28C256 EEPROM.  Each PLD's JED file is the one WinCUPL makes from
-its `.pld` file in `src/pld`; each step names the file and its revision.
+the AT28C256 EEPROM.  Each PLD's JED file is ready in `src/pld/jed`
+under the name of its `.pld` file in `src/pld` (nothing to compile; see
+[src/pld/jed](../../src/pld/jed/README.md)); each step names the file
+and its revision.  [PLD_PROGRAMMER.md](PLD_PROGRAMMER.md) has one way to
+program them.
 For every chip:
 
 1. Program it.
