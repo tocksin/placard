@@ -542,6 +542,78 @@ take a wall out, press each of its spring fingers down from under the
 floor (a fingertip or a flat screwdriver in the slit end) while pulling
 the wall outward.
 
+## Cartridge shell
+
+The 32K ROM cartridge has a printed shell of two pieces, held by one
+M3 x 8 button head screw and one M3 nut
+(`src/scripts/gen_cart_shell.py`, CadQuery; `case/cart_shell_front` and
+`case/cart_shell_back`, `.stl` for printing and `.step`). It is made for
+the Bambu Lab A1, in one color, without supports. Its outside is J8's
+shell keepout less 0.2 mm all round, 45.6 x 20.85 mm, so it fills the
+cartridge opening in the case's top, as the expansion cards' shells fill
+theirs. It is 78.8 mm long and stands 1 mm above the main board.
+
+![The cartridge shell](cart_shell_views.png)
+
+- **Front**: a sleeve. It has the parts-side face, both side walls and a
+  solid cap across the top end. The face has a recess for a sticker,
+  36 x 39.7 mm and 0.4 mm deep, above the case's top. Each side wall has a
+  sloped groove for the back plate and a rib that holds the card's edge.
+- **Back**: a flat plate with sloped long edges that slide in the front's
+  grooves. It carries two ribs the card rests on, a boss with a 2.9 mm peg
+  that goes through the card's hole H1, and a block above the card's top
+  edge with a slot for the nut.
+
+The card is held along both side edges for its whole length, between the
+back's ribs and the front's ribs, and by the peg and the top rib. The
+front's ribs stop 4.6 mm above the card, below the chips' bodies.
+
+### Print orientation
+
+| Piece | Size on the bed (mm) | Orientation | Supports |
+|---|---|---|---|
+| `cart_shell_front` | 45.6 x 20.9 x 78.8 | Standing on its cap, open end up | None |
+| `cart_shell_back` | 42.8 x 75.2 x 12.1 | Flat, outside face down | None |
+
+The front stands up so that the sticker recess is on an upright face. On
+the bed face it would need a bridged ceiling. The recess's two level edges
+slope 39 degrees. The screw's head recess is on the front's bed face, so
+it has a slot layer and a square layer under the round hole. The back's
+edges lean out 37 degrees, and its screw hole lies sideways with a pointed
+top. No brim is needed. Print the front's ribs and the back's peg at normal
+speed; nothing is thinner than 1.2 mm.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Fit: neither piece cuts into the card, its chips, sockets, capacitors and leads, the slot, the screw, the nut or the other piece | Pass |
+| Fit: the front, 1 to 70 mm out on its way on, clears the back with the card on it | Pass |
+| Watertight, bed size | 2 of 2 files |
+| Overhangs and islands (`case_print_check.py`) | Back: none. Front: only the head recess's helper layers at 2.0, 2.2 and 2.4 mm, which are bridges up to 7.2 mm long |
+| Fastener (`fdm_fastener_check.py`, `case/checks/cart_shell_front_fasteners.json`) | Head recess and tool path clear |
+| Slivers (`fdm_sliver_check.py`) | No gap under 1 mm in either file |
+
+The shell has not been printed yet, so the sliding fit (0.2 mm each side)
+and the peg's fit are from the model only. The seated height of the card
+in J8 is taken as 3 mm from the board to the finger edge.
+
+### Putting it together
+
+1. Lay the back on the table, outside face down. Drop the M3 nut into the
+   slot in its block.
+2. Lay the card on it, solder side down, with hole H1 over the peg.
+3. Slide the front on from the top end, flat on the table, until its cap
+   meets the block.
+4. Put the M3 x 8 screw down through the cap into the nut.
+
+The only loose part is the nut. Its slot holds it while the back lies
+flat, and the screw holds it after that. To change a chip, take the screw
+out and slide the front off.
+
+`python3 src/scripts/gen_cart_shell.py --64k` writes the same shell for
+the 64K card, 36.2 mm taller.
+
 ## Getting a quote
 
 `case/quote/` (zipped as `case/quote.zip`) is the package to send to a sheet

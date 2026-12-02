@@ -4,7 +4,7 @@ Date: 2026-11-21
 
 The 64K ROM cartridge, built: the bare PCB, its parts and sockets, and its shell and screw.  Not released (the machine ships with the 32K cartridge); kept for a 64K development ROM.
 
-10 lines, 10 parts on the schematic.  Cost: **$69.62** for one assembly at these quantities.  6 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_CART_64K.csv](BOM_CART_64K.csv).  The other BOMs are listed in [BOM.md](BOM.md).
+11 lines, 10 parts on the schematic.  Cost: **$69.67** for one assembly at these quantities.  7 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_CART_64K.csv](BOM_CART_64K.csv).  The other BOMs are listed in [BOM.md](BOM.md).
 
 | Qty | References | Part number | Manufacturer | Description | Value | Unit $ | Total $ | Price from | Notes |
 |--:|---|---|---|---|---|--:|--:|---|---|
@@ -16,5 +16,6 @@ The 64K ROM cartridge, built: the bare PCB, its parts and sockets, and its shell
 | 1 | U1 | ED241DT | On Shore | IC socket, DIP-24 0.3" |  | 0.40 | 0.40 | est.: On Shore ED241DT | Not on the schematic. |
 | 2 | U4, U5 | ED281DT | On Shore | IC socket, DIP-28 0.3" |  | 0.45 | 0.90 | est.: On Shore ED281DT | Not on the schematic. |
 | 2 | U2, U3 | ED28DT | On Shore | IC socket, DIP-28 0.6" |  | 0.45 | 0.90 | est.: On Shore ED28DT | Not on the schematic. |
-| 1 |  |  |  | Cartridge shell, 64K height (front and back halves) |  | 4.00 | 4.00 | est.: 3D print or moulding, not quoted | Not on the schematic.  Not designed yet: two halves round the card and J8's body, 44 x 19.25 mm outside (EXPANSION.md "Shell keepouts"); one design takes either card, only its height differs |
-| 1 |  |  |  | M3 x 6 pan head screw (card to shell at H1) |  | 0.10 | 0.10 | est.: any M3 x 6 machine screw | Not on the schematic. |
+| 1 |  |  |  | Cartridge shell, 64K height (front sleeve and back plate) |  | 4.00 | 4.00 | est.: 3D print, not quoted | Not on the schematic.  Same design, taller: gen_cart_shell.py --64k writes the files (not in the repository, not printed) |
+| 1 |  |  |  | M3 x 8 button head screw (down through the shell's cap) |  | 0.10 | 0.10 | est.: any M3 x 8 machine screw | Not on the schematic. |
+| 1 |  |  |  | M3 hex nut, ISO 4032 (in the back plate's block) |  | 0.05 | 0.05 | est.: any M3 nut | Not on the schematic. |

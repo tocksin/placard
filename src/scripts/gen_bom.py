@@ -318,8 +318,9 @@ def mech(qty, desc, unit, priced, notes="", mpn="", mfr=""):
                 extra=True, fixed=(unit, "est.", priced))
 
 
-CART_SHELL_NOTE = ("Not designed yet: two halves round the card and J8's body, 44 x 19.25 mm outside "
-                   "(EXPANSION.md \"Shell keepouts\"); one design takes either card, only its height differs")
+CART_SHELL_NOTE = ("45.6 x 20.85 mm outside, fills J8's opening in the case's top (CASE.md, \"Cartridge shell\"); "
+                   "src/scripts/gen_cart_shell.py")
+CART_SHELL_64K_NOTE = ("Same design, taller: gen_cart_shell.py --64k writes the files (not in the repository, not printed)")
 PCB_LINES = {
     "Main board": [mech(1, "PCB, main board, 290 x 215 mm, 4-layer, 1.6 mm, HASL lead-free", 16.00,
                         "JLCPCB/PCBWay typical", mpn="PLC-1001 rev B", mfr="(custom PCB)")],
@@ -343,12 +344,14 @@ SHELL_LINES = {
                           mech(2, "M3 hex nut, ISO 4032 (in the front half's bosses)", 0.05, "any M3 nut"),
                           mech(1, "M3 heat-set insert, M3 x 5.7, 4.0 mm hole (card screw from the case's back plate)", 0.20,
                                "any M3 x 5.7 brass heat-set insert")],
-    "Cartridge, 64K": [mech(1, "Cartridge shell, 64K height (front and back halves)", 4.00,
-                            "3D print or moulding, not quoted", CART_SHELL_NOTE),
-                       mech(1, "M3 x 6 pan head screw (card to shell at H1)", 0.10, "any M3 x 6 machine screw")],
-    "Cartridge, 32K": [mech(1, "Cartridge shell, 32K height (front and back halves)", 3.50,
-                            "3D print or moulding, not quoted", CART_SHELL_NOTE),
-                       mech(1, "M3 x 6 pan head screw (card to shell at H1)", 0.10, "any M3 x 6 machine screw")],
+    "Cartridge, 64K": [mech(1, "Cartridge shell, 64K height (front sleeve and back plate)", 4.00,
+                            "3D print, not quoted", CART_SHELL_64K_NOTE),
+                       mech(1, "M3 x 8 button head screw (down through the shell's cap)", 0.10, "any M3 x 8 machine screw"),
+                       mech(1, "M3 hex nut, ISO 4032 (in the back plate's block)", 0.05, "any M3 nut")],
+    "Cartridge, 32K": [mech(1, "Cartridge shell, 32K height (front sleeve and back plate, case/cart_shell_*.stl)", 3.50,
+                            "3D print, not quoted", CART_SHELL_NOTE),
+                       mech(1, "M3 x 8 button head screw (down through the shell's cap)", 0.10, "any M3 x 8 machine screw"),
+                       mech(1, "M3 hex nut, ISO 4032 (in the back plate's block)", 0.05, "any M3 nut")],
 }
 CASE_NOTE = "CASE.md \"Cost estimate\", 1 unit, China sheet metal, not quoted"
 ACRYLIC_NOTE = "CASE.md \"Cost estimate\", 1 unit, laser-cut acrylic, not quoted"
