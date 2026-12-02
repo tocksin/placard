@@ -16,6 +16,6 @@ The 32K ROM cartridge, built: the bare PCB, its parts and sockets, and its shell
 | 1 | U1 | ED241DT | On Shore | IC socket, DIP-24 0.3" |  | 0.40 | 0.40 | est.: On Shore ED241DT | Not on the schematic. |
 | 1 | U3 | ED281DT | On Shore | IC socket, DIP-28 0.3" |  | 0.45 | 0.45 | est.: On Shore ED281DT | Not on the schematic. |
 | 1 | U2 | ED28DT | On Shore | IC socket, DIP-28 0.6" |  | 0.45 | 0.45 | est.: On Shore ED28DT | Not on the schematic. |
-| 1 |  |  |  | Cartridge shell, 32K height (front sleeve and back plate, case/cart_shell_*.stl) |  | 3.50 | 3.50 | est.: 3D print, not quoted | Not on the schematic.  45.6 x 20.85 mm outside, fills J8's opening in the case's top (CASE.md, "Cartridge shell"); src/scripts/gen_cart_shell.py |
-| 1 |  |  |  | M3 x 8 button head screw (down through the shell's cap) |  | 0.10 | 0.10 | est.: any M3 x 8 machine screw | Not on the schematic. |
-| 1 |  |  |  | M3 hex nut, ISO 4032 (in the back plate's block) |  | 0.05 | 0.05 | est.: any M3 nut | Not on the schematic. |
+| 1 |  |  |  | Cartridge shell, 32K height (front and back halves, case/cart_shell_*.stl) |  | 3.50 | 3.50 | est.: 3D print, not quoted | Not on the schematic.  45.6 x 20.85 mm outside, fills J8's opening in the case's top (CASE.md, "Cartridge shell"); src/scripts/gen_cart_shell.py |
+| 1 |  |  |  | M3 x 16 button head screw (front half and card at H1 to the back half) |  | 0.10 | 0.10 | est.: any M3 x 16 machine screw | Not on the schematic. |
+| 1 |  |  |  | M3 hex nut, ISO 4032 (in the back half's boss) |  | 0.05 | 0.05 | est.: any M3 nut | Not on the schematic. |

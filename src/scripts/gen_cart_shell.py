@@ -6,37 +6,34 @@ case/cart_shell_front.step/.stl and case/cart_shell_back.step/.stl.
     python3 gen_cart_shell.py            # write the files, run the fit check
     python3 gen_cart_shell.py --64k      # the same shell for the 64K card (taller)
 
-Two printed pieces, one M3 x 8 button head screw and one M3 nut.  Made for
-a Bambu Lab A1, one color, no supports.
+A clamshell: two halves split at the card's side B face, held by one
+M3 x 16 button head screw that goes through the front half, the card's hole
+H1 and into an M3 nut in the back half (Justin, 2026-12-02).  Made for a
+Bambu Lab A1, one color, no supports.
 
 The outside is J8's shell keepout (EXPANSION.md, "Shell keepouts") less
 FIT all round, 45.6 x 20.85 mm: the opening for the cartridge in the case's
 top is that keepout, so the shell fills it, the same rule as the expansion
 cards' shells.
 
-- front: a sleeve.  The side A (parts side) face, both side walls at full
-  depth and a solid cap across the top end.  The face has a 0.4 mm recess
-  for a sticker.  Each side wall has a sloped groove along its back edge
-  for the back plate, and a rib that holds the card's edge down.  The cap
-  has the screw's hole and head recess.
-- back: a flat plate with sloped long edges (a sliding dovetail), two
-  ribs the card's side B rests on, a boss with a peg that goes through the
-  card's hole H1, and a block above the card's top edge with a slot for
-  the nut.
+- front (side A, the parts side): a box with the big face closed.  A boss
+  comes down between the U1 and U3 sockets to the card at H1, with the
+  screw's hole and a head recess in the outside face.  Ribs on the side
+  walls hold the card's edges down where no chip is in the way.  Two
+  pockets inside the top wall take the back half's hooks.
+- back (side B): a shallow tray.  Ribs the card's edges rest on, low rails
+  beside the card that keep it in place sideways, a boss under H1 with a
+  hex pocket for the nut (the card closes it), and two hooks at the top end.
 
-Assembly: the back lies on the table, the nut drops into its slot, the
-card drops onto the peg, the front slides on from the top end, and the
-screw goes down through the cap into the nut.
+Assembly: the back lies on the table, the nut drops into its pocket, the
+card lies on the ribs pushed up against the hooks, the front's top end
+hooks on and the front swings down, and the screw goes in from above.
 
-Print orientation:
-- front: standing on its cap (the top end on the bed, the open end up).
-  Everything in it runs straight up from the cap.  The head recess is on
-  the bed face, so it has a slot layer and a square layer under the round
-  hole.  The sticker recess is on an upright face; its two level edges are
-  sloped 45 degrees.
-- back: flat, outside face on the bed.  The plate's edges lean out 37
-  degrees, the screw's hole lies sideways and has a pointed top.
-The STLs are written in those poses.
+Print orientation: each half with its big outside face on the bed.  The
+STLs are written in that pose.  The front's head recess is on the bed
+face, so it has a slot layer and a square layer under the round hole.  The
+hooks' undersides slope 45 degrees and the pockets they go into have
+straight 8.6 mm bridges.
 
 Frame used here, the card's: x along the fingers from the card's left edge
 (side A view), y up from the finger edge, z across the card from its
@@ -55,8 +52,9 @@ import gen_kicad_connectors as gc
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "case"))
 
+IS_64K = "--64k" in sys.argv
 CARD_W = gc.CART_W           # 39
-CARD_H = 102.2 if "--64k" in sys.argv else 66.0    # finger edge to the card's top edge
+CARD_H = 102.2 if IS_64K else 66.0     # finger edge to the card's top edge
 CARD_T = 1.6
 SHOULDER = 8.4               # the finger tab's height
 TAB = (2.35, 36.65)          # the finger tab, x
@@ -65,9 +63,9 @@ EDGE_UP = 3.0                # finger edge above the main board when seated
 SLOT_TOP = 11.25 - EDGE_UP   # top of J8's body, in this frame
 SKIRT_GAP = 1.0              # shell's bottom edge above the main board
 FIT = 0.2                    # shell to the edge of its opening in the case's top (the keepout), each side
-SLIDE = 0.2                  # between the two printed pieces
+GAP = 0.2                    # between the two printed halves
 WALL = gc.SHELL_WALL         # 2.0, the two big faces
-SIDE = 2.8                   # side walls
+SIDE = 2.8                   # side and top walls
 AIR = 0.5                    # card edge to the side walls
 CHAMFER = 1.0                # the four long outside edges (the opening's corners are 1 mm radius)
 LAYER = 0.2
@@ -75,34 +73,37 @@ LAYER = 0.2
 X0, X1 = CARD_W / 2 - 23.0 + FIT, CARD_W / 2 + 23.0 - FIT             # -3.3, 42.3 (keepout 46 wide)
 ZA = 14.0 - FIT                                                        # 13.8, outside face, side A
 ZB = -7.25 + FIT                                                       # -7.05, outside face, side B
-ZS = -CARD_T / 2                                                       # the card's side B face
+ZS = -CARD_T / 2                                                       # split plane: the card's side B face
+ZT = CARD_T / 2                                                        # the card's side A face
 Y0 = -EDGE_UP + SKIRT_GAP                                              # -2.0
+XI0, XI1 = -AIR, CARD_W + AIR                                          # inside faces of the side walls
 
-# the back plate's sloped edge: outside-face edge, inside-face edge (left side; the right is mirrored)
-EDGE_OUT, EDGE_IN = -0.4, -1.9
 RIB_IN = 1.0                 # card-edge ribs reach this far over the card
 RIB_Y0 = SLOT_TOP + 0.95     # ribs start above the slot's body
-PRESS_Z = (CARD_T / 2 + 0.1, 4.6)      # front's rib: just off the card, stops below the chips' bodies
+RAIL = (-1.5, -0.3)          # back half's rail beside the card's edge, x (left side)
+RAIL_Z = 0.6                 # its top, just under the card's side A face
+LAP_X = -1.7                 # the front's side walls are this thin beside the rails
+PRESS = ((RIB_Y0, 28.0), (62.2, 65.9)) if not IS_64K else ((RIB_Y0, 28.0),)
+                             # front's ribs: stretches of the card's edge with no chip or socket end beside them
 
-# top end: card, block (wall, nut slot, wall), cap
+# hooks at the top end
+HOOK_T = 2.0                 # hook post, along y
+HOOK_GAP = 0.6               # hook post to the front's top wall: room for the front to swing
+YW = CARD_H + 0.2 + HOOK_T + HOOK_GAP  # inside face of the top walls
+Y1 = YW + SIDE               # top outside
+HOOK_X = ((6.0, 14.0), (25.0, 33.0))
+HOOK_Z = (1.9, 3.5)          # the barb's level part; its slope starts 1.2 mm lower
+BARB = 1.2                   # how far it reaches into the front's top wall
+
+# the screw
 M3 = 3.8                     # clearance hole (prints about 0.3 smaller)
-HEAD_D, HEAD_H = 7.2, 2.0    # head recess for a button head (7 mm clear for the head or a washer)
-SCREW = 8.0                  # M3 x 8
-NUT_AF, NUT_T = 5.7, 2.6     # nut slot: across flats, thickness (nut 5.5 x 2.4)
-BLOCK_Y0 = CARD_H + 0.15
-NUT_Y0 = BLOCK_Y0 + 1.4
-BLOCK_Y1 = NUT_Y0 + NUT_T + 3.0
-YC = BLOCK_Y1 + 0.1          # cap's inside face
-CAP = 3.6
-Y1 = YC + CAP                # top outside
-BLOCK_X = (H1[0] - 5.0, H1[0] + 5.0)
-SCREW_Z = 1.5                # screw axis
-BLOCK_Z1 = SCREW_Z + 3.6
-
-BOSS_R = 4.0
-PEG_R, PEG_H = 1.45, 1.4     # peg through H1 (3.2 mm hole)
-
-LABEL = (1.5, CARD_W - 1.5, 32.0, YC - 1.5, 0.4)   # sticker recess: x0, x1, y0, y1, depth
+HEAD_D, HEAD_H = 7.2, 1.8    # head recess for a button head (5.7 x 1.65)
+SCREW = 16.0                 # M3 x 16
+NUT_AF, NUT_H = 5.6, 2.6     # snug hex pocket across flats, depth (nut 5.5 x 2.4)
+BOSS_HALF = 3.2              # front boss: half its width, between the sockets (the gap is 8 mm)
+BOSS_X = 5.0                 # and half its length along the gap
+FLANGE_R, FLANGE_Z = 5.0, 10.3         # the boss widens above the chips' tops
+BACK_BOSS_R = 4.2
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -125,76 +126,95 @@ def prism_x(pts_yz, x0, x1):
     return s.rotate((0, 0, 0), (0, 0, 1), 90).rotate((0, 0, 0), (0, 1, 0), 90).translate((x0, 0, 0))
 
 
-def cyl_y(x, z, r, y0, y1):
-    return cq.Workplane("XY").circle(r).extrude(y1 - y0).rotate((0, 0, 0), (1, 0, 0), 90).translate((x, y1, z))
+def hexprism(x, y, af, z0, z1):
+    return cq.Workplane("XY").polygon(6, af / 0.8660254).extrude(z1 - z0).translate((x, y, z0))
 
 
-def mirror_x(pts):
-    """Left-side points plus their mirror about the card's centre line, as one closed outline."""
-    return pts + [(CARD_W - x, z) for x, z in reversed(pts)]
+def both(xa, xb):
+    """An x range on the left side and its mirror on the right."""
+    return ((xa, xb), (CARD_W - xb, CARD_W - xa))
 
 
 def front():
     c = CHAMFER
-    outer = prism_y([(X0 + c, ZB), (X1 - c, ZB), (X1, ZB + c), (X1, ZA - c), (X1 - c, ZA), (X0 + c, ZA),
-                     (X0, ZA - c), (X0, ZB + c)], Y0, Y1)
-    # inside: the groove for the back plate's sloped edge, then straight walls
-    g = SLIDE
-    cav = prism_y(mirror_x([(EDGE_OUT - g, ZB - 1), (EDGE_OUT - g, ZB), (EDGE_IN - g, ZB + WALL),
-                            (EDGE_IN - g, ZB + WALL + g), (-AIR, ZB + WALL + g), (-AIR, ZA - WALL)]), Y0 - 1, YC)
-    s = outer.cut(cav)
-    # ribs over the card's side edges, from the cap down to just above the slot
-    for xa, xb in ((-AIR - 0.01, RIB_IN), (CARD_W - RIB_IN, CARD_W + AIR + 0.01)):
-        s = s.union(box(xa, xb, RIB_Y0, YC + 0.01, PRESS_Z[0], PRESS_Z[1]))
-    # the screw through the cap: head recess on the bed face, slot layer, square layer, round hole
-    x, z = H1[0], SCREW_Z
-    s = s.cut(cyl_y(x, z, HEAD_D / 2, Y1 - HEAD_H, Y1 + 0.01))
-    slot = box(x - HEAD_D / 2, x + HEAD_D / 2, Y1 - HEAD_H - LAYER, Y1 - HEAD_H + 0.01, z - M3 / 2, z + M3 / 2)
-    s = s.cut(slot.intersect(cyl_y(x, z, HEAD_D / 2, Y1 - HEAD_H - LAYER, Y1 - HEAD_H + 0.01)))
-    s = s.cut(box(x - M3 / 2, x + M3 / 2, Y1 - HEAD_H - 2 * LAYER, Y1 - HEAD_H - LAYER + 0.01, z - M3 / 2, z + M3 / 2))
-    s = s.cut(cyl_y(x, z, M3 / 2, YC - 0.01, Y1 - HEAD_H - 2 * LAYER + 0.01))
-    # sticker recess, its level edges sloped
-    lx0, lx1, ly0, ly1, d = LABEL
-    e = d * 1.25             # 39 degrees from upright
-    s = s.cut(prism_x([(ly0, ZA), (ly0 + e, ZA - d), (ly1 - e, ZA - d), (ly1, ZA), (ly1, ZA + 1), (ly0, ZA + 1)], lx0, lx1))
+    zl = ZS + GAP / 2
+    s = prism_y([(X0, zl), (X1, zl), (X1, ZA - c), (X1 - c, ZA), (X0 + c, ZA), (X0, ZA - c)], Y0, Y1)
+    s = s.cut(box(XI0, XI1, Y0 - 1, YW, zl - 1, ZA - WALL))
+    # the side walls thin out beside the back half's rails
+    s = s.cut(box(LAP_X, CARD_W - LAP_X, Y0 - 1, YW, zl - 1, RAIL_Z + GAP))
+    # ribs that hold the card's edges down
+    for ya, yb in PRESS:
+        for xa, xb in both(XI0 - 0.01, RIB_IN):
+            s = s.union(box(xa, xb, ya, yb, ZT + 0.1, ZA - WALL + 0.01))
+    # boss at H1, wider above the chips
+    x, y = H1
+    boss = box(x - BOSS_X, x + BOSS_X, y - BOSS_HALF, y + BOSS_HALF, ZT, ZA - WALL + 0.01)
+    boss = boss.union(cyl(x - BOSS_X, y, BOSS_HALF, ZT, ZA - WALL + 0.01)).union(cyl(x + BOSS_X, y, BOSS_HALF, ZT, ZA - WALL + 0.01))
+    s = s.union(boss).union(cyl(x, y, FLANGE_R, FLANGE_Z, ZA - WALL + 0.01))
+    # head recess on the bed face, slot layer, square layer, round hole
+    z = ZA - HEAD_H
+    s = s.cut(cyl(x, y, HEAD_D / 2, z, ZA + 0.01))
+    s = s.cut(box(x - HEAD_D / 2, x + HEAD_D / 2, y - M3 / 2, y + M3 / 2, z - LAYER, z + 0.01).intersect(
+        cyl(x, y, HEAD_D / 2, z - LAYER, z + 0.01)))
+    s = s.cut(box(x - M3 / 2, x + M3 / 2, y - M3 / 2, y + M3 / 2, z - 2 * LAYER, z - LAYER + 0.01))
+    s = s.cut(cyl(x, y, M3 / 2, ZT - 1, z - 2 * LAYER + 0.01))
+    # pockets in the top wall for the hooks
+    for xa, xb in HOOK_X:
+        d, p0 = BARB + 0.4, HOOK_Z[0] - BARB - 0.2      # the pocket's floor slopes with the barb, 0.2 below it
+        s = s.cut(prism_x([(YW - 0.01, p0), (YW + d, p0 + d), (YW + d, HOOK_Z[1] + 0.4), (YW - 0.01, HOOK_Z[1] + 0.4)],
+                          xa - 0.3, xb + 0.3))
+    # room to swing on the hooks: the top wall's rim slopes up outside the hooks, and its inside corner is cut off
+    s = s.cut(prism_x([(YW + BARB / 2, zl - 0.01), (Y1 + 0.01, zl - 0.01), (Y1 + 0.01, zl + 1.0)], X0 - 1, X1 + 1))
+    s = s.cut(prism_x([(YW - 0.01, zl - 0.01), (YW + 0.7, zl - 0.01), (YW - 0.01, zl + 0.7)], XI0, XI1))
     return s
 
 
 def back():
-    s = prism_y(mirror_x([(EDGE_OUT, ZB), (EDGE_IN, ZB + WALL)]), Y0, YC - 0.1)
+    c = CHAMFER
+    zl = ZS - GAP / 2
+    s = prism_y([(X0 + c, ZB), (X1 - c, ZB), (X1, ZB + c), (X1, zl), (X0, zl), (X0, ZB + c)], Y0, Y1)
+    s = s.cut(box(XI0, XI1, Y0 - 1, YW, ZB + WALL, zl + 1))
     zp = ZB + WALL - 0.01
-    # ribs under the card's side edges and its top edge
-    for xa, xb in ((-AIR + SLIDE, RIB_IN), (CARD_W - RIB_IN, CARD_W + AIR - SLIDE)):
-        s = s.union(box(xa, xb, RIB_Y0, BLOCK_Y0, zp, ZS))
-    s = s.union(box(-AIR + SLIDE, CARD_W + AIR - SLIDE, CARD_H - 1.1, BLOCK_Y0, zp, ZS))
-    # boss and peg at H1
-    s = s.union(cyl(H1[0], H1[1], BOSS_R, zp, ZS))
-    peg = cyl(H1[0], H1[1], PEG_R, ZS - 0.01, ZS + PEG_H).faces(">Z").chamfer(0.3)
-    s = s.union(peg)
-    # block above the card's top edge: nut slot open to +z (up, in the print), screw hole along y
-    s = s.union(box(BLOCK_X[0], BLOCK_X[1], BLOCK_Y0 - 0.01, BLOCK_Y1, zp, BLOCK_Z1))
-    x, z = H1[0], SCREW_Z
-    s = s.cut(box(x - NUT_AF / 2, x + NUT_AF / 2, NUT_Y0, NUT_Y0 + NUT_T, z - NUT_AF / 1.7320508 - 0.1, BLOCK_Z1 + 1))
-    r = M3 / 2
-    k = r * 0.7071
-    hole = cyl_y(x, z, r, BLOCK_Y0 - 1, BLOCK_Y1 + 1).union(
-        prism_y([(x - k, z + k), (x + k, z + k), (x, z + 2 * k)], BLOCK_Y0 - 1, BLOCK_Y1 + 1))
-    return s.cut(hole)
+    # ribs under the card's side edges and top edge, and the rails beside it
+    for xa, xb in both(XI0 - 0.01, RIB_IN):
+        s = s.union(box(xa, xb, RIB_Y0, YW + 0.01, zp, ZS))
+    s = s.union(box(XI0 - 0.01, XI1 + 0.01, CARD_H - 1.1, YW + 0.01, zp, ZS))
+    for xa, xb in both(*RAIL):
+        s = s.union(box(xa, xb, RIB_Y0, CARD_H - 0.5, zl - 0.01, RAIL_Z))
+    # boss, nut pocket and the end of the screw's hole
+    x, y = H1
+    s = s.union(cyl(x, y, BACK_BOSS_R, zp, ZS))
+    s = s.cut(hexprism(x, y, NUT_AF, ZS - NUT_H, ZS + 0.01))
+    s = s.cut(cyl(x, y, M3 / 2, ZA - HEAD_H - SCREW - 0.6, ZS))
+    # hooks: a post on the top rib, with a barb that reaches into the front's top wall
+    ya, yb = YW - HOOK_GAP - HOOK_T, YW - HOOK_GAP
+    reach = HOOK_GAP + BARB
+    for xa, xb in HOOK_X:
+        s = s.union(box(xa, xb, ya, yb, ZS - 0.01, HOOK_Z[1]))
+        s = s.union(prism_x([(yb - 0.01, HOOK_Z[0] - reach), (yb + reach, HOOK_Z[0]), (yb + reach, HOOK_Z[1]),
+                             (yb - 0.01, HOOK_Z[1])], xa, xb))
+    return s
 
 
 def print_pose(s, name):
-    if name == "front":      # standing on the cap: x' = x, y' = z, z' = Y1 - y
-        return s.rotate((0, 0, 0), (1, 0, 0), -90).translate((0, 0, Y1))
+    """Big outside face on the bed at z = 0."""
+    if name == "front":      # turned over about x: x' = x, y' = -y, z' = ZA - z
+        return s.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, ZA))
     return s.translate((0, 0, -ZB))
 
 
 # ---------------------------------------------------------------- fit check
+
+def cyl_z(x, y, r, z0, z1):
+    return cyl(x, y, r, z0, z1)
+
 
 def hard_parts():
     """The card, its parts, the slot and the fasteners, as plain solids."""
     card = box(0, CARD_W, SHOULDER, CARD_H, -CARD_T / 2, CARD_T / 2).union(
         box(TAB[0], TAB[1], 0, SHOULDER, -CARD_T / 2, CARD_T / 2)).cut(cyl(H1[0], H1[1], 1.6, -1, 1))
     top = CARD_T / 2
+    seat = ZA - HEAD_H
     h = {"card": card,
          "slot J8": box(0, CARD_W, -EDGE_UP, SLOT_TOP, -3.75, 3.75),
          "U1 socket + PLD": box(4.0, 35.0, 10.6, 21.0, top, top + 9.2),
@@ -205,11 +225,9 @@ def hard_parts():
          "leads U1": box(4.7, 34.3, 11.1, 20.5, -top - 2.0, -top),
          "leads U3": box(2.1, 36.9, 29.8, 39.1, -top - 2.0, -top),
          "leads C1": box(4.7, 11.3, 22.2, 23.8, -top - 2.0, -top),
-         "screw M3 x 8": cyl_y(H1[0], SCREW_Z, 1.5, Y1 - HEAD_H - SCREW, Y1 - HEAD_H).union(
-             cyl_y(H1[0], SCREW_Z, 2.85, Y1 - HEAD_H, Y1 - HEAD_H + 1.65)),
-         "nut": box(H1[0] - 2.75, H1[0] + 2.75, NUT_Y0 + 0.1, NUT_Y0 + 2.5, SCREW_Z - 3.18, SCREW_Z + 3.18).cut(
-             cyl_y(H1[0], SCREW_Z, 1.5, NUT_Y0, NUT_Y0 + 3))}
-    if CARD_H < 70:          # the 32K card's upper row
+         "screw M3 x 16": cyl_z(H1[0], H1[1], 1.5, seat - SCREW, seat).union(cyl_z(H1[0], H1[1], 2.85, seat, seat + 1.65)),
+         "nut": hexprism(H1[0], H1[1], 5.5, ZS - 2.5, ZS - 0.1).cut(cyl_z(H1[0], H1[1], 1.5, ZS - 3, ZS))}
+    if not IS_64K:           # the 32K card's upper row
         h["U2 socket"] = box(1.5, 37.5, 43.5, 61.5, top, top + 4.3)
         h["U2 EEPROM"] = box(0.8, 38.2, 43.5, 61.5, top + 4.3, top + 9.2)
         h["C2"] = box(2.5, 8.5, 62.2, 64.8, top, top + 7.0)
@@ -225,6 +243,15 @@ def vol(a, b):
         return 0.0
 
 
+PIVOT = (YW - 0.3, 1.5)                              # y, z: where the front turns on the hooks
+SWING = (2, 4, 6, 9, 12, 16, 20)               # degrees open
+
+
+def swung(f, deg):
+    """The front, open by deg about the hooks (its bottom end lifted)."""
+    return f.rotate((0, PIVOT[0], PIVOT[1]), (1, PIVOT[0], PIVOT[1]), -deg)
+
+
 def fit_check(f, b):
     bad = 0
     hard = hard_parts()
@@ -238,27 +265,37 @@ def fit_check(f, b):
     if v > 0.01:
         bad += 1
         print("  CUTS: front into back, %.2f mm3" % v)
-    # the front sliding on from the top end, over the back with the card, its parts and the nut on it
+    # the front swinging down on the hooks, over the back with the card, its parts and the nut on it
     rest = b
     for hn, hs in hard.items():
-        if hn not in ("slot J8", "screw M3 x 8"):
+        if hn not in ("slot J8", "screw M3 x 16"):
             rest = rest.union(hs)
-    for d in (1, 3, 6, 10, 20, 35, 50, 70):
-        v = vol(f.translate((0, d, 0)), rest)
-        if v > 0.01:
+    # A hook is not a hinge pin: the front may also sit up to 0.8 mm off the turning point, so each
+    # angle passes if some such position is clear.
+    shifts = sorted(((dy, dz) for dy in (-0.8, -0.4, 0, 0.4, 0.8) for dz in (-0.8, -0.4, 0, 0.4, 0.8)),
+                    key=lambda t: t[0] ** 2 + t[1] ** 2)
+    for d in SWING:
+        fs = swung(f, d)
+        for dy, dz in shifts:
+            v = vol(fs.translate((0, dy, dz)), rest)
+            if v <= 0.01:
+                if (dy, dz) != (0, 0):
+                    print("  front %d degrees open: clear when sitting %.1f mm out and %.1f mm up" % (d, dy, dz))
+                break
+        else:
             bad += 1
-            print("  CUTS: front %d mm out, into the back or the card, %.2f mm3" % (d, v))
-    print("fit check: %s (2 pieces against %d parts, each other, and the front sliding on at 8 positions)"
-          % ("OK, nothing cuts into anything" if not bad else "%d faults" % bad, len(hard)))
+            print("  CUTS: front %d degrees open, into the back or the card" % d)
+    print("fit check: %s (2 halves against %d parts, each other, and the front swinging shut from %d degrees)"
+          % ("OK, nothing cuts into anything" if not bad else "%d faults" % bad, len(hard), SWING[-1]))
     return bad
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    print("outside %.1f x %.2f mm, %.1f mm long; card top at %.1f, cap %.1f to %.1f" % (
-        X1 - X0, ZA - ZB, Y1 - Y0, CARD_H, YC, Y1))
+    print("outside %.1f x %.2f mm, %.1f mm long; card top at %.1f, top wall %.1f to %.1f" % (
+        X1 - X0, ZA - ZB, Y1 - Y0, CARD_H, YW, Y1))
     f, b = front(), back()
-    tag = "_64k" if "--64k" in sys.argv else ""
+    tag = "_64k" if IS_64K else ""
     for name, s in (("front", f), ("back", b)):
         base = os.path.join(OUT, "cart_shell_" + name + tag)
         cq.exporters.export(s, base + ".step")

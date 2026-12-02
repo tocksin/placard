@@ -544,72 +544,77 @@ the wall outward.
 
 ## Cartridge shell
 
-The 32K ROM cartridge has a printed shell of two pieces, held by one
-M3 x 8 button head screw and one M3 nut
-(`src/scripts/gen_cart_shell.py`, CadQuery; `case/cart_shell_front` and
-`case/cart_shell_back`, `.stl` for printing and `.step`). It is made for
-the Bambu Lab A1, in one color, without supports. Its outside is J8's
+The 32K ROM cartridge has a printed shell of two halves, a clamshell
+split at the card's solder-side face. One M3 x 16 button head screw goes
+through the front half, the card's hole H1 and into an M3 nut in the back
+half (`src/scripts/gen_cart_shell.py`, CadQuery; `case/cart_shell_front`
+and `case/cart_shell_back`, `.stl` for printing and `.step`). It is made
+for the Bambu Lab A1, in one color, without supports. Its outside is J8's
 shell keepout less 0.2 mm all round, 45.6 x 20.85 mm, so it fills the
 cartridge opening in the case's top, as the expansion cards' shells fill
-theirs. It is 78.8 mm long and stands 1 mm above the main board.
+theirs. It is 73.6 mm long and stands 1 mm above the main board.
 
 ![The cartridge shell](cart_shell_views.png)
 
-- **Front**: a sleeve. It has the parts-side face, both side walls and a
-  solid cap across the top end. The face has a recess for a sticker,
-  36 x 39.7 mm and 0.4 mm deep, above the case's top. Each side wall has a
-  sloped groove for the back plate and a rib that holds the card's edge.
-- **Back**: a flat plate with sloped long edges that slide in the front's
-  grooves. It carries two ribs the card rests on, a boss with a 2.9 mm peg
-  that goes through the card's hole H1, and a block above the card's top
-  edge with a slot for the nut.
+- **Front** (the parts side): a box with its big face closed. A boss
+  6.4 mm wide comes down between the U1 and U3 sockets to the card at H1.
+  It has the screw's hole, and a head recess in the outside face. Ribs on
+  the side walls hold the card's edges down where no chip end is beside
+  them. Two pockets inside the top wall take the back half's hooks.
+- **Back** (the solder side): a shallow tray. It has ribs the card's side
+  and top edges rest on, low rails beside the card that keep it in place
+  sideways, a boss under H1 with a hex pocket for the nut, and two hooks at
+  the top end.
 
-The card is held along both side edges for its whole length, between the
-back's ribs and the front's ribs, and by the peg and the top rib. The
-front's ribs stop 4.6 mm above the card, below the chips' bodies.
+The screw clamps the card between the two bosses and holds the halves
+together, and the two hooks hold the top end shut. A hook's catching face
+slopes 45 degrees, because a level one would need supports. The screw
+keeps the halves from sliding, so the slope can't work loose. The front
+has no sticker recess: its face lies on the bed, where a recess would need
+a bridged ceiling. The face is flat, so a sticker goes straight on.
+
+The card is held at H1, along both side edges and along its top edge.
+The longest stretch of edge between two held points is 34 mm.
 
 ### Print orientation
 
 | Piece | Size on the bed (mm) | Orientation | Supports |
 |---|---|---|---|
-| `cart_shell_front` | 45.6 x 20.9 x 78.8 | Standing on its cap, open end up | None |
-| `cart_shell_back` | 42.8 x 75.2 x 12.1 | Flat, outside face down | None |
+| `cart_shell_front` | 45.6 x 73.6 x 14.5 | Outside face down | None |
+| `cart_shell_back` | 45.6 x 73.6 x 10.6 | Outside face down | None |
 
-The front stands up so that the sticker recess is on an upright face. On
-the bed face it would need a bridged ceiling. The recess's two level edges
-slope 39 degrees. The screw's head recess is on the front's bed face, so
-it has a slot layer and a square layer under the round hole. The back's
-edges lean out 37 degrees, and its screw hole lies sideways with a pointed
-top. No brim is needed. Print the front's ribs and the back's peg at normal
-speed; nothing is thinner than 1.2 mm.
+The screw's head recess is on the front's bed face, so it has a slot
+layer and a square layer under the round hole. The hooks' undersides and
+the floors of their pockets slope 45 degrees. No brim is needed. Nothing
+is thinner than 1.2 mm.
 
 ### Checks
 
 | Check | Result |
 |---|---|
-| Fit: neither piece cuts into the card, its chips, sockets, capacitors and leads, the slot, the screw, the nut or the other piece | Pass |
-| Fit: the front, 1 to 70 mm out on its way on, clears the back with the card on it | Pass |
+| Fit: neither half cuts into the card, its chips, sockets, capacitors and leads, the slot, the screw, the nut or the other half | Pass |
+| Fit: the front, hooked on and swinging shut from 20 degrees, clears the back with the card on it | Pass (at 16 and 20 degrees it sits 0.4 mm out on the hooks) |
 | Watertight, bed size | 2 of 2 files |
-| Overhangs and islands (`case_print_check.py`) | Back: none. Front: only the head recess's helper layers at 2.0, 2.2 and 2.4 mm, which are bridges up to 7.2 mm long |
+| Overhangs and islands (`case_print_check.py`) | Back: none. Front: only the head recess's helper layers at 1.8, 2.0 and 2.2 mm, which are bridges up to 7.2 mm long |
 | Fastener (`fdm_fastener_check.py`, `case/checks/cart_shell_front_fasteners.json`) | Head recess and tool path clear |
-| Slivers (`fdm_sliver_check.py`) | No gap under 1 mm in either file |
+| Slivers (`fdm_sliver_check.py`) | Front: none. Back: two spots of about 0.6 mm2 at the hooks' roots, which is the room the front's top wall swings through |
 
-The shell has not been printed yet, so the sliding fit (0.2 mm each side)
-and the peg's fit are from the model only. The seated height of the card
-in J8 is taken as 3 mm from the board to the finger edge.
+The shell has not been printed yet, so the hooks' fit is from the model
+only. The seated height of the card in J8 is taken as 3 mm from the board
+to the finger edge.
 
 ### Putting it together
 
-1. Lay the back on the table, outside face down. Drop the M3 nut into the
-   slot in its block.
-2. Lay the card on it, solder side down, with hole H1 over the peg.
-3. Slide the front on from the top end, flat on the table, until its cap
-   meets the block.
-4. Put the M3 x 8 screw down through the cap into the nut.
+1. Lay the back on the table, outside face down. Press the M3 nut into
+   the hex pocket in its boss.
+2. Lay the card on it, solder side down, between the rails, and push it
+   up against the hooks. The card now covers the nut.
+3. Hold the front tilted, hook its top wall onto the two hooks, and swing
+   it down over the chips.
+4. Put the M3 x 16 screw in through the front and tighten it into the nut.
 
-The only loose part is the nut. Its slot holds it while the back lies
-flat, and the screw holds it after that. To change a chip, take the screw
-out and slide the front off.
+The only loose part is the nut. Its pocket is snug, and the card closes
+it. To change a chip, take the screw out and swing the front off.
 
 `python3 src/scripts/gen_cart_shell.py --64k` writes the same shell for
 the 64K card, 36.2 mm taller.

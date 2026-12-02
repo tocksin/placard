@@ -7,6 +7,6 @@ Qty,References,Part number,Manufacturer,Description,Value,Unit price USD,Line to
 1,U1,ED241DT,On Shore,"IC socket, DIP-24 0.3""",,0.40,0.40,est.: On Shore ED241DT,,,no
 2,U4 U5,ED281DT,On Shore,"IC socket, DIP-28 0.3""",,0.45,0.90,est.: On Shore ED281DT,,,no
 2,U2 U3,ED28DT,On Shore,"IC socket, DIP-28 0.6""",,0.45,0.90,est.: On Shore ED28DT,,,no
-1,,,,"Cartridge shell, 64K height (front sleeve and back plate)",,4.00,4.00,"est.: 3D print, not quoted","Same design, taller: gen_cart_shell.py --64k writes the files (not in the repository, not printed)",,no
-1,,,,M3 x 8 button head screw (down through the shell's cap),,0.10,0.10,est.: any M3 x 8 machine screw,,,no
-1,,,,"M3 hex nut, ISO 4032 (in the back plate's block)",,0.05,0.05,est.: any M3 nut,,,no
+1,,,,"Cartridge shell, 64K height (front and back halves)",,4.00,4.00,"est.: 3D print, not quoted","Same design, taller: gen_cart_shell.py --64k writes the files (not in the repository, not printed)",,no
+1,,,,M3 x 16 button head screw (front half and card at H1 to the back half),,0.10,0.10,est.: any M3 x 16 machine screw,,,no
+1,,,,"M3 hex nut, ISO 4032 (in the back half's boss)",,0.05,0.05,est.: any M3 nut,,,no
