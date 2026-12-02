@@ -574,6 +574,9 @@ keeps the halves from sliding, so the slope can't work loose. A groove
 front's face, above the screw and above the case's top. It is a groove
 and not a full indent because the face lies on the bed, where an indent
 would need a bridged ceiling; the groove's ceiling is a 1 mm bridge.
+The back's face has PLACARD engraved 0.4 mm deep in the machine's 8 x 8
+ROM font, as on the board's logo: 39.75 mm wide and 5.25 mm tall, with
+strokes 1.5 mm wide, so their ceilings are short bridges too.
 
 The card is held at H1, along both side edges and along its top edge.
 The longest stretch of edge between two held points is 34 mm.
@@ -597,9 +600,9 @@ is thinner than 1.2 mm.
 | Fit: neither half cuts into the card, its chips, sockets, capacitors and leads, the slot, the screw, the nut or the other half | Pass |
 | Fit: the front, hooked on and swinging shut from 20 degrees, clears the back with the card on it | Pass (at 16 and 20 degrees it sits 0.4 mm out on the hooks) |
 | Watertight, bed size | 2 of 2 files |
-| Overhangs and islands (`case_print_check.py`) | Back: none. Front: the sticker groove's ceiling at 0.4 mm, a bridge 1 mm long, and the head recess's helper layers at 1.8, 2.0 and 2.2 mm, which are bridges up to 7.2 mm long |
+| Overhangs and islands (`case_print_check.py`) | Back: only the lettering's ceilings at 0.4 mm, bridges 1.5 mm long (2.25 mm where strokes meet). Front: the sticker groove's ceiling at 0.4 mm, a bridge 1 mm long, and the head recess's helper layers at 1.8, 2.0 and 2.2 mm, which are bridges up to 7.2 mm long |
 | Fastener (`fdm_fastener_check.py`, `case/checks/cart_shell_front_fasteners.json`) | Head recess and tool path clear |
-| Slivers (`fdm_sliver_check.py`) | Front: only the sticker groove, which is meant to be 1 mm wide. Back: two spots of about 0.6 mm2 at the hooks' roots, which is the room the front's top wall swings through |
+| Slivers (`fdm_sliver_check.py`) | Front: only the sticker groove, which is meant to be 1 mm wide. Back: the lettering, which is meant to be narrow, and two spots of about 0.6 mm2 at the hooks' roots, which is the room the front's top wall swings through |
 
 The shell has not been printed yet, so the hooks' fit is from the model
 only. The seated height of the card in J8 is taken as 3 mm from the board
