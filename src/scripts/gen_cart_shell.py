@@ -105,6 +105,11 @@ BOSS_X = 5.0                 # and half its length along the gap
 FLANGE_R, FLANGE_Z = 5.0, 10.3         # the boss widens above the chips' tops
 BACK_BOSS_R = 4.2
 
+# outline groove for a sticker on the front's outside face, above the screw and above the case's top
+# (Justin, 2026-12-02): x0, x1, y0, y1 of the sticker's area, groove width, depth.  The face is on the bed, so
+# a full indent would need a bridged ceiling; the groove's ceiling is a 1 mm bridge.
+LABEL = (1.5, CARD_W - 1.5, 33.0, min(CARD_H + 3.0, 69.0), 1.0, 0.4)
+
 
 def box(x0, x1, y0, y1, z0, z1):
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
@@ -158,6 +163,8 @@ def front():
         cyl(x, y, HEAD_D / 2, z - LAYER, z + 0.01)))
     s = s.cut(box(x - M3 / 2, x + M3 / 2, y - M3 / 2, y + M3 / 2, z - 2 * LAYER, z - LAYER + 0.01))
     s = s.cut(cyl(x, y, M3 / 2, ZT - 1, z - 2 * LAYER + 0.01))
+    lx0, lx1, ly0, ly1, lw, ld = LABEL
+    s = s.cut(box(lx0, lx1, ly0, ly1, ZA - ld, ZA + 0.01).cut(box(lx0 + lw, lx1 - lw, ly0 + lw, ly1 - lw, ZA - ld - 1, ZA + 1)))
     # pockets in the top wall for the hooks
     for xa, xb in HOOK_X:
         d, p0 = BARB + 0.4, HOOK_Z[0] - BARB - 0.2      # the pocket's floor slopes with the barb, 0.2 below it
