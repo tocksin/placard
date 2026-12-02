@@ -52,6 +52,7 @@ The design documents, grouped by subject.  Drawings sit next to the document tha
 - [SCHEMATIC_PLAN.md](hardware/SCHEMATIC_PLAN.md): schematic rules
 - [SCHEMATIC_DRAWING_RULES.md](hardware/SCHEMATIC_DRAWING_RULES.md): how Justin wants schematics drawn, with his requests
 - [BRINGUP.md](hardware/BRINGUP.md): build order and a test for each chip
+- [PLD_PROGRAMMER.md](hardware/PLD_PROGRAMMER.md): Raspberry Pi and XGecu programmer setup, and the command that programs each PLD
 - [RELEASES.md](hardware/RELEASES.md): board revisions (rev A as ordered, rev B working)
 - [REVB_MOD.md](hardware/REVB_MOD.md): hand modification that makes a rev A board work like rev B (five wires, five bent pins)
 - Board pictures, drawn from the board files by `src/scripts/gen_board_pictures.py`: the main board (`placard_board_layout.png`), its copper (`placard_board_routing.png`) and the cartridges (`cart_board_32k.png`, `cart_board_64k.png`); the dimension drawing (`placard_main_dimensions.pdf`) and the shell keepouts (`shell_keepout.png`)
