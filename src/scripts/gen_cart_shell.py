@@ -48,6 +48,7 @@ import sys
 import cadquery as cq
 
 import gen_kicad_connectors as gc
+from gen_lib_font import FONT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "case"))
@@ -109,6 +110,23 @@ BACK_BOSS_R = 4.2
 # (Justin, 2026-12-02): x0, x1, y0, y1 of the sticker's area, groove width, depth.  The face is on the bed, so
 # a full indent would need a bridged ceiling; the groove's ceiling is a 1 mm bridge.
 LABEL = (1.5, CARD_W - 1.5, 33.0, min(CARD_H + 3.0, 69.0), 1.0, 0.4)
+
+# PLACARD engraved on the back's outside face in the machine's 8 x 8 ROM font, as on the board's logo
+# (Justin, 2026-12-02): pixel size, depth, the lettering's middle (y).  The face is on the bed; the strokes are
+# two pixels (1.5 mm) wide, so their ceilings are 1.5 mm bridges.
+NAME, NAME_PX, NAME_DEPTH, NAME_Y = "PLACARD", 0.75, 0.4, 52.0
+
+
+def name_cells():
+    """(column, row) of every set pixel, row 0 at the top, characters one blank column apart."""
+    cells, x = [], 0
+    for c in NAME:
+        rows = FONT[ord(c) - 0x20]
+        used = [col for col in range(8) if any((r >> col) & 1 for r in rows)]
+        lo, hi = min(used), max(used)
+        cells += [(x + col - lo, ry) for ry, r in enumerate(rows) for col in range(lo, hi + 1) if (r >> col) & 1]
+        x += hi - lo + 2
+    return cells, x - 1
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -193,6 +211,25 @@ def back():
     s = s.union(cyl(x, y, BACK_BOSS_R, zp, ZS))
     s = s.cut(hexprism(x, y, NUT_AF, ZS - NUT_H, ZS + 0.01))
     s = s.cut(cyl(x, y, M3 / 2, ZA - HEAD_H - SCREW - 0.6, ZS))
+    # the name, read from outside: seen from the back, x runs right to left
+    cells, wide = name_cells()
+    px = NAME_PX
+    xr, yt = CARD_W / 2 + wide * px / 2, NAME_Y + 3.5 * px
+    rows = {}
+    for c, r in cells:
+        rows.setdefault(r, []).append(c)
+    tool = None
+    for r, cols in rows.items():             # one box per run of pixels in a row, a little oversize so they join
+        cols = sorted(cols)
+        start = prev = cols[0]
+        for c in cols[1:] + [None]:
+            if c is None or c != prev + 1:
+                b = box(xr - (prev + 1) * px - 0.01, xr - start * px + 0.01, yt - (r + 1) * px - 0.01, yt - r * px + 0.01,
+                        ZB - 0.01, ZB + NAME_DEPTH)
+                tool = b if tool is None else tool.union(b)
+                start = c
+            prev = c
+    s = s.cut(tool)
     # hooks: a post on the top rib, with a barb that reaches into the front's top wall
     ya, yb = YW - HOOK_GAP - HOOK_T, YW - HOOK_GAP
     reach = HOOK_GAP + BARB
