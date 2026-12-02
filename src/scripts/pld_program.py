@@ -5,6 +5,7 @@ Runs on the Raspberry Pi that the XGecu programmer is plugged into
 (docs/hardware/PLD_PROGRAMMER.md).  Python 3 standard library only.
 
     pld_program.py --list                 the chips and their JED files
+    pld_program.py --check-jeds           every JED file matches its source?
     pld_program.py --check                is the programmer there?
     pld_program.py U15                    program and verify main board U15
     pld_program.py cart:U1                the cartridge's loader PLD
@@ -12,11 +13,11 @@ Runs on the Raspberry Pi that the XGecu programmer is plugged into
     pld_program.py U15 --verify-only      compare a chip, write nothing
     pld_program.py cart:U2 --rom rom_32k.bin    the cartridge EEPROM
 
-A PLD's JED file is looked for in the JED folder (default ~/placard-jed,
-rev B files in its rev_b subfolder) under the name of its .pld source,
-for example ATF22V10_SYNC.jed.  Before anything is written the JED file
-is checked against the .pld source in this repository: the Name and
-Revision in its header must match, and its fuse checksum must be right.
+A PLD's JED file is taken from src/pld/jed in this repository (rev B
+files from its rev_b subfolder), under the name of its .pld source, for
+example ATF22V10_SYNC.jed.  Before anything is written the JED file is
+checked against the .pld source: the Name and Revision in its header
+must match, and its fuse checksum must be right.
 """
 
 import argparse
@@ -29,6 +30,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 PLD_DIR = os.path.join(REPO, "src", "pld")
+JED_DIR = os.path.join(PLD_DIR, "jed")
 
 # chip -> (.pld source, what it is).  Chips that share a source are
 # programmed from the same JED file.
@@ -67,9 +69,12 @@ EEPROM_SIZE = 32768
 DEVICE_BY_QF = {5892: "ATF22V10C(UES)", 5828: "ATF22V10C"}
 
 
+class Stop(Exception):
+    pass
+
+
 def die(msg):
-    print("STOP: " + msg, file=sys.stderr)
-    sys.exit(1)
+    raise Stop(msg)
 
 
 def pld_header(path):
@@ -144,6 +149,56 @@ def read_jed(path):
     return head, qf, declared, total & 0xFFFF
 
 
+def check_jed(jed, src):
+    """Stop unless the JED file is good and was made from this source.
+    Returns (source header, fuse count, fuse checksum)."""
+    want = pld_header(src)
+    head, qf, declared, computed = read_jed(jed)
+    if declared is None:
+        die(f"{jed} has no fuse checksum (C field)")
+    if declared != computed:
+        die(f"{jed}: fuse checksum is wrong: file says {declared:04X}, "
+            f"fuses add up to {computed:04X}")
+    if "name" not in head or "revision" not in head:
+        die(f"{jed}: the header has no Name/Revision lines, so it can't be "
+            "matched to the source")
+    if head["name"].strip('"').lower() != want.get("name", "").lower():
+        die(f"{jed} is for '{head['name']}', the source "
+            f"{os.path.basename(src)} is '{want.get('name')}'")
+    if not same_rev(head["revision"], want.get("revision", "")):
+        die(f"{jed} is revision {head['revision']}, the source is revision "
+            f"{want.get('revision')}; compile the current source again")
+    if qf not in DEVICE_BY_QF:
+        die(f"{jed}: QF{qf} is not an ATF22V10C fuse count (expected 5892 "
+            "or 5828); was it compiled for g22v10?")
+    return want, qf, computed
+
+
+def do_check_jeds(jed_dir):
+    """Every .pld has a JED file made from its current revision?"""
+    bad = 0
+    pairs = []
+    for sub in ("", "rev_b"):
+        d = os.path.join(PLD_DIR, sub)
+        for name in sorted(os.listdir(d)):
+            if name.lower().endswith(".pld"):
+                pairs.append((os.path.join(d, name),
+                              os.path.join(jed_dir, sub, os.path.splitext(name)[0] + ".jed")))
+    for src, jed in pairs:
+        rel = os.path.relpath(jed, jed_dir)
+        try:
+            if not os.path.exists(jed):
+                die(f"no JED file for {os.path.relpath(src, REPO)}")
+            want, qf, csum = check_jed(jed, src)
+            print(f"ok    {rel:<34} {want.get('name'):<14} rev {want.get('revision'):<3} "
+                  f"QF{qf} checksum {csum:04X}")
+        except Stop as e:
+            bad += 1
+            print(f"STALE {rel:<34} {e}")
+    print(f"{len(pairs) - bad} of {len(pairs)} JED files match their sources")
+    return bad
+
+
 def same_rev(a, b):
     def norm(s):
         s = s.strip().strip('"')
@@ -185,18 +240,22 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("chip", nargs="?", help="U15, cart:U1, memcard:U2, wifi:U1, cart:U2 ...")
     ap.add_argument("--rev", choices=["a", "b"], default="a", help="board revision (default a)")
-    ap.add_argument("--jed-dir", default=os.path.expanduser("~/placard-jed"))
+    ap.add_argument("--jed-dir", default=JED_DIR, help="JED folder (default src/pld/jed)")
     ap.add_argument("--jed", help="use this JED file instead of the one in the JED folder")
     ap.add_argument("--rom", help="ROM image for cart:U2")
     ap.add_argument("--verify-only", action="store_true", help="compare the chip, write nothing")
     ap.add_argument("--dry-run", action="store_true", help="do the checks and print the commands only")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--check-jeds", action="store_true",
+                    help="check every JED file in the JED folder against its source")
     ap.add_argument("--check", action="store_true", help="show which programmer is plugged in")
     a = ap.parse_args()
 
     if a.list:
         do_list(a.jed_dir)
         return
+    if a.check_jeds:
+        sys.exit(1 if do_check_jeds(a.jed_dir) else 0)
     if a.check:
         need_minipro(False)
         sys.exit(subprocess.run(["minipro", "--version"]).returncode)
@@ -222,33 +281,17 @@ def main():
     if chip not in PLDS:
         die(f"'{a.chip}' is not a programmable chip; see --list")
     src, is_b = source_for(chip, a.rev)
-    want = pld_header(src)
     base = os.path.splitext(os.path.basename(src))[0] + ".jed"
     jed = a.jed or os.path.join(a.jed_dir, "rev_b" if is_b else "", base)
     if not os.path.exists(jed):
         die(f"no JED file at {jed}; compile {os.path.relpath(src, REPO)} "
-            "in WinCUPL and copy the .jed there")
+            "in WinCUPL and put the .jed there")
 
-    head, qf, declared, computed = read_jed(jed)
     label = chip.lower() if ":" in chip else chip
     print(f"{label}: {PLDS[chip][1]}" + (" (rev B)" if is_b else ""))
+    want, qf, computed = check_jed(jed, src)
     print(f"  source {os.path.relpath(src, REPO)}: Name {want.get('name')}, Revision {want.get('revision')}")
-    print(f"  JED    {jed}: Name {head.get('name')}, Revision {head.get('revision')}, "
-          f"QF{qf}, checksum {computed:04X}")
-    if declared is None:
-        die("the JED file has no fuse checksum (C field)")
-    if declared != computed:
-        die(f"JED fuse checksum is wrong: file says {declared:04X}, fuses add up to {computed:04X}")
-    if "name" not in head or "revision" not in head:
-        die("the JED header has no Name/Revision lines, so it can't be matched to the source")
-    if head["name"].strip('"').lower() != want.get("name", "").lower():
-        die(f"the JED file is for '{head['name']}', {label} needs '{want.get('name')}'")
-    if not same_rev(head["revision"], want.get("revision", "")):
-        die(f"the JED file is revision {head['revision']}, the source is revision "
-            f"{want.get('revision')}; compile the current source again")
-    if qf not in DEVICE_BY_QF:
-        die(f"QF{qf} is not an ATF22V10C fuse count (expected 5892 or 5828); "
-            "was it compiled for g22v10?")
+    print(f"  JED    {jed}: QF{qf}, checksum {computed:04X}, matches the source")
     device = DEVICE_BY_QF[qf]
 
     need_minipro(a.dry_run)
@@ -261,4 +304,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Stop as e:
+        print("STOP: " + str(e), file=sys.stderr)
+        sys.exit(1)

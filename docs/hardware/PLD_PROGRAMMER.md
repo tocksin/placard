@@ -10,7 +10,8 @@ SSH, so Claude (working through the laptop) can program a chip when
 asked, and the only hands-on part is swapping the chip in the socket.
 
 **Status:** written and checked against minipro 0.7.4's source and chip
-list and with made-up JED files; not yet tried on a Pi or a programmer.
+list and with the JED files in the repository (commands printed, not
+run); not yet tried on a Pi or a programmer.
 The first real chip is the test of the whole chain.
 
 ## What it needs
@@ -20,7 +21,11 @@ The first real chip is the test of the whole chain.
 | Raspberry Pi 3 (B or B+) | With a 5 V 2.5 A supply; the programmer is powered from the Pi's USB port |
 | microSD card, 8 GB or more | |
 | XGecu programmer | **TL866II Plus, T48 or T56.**  See below for the older TL866A / TL866CS |
-| The laptop | WinCUPL makes the JED files there; Windows' own `ssh` and `scp` reach the Pi |
+| The laptop | Windows' own `ssh` reaches the Pi |
+
+The JED files are in the repository, in
+[`src/pld/jed`](../../src/pld/jed/README.md), compiled from the current
+sources.  Nothing has to be compiled to program a chip.
 
 **Which programmer.**  minipro 0.7.4 lists the ATF22V10C for the
 TL866II Plus, T48 and T56 (`Available on: TL866II, T48, T56`), and the
@@ -30,9 +35,8 @@ Placard's PLDs with minipro.  The AT28C256 EEPROM is in every list.
 
 **Why the laptop is in the middle.**  Claude Code asks for 4 GB of
 memory and the Pi 3 has 1 GB, so Claude does not run on the Pi itself.
-The laptop already has WinCUPL (the JED files are made there) and
-Remote Control, so it compiles, copies the JED file to the Pi and runs
-the programming command there over SSH.
+The laptop has Remote Control, so it runs the programming command on
+the Pi over SSH.
 
 ## Setup, hands-on part
 
@@ -87,7 +91,6 @@ sudo udevadm trigger
 sudo usermod -a -G plugdev pi
 cd ~
 git clone https://github.com/tocksin/placard.git
-mkdir -p ~/placard-jed/rev_b
 ```
 
 The build takes a few minutes on a Pi 3.  The udev rule lets the `pi`
@@ -116,23 +119,18 @@ a second, separate read-back and compare.
 
 | Step | Where | What |
 |---|---|---|
-| 1 | Pi | `cd ~/placard && git pull`, so the script checks against the current sources |
-| 2 | Laptop | Compile the chip's `.pld` (current `main`) with WinCUPL to a `.jed` |
-| 3 | Laptop | `scp FILE.jed pi@placard-pi.local:placard-jed/ATF22V10_SYNC.jed` (the name of the `.pld`, ending `.jed`; rev B files go in `placard-jed/rev_b/`) |
-| 4 | Bench | Blank chip into the ZIF socket, in the position the programmer's own drawing shows for a 24-pin chip, lever down |
-| 5 | Pi | `python3 ~/placard/src/scripts/pld_program.py U15` |
-| 6 | Bench | On `DONE`, take the chip out and label it as the last line says (`U15 r12`) |
-
-The JED file keeps the `.pld` file's name whatever WinCUPL called its
-output, because WinCUPL on the laptop is run on a copy with a short
-(8.3) name.
+| 1 | Pi | `cd ~/placard && git pull`, for the current JED files and sources |
+| 2 | Bench | Blank chip into the ZIF socket, in the position the programmer's own drawing shows for a 24-pin chip, lever down |
+| 3 | Pi | `python3 ~/placard/src/scripts/pld_program.py U15` |
+| 4 | Bench | On `DONE`, take the chip out and label it as the last line says (`U15 r12`) |
 
 Before it writes, the script stops if:
 
 - there is no JED file for the chip,
 - the `Name` in the JED header is not the source's `Name` (wrong file),
 - the `Revision` in the JED header is not the source's `Revision` (the
-  JED is stale; compile again),
+  JED is stale and has to be compiled again, see
+  [`src/pld/jed`](../../src/pld/jed/README.md)),
 - the fuse checksum in the file does not match its fuses,
 - the fuse count is not an ATF22V10C's.  WinCUPL's `g22v10` output has
   5892 fuses and is written as minipro's `ATF22V10C(UES)`; a 5828-fuse
@@ -144,7 +142,7 @@ is only good after the `DONE` line.
 ### The chips
 
 `pld_program.py --list` prints this table with each source's current
-revision and whether its JED file is on the Pi yet.
+revision.  The JED files are in `src/pld/jed`.
 
 | Chip | Command | JED file (from the `.pld` of the same name) |
 |---|---|---|
@@ -170,13 +168,14 @@ revision and whether its JED file is on the Pi yet.
 
 Rev B has its own equations for U13, U15, U16, U17 and U35
 (`src/pld/rev_b/`).  Add `--rev b` for those; the JED file is then
-taken from `~/placard-jed/rev_b/`.  The boards on order are rev A, so
+taken from `src/pld/jed/rev_b/`.  The boards on order are rev A, so
 the default is rev A.
 
 Other options: `--verify-only` compares a chip and writes nothing,
 `--dry-run` does the checks and prints the minipro commands without
 running them, `--jed FILE` uses a JED file from somewhere else,
-`--check` shows the programmer.
+`--check` shows the programmer, `--check-jeds` checks every JED file
+in the repository against its source.
 
 ### The cartridge EEPROM
 
@@ -196,8 +195,8 @@ chip's software write protection off first) and verifies it with
 The commands the script ends up running, for use without it:
 
 ```
-minipro -p "ATF22V10C(UES)" -w ATF22V10_SYNC.jed
-minipro -p "ATF22V10C(UES)" -m ATF22V10_SYNC.jed
+minipro -p "ATF22V10C(UES)" -w src/pld/jed/ATF22V10_SYNC.jed
+minipro -p "ATF22V10C(UES)" -m src/pld/jed/ATF22V10_SYNC.jed
 minipro -p AT28C256 -u -w rom_32k.bin
 minipro -p AT28C256 -m rom_32k.bin
 ```
