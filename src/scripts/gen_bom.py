@@ -344,14 +344,14 @@ SHELL_LINES = {
                           mech(2, "M3 hex nut, ISO 4032 (in the front half's bosses)", 0.05, "any M3 nut"),
                           mech(1, "M3 heat-set insert, M3 x 5.7, 4.0 mm hole (card screw from the case's back plate)", 0.20,
                                "any M3 x 5.7 brass heat-set insert")],
-    "Cartridge, 64K": [mech(1, "Cartridge shell, 64K height (front sleeve and back plate)", 4.00,
+    "Cartridge, 64K": [mech(1, "Cartridge shell, 64K height (front and back halves)", 4.00,
                             "3D print, not quoted", CART_SHELL_64K_NOTE),
-                       mech(1, "M3 x 8 button head screw (down through the shell's cap)", 0.10, "any M3 x 8 machine screw"),
-                       mech(1, "M3 hex nut, ISO 4032 (in the back plate's block)", 0.05, "any M3 nut")],
-    "Cartridge, 32K": [mech(1, "Cartridge shell, 32K height (front sleeve and back plate, case/cart_shell_*.stl)", 3.50,
+                       mech(1, "M3 x 16 button head screw (front half and card at H1 to the back half)", 0.10, "any M3 x 16 machine screw"),
+                       mech(1, "M3 hex nut, ISO 4032 (in the back half's boss)", 0.05, "any M3 nut")],
+    "Cartridge, 32K": [mech(1, "Cartridge shell, 32K height (front and back halves, case/cart_shell_*.stl)", 3.50,
                             "3D print, not quoted", CART_SHELL_NOTE),
-                       mech(1, "M3 x 8 button head screw (down through the shell's cap)", 0.10, "any M3 x 8 machine screw"),
-                       mech(1, "M3 hex nut, ISO 4032 (in the back plate's block)", 0.05, "any M3 nut")],
+                       mech(1, "M3 x 16 button head screw (front half and card at H1 to the back half)", 0.10, "any M3 x 16 machine screw"),
+                       mech(1, "M3 hex nut, ISO 4032 (in the back half's boss)", 0.05, "any M3 nut")],
 }
 CASE_NOTE = "CASE.md \"Cost estimate\", 1 unit, China sheet metal, not quoted"
 ACRYLIC_NOTE = "CASE.md \"Cost estimate\", 1 unit, laser-cut acrylic, not quoted"
