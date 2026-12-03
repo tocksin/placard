@@ -1,6 +1,6 @@
 # Board releases
 
-Date: 2026-11-17
+Date: 2026-12-03
 
 Board revisions use letters from A (skipping I, O, Q, S, X, Z). The letter is
 in each board's title block, on its silkscreen ("PLC-100x REV n"), in the
@@ -28,6 +28,14 @@ fab outputs in `kicad/fab/`.
   0 violations, 0 unconnected, 0 parity issues. 32K cart: DRC 0/0/0
   (2026-10-29 export).
 - The 64K cart was not ordered. It stays at rev A until it is ordered.
+- Found on the first build (2026-12-03), main board: the power switch SW1's
+  two bracket holes are in the wrong place (7.0 mm from the terminal row and
+  12.7 mm apart; the part has them 12.7 mm from the row and 5.08 mm apart),
+  so the bracket legs hang 2.7 mm outside the board edge. The three
+  terminals fit and hold the switch. There is no ON/OFF marking (ON is the
+  lever toward the back edge) and X1's pin 1 is marked only by the square
+  pad and the outline's one square corner. [BRINGUP.md](BRINGUP.md) steps 1
+  and 2 say what to do.
 
 ## Rev B (working)
 
@@ -49,3 +57,16 @@ outputs; regenerate them before ordering rev B.
   timing, control) and `schematics/placard_main.pdf` have the new nets; the
   board file is not yet changed.  A rev A board can be hand-modified to
   match: [REVB_MOD.md](REVB_MOD.md).
+- First-build fixes (2026-12-03), footprints in `kicad/lib/placard.pretty`
+  only; the board file is not yet changed (Update Footprints from Library
+  for SW1 and X1, then move and reroute SW1):
+  - SW1 `SW_Toggle_CIT_ANT11TFHQE` redrawn from CIT's ANT catalog (terminal
+    option H): bracket legs 5.08 mm apart, 2.5 mm inside the board edge;
+    terminals 12.7 mm behind them, so 15.2 mm from the edge (rev A: 10 mm).
+    The switch sits 5.2 mm further in; with SW1 where it is now its
+    terminals land on F1, so F1 has to move. The bushing still reaches
+    4.6 mm past the edge.
+  - SW1 silkscreen: ON beside the switch on the terminal 3 side (toward the
+    back edge), OFF on the terminal 1 side.
+  - X1 `Oscillator_DIP-14`: a heavy corner mark outside the outline at
+    pin 1, visible with the can soldered in.

@@ -324,6 +324,24 @@
 			)
 		)
 	)
+	(fp_line
+		(start -3.4 0.4)
+		(end -3.4 3.2)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.4 3.2)
+		(end -0.6 3.2)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
 	(pad "1" thru_hole rect
 		(at 0 0)
 		(size 1.6 1.6)

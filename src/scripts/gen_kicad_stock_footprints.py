@@ -31,9 +31,13 @@ SILK_FIX edits a copy's silkscreen where KiCad's own footprint breaks the
 board's silk-to-pad rule (PCBWay, 0.15 mm): LED_D5.0mm's body circle (r 2.5)
 passes 0.09 mm from pad 1's square corner, so it is drawn at r 2.6 (0.19 mm).
 
+SILK_ADD adds silkscreen to a copy: Oscillator_DIP-14 gets a heavy corner mark
+outside the outline at pin 1 (2026-12-03, from the first build: KiCad's outline
+marks pin 1 only by its one square corner, which the can covers).
+
 Run gen_kicad_kit_footprints.py first (its footprints name the socket models).
 
-Date: 2026-11-16
+Date: 2026-12-03
 """
 
 import os
@@ -82,6 +86,18 @@ SILK_FIX = {
 }
 
 
+def silk_line(x1, y1, x2, y2, w):
+    return ('\t(fp_line\n\t\t(start %g %g)\n\t\t(end %g %g)\n\t\t(stroke\n\t\t\t(width %g)\n'
+            '\t\t\t(type solid)\n\t\t)\n\t\t(layer "F.SilkS")\n\t)\n' % (x1, y1, x2, y2, w))
+
+
+# footprint -> silkscreen added before its first pad (see the docstring)
+SILK_ADD = {
+    # pin 1 corner mark, outside the can's outline (x -2.83, y 2.64) so it shows with X1 soldered in
+    "Oscillator_DIP-14": silk_line(-3.4, 0.4, -3.4, 3.2, 0.3) + silk_line(-3.4, 3.2, -0.6, 3.2, 0.3),
+}
+
+
 def fetch(local_dir, sub, name, url):
     if local_dir:
         with open(os.path.join(local_dir, sub, name), "rb") as fh:
@@ -122,6 +138,9 @@ def main():
         for old, new in SILK_FIX.get(name, []):
             assert s.count(old) == 1, name
             s = s.replace(old, new)
+        if name in SILK_ADD:
+            i = s.index("\t(pad ")
+            s = s[:i] + SILK_ADD[name] + s[i:]
         with open(os.path.join(OUT, name + ".kicad_mod"), "w", newline="\n") as fh:
             fh.write(s)
         print("wrote", name)

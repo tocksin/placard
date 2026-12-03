@@ -1,6 +1,6 @@
 # Bring-up: build order and a test for each chip
 
-Date: 2026-12-02
+Date: 2026-12-03
 
 This is the order to put the chips in, with a quick test after each one.
 Every test needs only a multimeter with DC volts and a frequency counter
@@ -40,8 +40,12 @@ the parts already fitted are gray and the rest
 are outlined.  The temporary straps are drawn in green from pin to pin
 for as long as they stay in, and the step that puts them in has a
 close-up of the socket with every pin numbered.
+Every pin a step asks you to measure or touch is a magenta dot on that
+picture, and a second picture under it shows each of those parts
+enlarged, the same way up, with every pin numbered and the pins to probe
+named.
 `src/scripts/gen_bringup_boards.py` draws them from the parts tables, the
-strap descriptions and the board layout.
+strap descriptions, its list of probe points and the board layout.
 
 ## Before you start
 
@@ -138,51 +142,112 @@ powered up with, so those readings are given as a range.
 
 ### Step 1: the power input, on/off switch and reset
 
-**Parts for this step:**
+**Parts for this step**, in the order they go in:
 
 | Ref | Part | Value or part number | Note |
 |---|---|---|---|
-| J13 | USB-C receptacle (power only) | GCT USB4125-GF-A-0190 |  |
+| J13 | USB-C receptacle (power only) | GCT USB4125-GF-A-0190 | first: it is the hardest part on the board to solder |
 | R1, R2 | Resistor | 5.1k | CC1 and CC2 to GND; without them a USB-C supply gives no 5 V |
-| F1 | Polyfuse, 3 A hold | Bourns MF-RG300-0 | not polarised |
-| D7 | TVS diode, fused VBUS (VFUSE) to GND | Littelfuse SA5.0A | band (cathode) to VFUSE |
-| SW1 | Toggle switch, on/off | CIT ANT11TFHQE |  |
-| C41 | Electrolytic capacitor, on +5V (after K1) | 220 µF (Rubycon 25YXJ220M6.3X11) | + to +5V, stripe to GND |
-| K1 | Relay | Omron G5LE-1 DC5 | COM (pin 1) = +5V, NC (pin 4) = VON, NO (pin 3) = R64 |
 | R64 | Resistor, K1's NO contact to GND | 22 Ω | drains +5V while reset is held |
-| SW2 | Tactile reset button, VON to the coil (KCOIL) | C&K PTS645VL58-2 LFS |  |
-| D8 | Schottky diode, across K1's coil | 1N5817 (black) | band (cathode) to KCOIL |
 | R59 | Resistor, power LED | 1k |  |
-| D18 | Power LED, red 5 mm, +5V (after K1) to GND | Kingbright WP7113ID | long lead (anode) to R59, flat side (cathode) to GND |
+| D7 | TVS diode, fused VBUS (VFUSE) to GND | Littelfuse SA5.0A | **polarised:** band (cathode) on the silkscreen's line, to VFUSE |
+| D8 | Schottky diode, across K1's coil | 1N5817 (black) | **polarised:** band (cathode) on the silkscreen's line, to KCOIL |
+| SW2 | Tactile reset button, VON to the coil (KCOIL) | C&K PTS645VL58-2 LFS |  |
+| SW1 | Toggle switch, on/off | CIT ANT11TFHQE | rev A boards: only the three terminals solder in (see below) |
 | TP1, TP2 | Test point loop, GND | Keystone 5011 (black) | clip points for the ground test lead |
 | TP3 | Test point loop, +5V (after K1) | Keystone 5010 (red) |  |
+| D18 | Power LED, red 5 mm, +5V (after K1) to GND | Kingbright WP7113ID | **polarised:** long lead (anode) to R59, flat side (cathode) to GND |
+| F1 | Polyfuse, 3 A hold | Bourns MF-RG300-0 | not polarised |
+| C41 | Electrolytic capacitor, on +5V (after K1) | 220 µF (Rubycon 25YXJ220M6.3X11) | **polarised:** the stripe on the can is the negative lead; the other lead goes to the hole marked + |
+| K1 | Relay | Omron G5LE-1 DC5 | COM (pin 1) = +5V, NC (pin 4) = VON, NO (pin 3) = R64; fits one way only |
 
 ![Step 1: the parts to fit, highlighted on the board](bringup_boards/step01_board.png)
+
+![Step 1: where to probe, pin by pin, on F1, SW1, D7, K1, D8, C41, TP1 and TP3](bringup_boards/step01_probes.png)
 
 Fit only these power input parts on the bare board (power sheet).
 Leave U40, C40 and C47 (the 3.3 V regulator) for step 23, with the SD card.
 
+**Order.**  Solder the USB-C receptacle J13 first, while the board is
+bare and lies flat: its six small surface pads are the hardest joints on
+the board, and nothing is in the iron's way yet.  Then work from the
+lowest part to the tallest, so the board can lie upside down on the
+bench with each part held against it while you solder:
+
+1. J13, the USB-C receptacle.
+2. The resistors R1, R2, R59, R64 and the diodes D7, D8.
+3. SW2, the reset button.
+4. SW1, the power switch.
+5. The test point loops TP1, TP2, TP3.
+6. D18, the power LED.
+7. F1, the polyfuse.
+8. C41, the capacitor.
+9. K1, the relay.
+
+The same rule holds for every later step: lowest parts first, tallest
+last.
+
+**Polarity.**  Four of these parts only work one way round.  Check each
+one before you solder it and again before the power goes on:
+
+- **Diodes D7 and D8:** the body has a band (a line) at one end.  The
+  silkscreen outline has a line at one end too.  Put the band on the
+  line.
+- **Capacitor C41:** the can has a stripe down one side; the lead beside
+  the stripe is the negative one (it is also the shorter lead).  The
+  silkscreen marks the positive hole with a +.  So the lead away from the
+  stripe goes in the + hole, and the stripe faces away from the +.
+- **LED D18:** the long lead is the anode; the flat on the rim is the
+  cathode and goes on the flat side of the silkscreen outline.
+
+**The power switch on a rev A board.**  The switch's two bracket legs
+don't reach the board on rev A: its footprint put their holes in the
+wrong place, so the legs hang just outside the board's edge and the two
+holes drilled for them stay empty.  Solder the three terminals; they hold the
+switch.  Rev A also has no ON and OFF marking.  ON is with the lever
+toward the back of the board (the edge with the USB-C receptacle), OFF
+with the lever toward the front.  The first check below confirms it with
+the meter before any power is applied.  (Rev B moves the holes under the
+legs and prints ON and OFF beside the switch.)
+
 **Before power** (meter on ohms and diode test, no supply plugged in):
 
+- **Set SW1 to OFF** (lever toward the front).  Confirm on ohms between
+  SW1's middle terminal (pin 2, VON) and the terminal nearer the front of
+  the board (pin 1, VFUSE): open with the switch OFF, under 1 Ω with it
+  ON.  Leave it OFF.
 - VBUS (F1's input) to GND and +5V (TP3) to GND: open, not a short.
 - D7 on diode test from GND to VFUSE: about 0.6 V forward, open the other
   way.  Reversed, it shorts the supply and F1 trips.
 - D8 on diode test from GND to KCOIL: about 0.3 V forward.  Reversed, it
   shorts VON as soon as SW2 is pressed.
-- C41's + lead goes to +5V (K1's COM side).
+- C41's + lead goes to +5V (K1's COM side): its stripe faces away from
+  the silkscreen's +.
 
-**Checks.**  Plug in a 5 V USB-C supply (3 A).  TP1 and TP2 are GND
+**First power-up.**  With SW1 OFF, plug in a 5 V USB-C supply (3 A).
+Nothing should happen yet: D18 stays dark.  Then, without the meter:
+
+1. **Switch SW1 on.**  The power LED D18 lights at once.  If it doesn't,
+   switch off and unplug: check D18's polarity, the supply, and the
+   joints of J13, F1, SW1 and K1.
+2. **Press the reset button SW2 and let go.**  K1 clicks and D18 goes
+   dark for as long as the button is down, then lights again.  A quick
+   tap gives a quick blink.  That shows the relay, its diode D8 and the
+   button all work.  If the LED stays lit, check SW2, D8's polarity and
+   K1's coil joints.
+
+**Voltage checks.**  Now take the meter.  TP1 and TP2 are GND
 and TP3 is +5V: clip the black test lead to TP1 for the meter's ground.
 
 | Check | SW1 | SW2 | Expect |
 |---|---|---|---|
-| VBUS and VFUSE | off | up | 4.75-5.25 V; stop if above 5.5 V |
-| VON, +5V | off | up | 0 V |
-| VON and +5V | on | up | the same as VFUSE, within 0.05 V |
-| D18 (power LED) | on | up | lit |
+| VON and +5V (TP3) | on | up | 4.75-5.25 V; stop if above 5.5 V |
+| VBUS and VFUSE | on | up | the same as +5V, within 0.05 V |
 | +5V | on | held | 0 V; K1 clicks, D18 goes dark |
 | VON | on | held | still 5 V |
 | +5V | on | let go | back to 5 V, D18 lit |
+| VBUS and VFUSE | off | up | 4.75-5.25 V |
+| VON, +5V | off | up | 0 V, D18 dark |
 
 Pass when every row above reads as listed.
 
@@ -194,15 +259,21 @@ Pass when every row above reads as listed.
 
 | Ref | Part | Value or part number | Note |
 |---|---|---|---|
-| X1 | Oscillator, 25.175 MHz, full-size DIP-14 can | ECS ECS-100A-251.7 | no socket: solder it in, pin 1 (dot or square corner) on the footprint's pin 1 |
+| X1 | Oscillator, 25.175 MHz, full-size DIP-14 can | ECS ECS-100A-251.7 | no socket: solder it in, pin 1 (dot or square corner) on the footprint's pin 1 (the square pad) |
 | C43 | Capacitor, beside X1 | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
 
 ![Step 2: the parts to fit, highlighted on the board](bringup_boards/step02_board.png)
 
+![Step 2: where to probe, pin by pin, on X1 and U15](bringup_boards/step02_probes.png)
+
 Fit only the 25.175 MHz oscillator X1 and its decoupler C43 (100 nF);
 every other part goes in with the step that first needs it.  X1 has no
 socket: solder it in, with the can's dot or square corner (pin 1) on
-the footprint's pin 1.
+the footprint's pin 1.  Pin 1 is the square pad, at the one square corner
+of the silkscreen outline (the other three corners are rounded); the
+picture below marks it.  A rev A board has no other pin 1 mark; rev B
+adds a heavy corner mark outside the outline.  C43 (lower profile) goes
+in before X1.
 
 X1's pins are under the can, so probe at U15's bare pads (the Sync PLD;
 its socket isn't in until step 3):
@@ -222,6 +293,8 @@ its socket isn't in until step 3):
 | C15 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
 
 ![Step 3: the parts to fit, highlighted on the board](bringup_boards/step03_board.png)
+
+![Step 3: where to probe, pin by pin, on U15](bringup_boards/step03_probes.png)
 
 **Program first:** U15 Sync from `ATF22V10_SYNC.pld` (rev 12); verify
 and label it.
@@ -254,6 +327,8 @@ which R4 holds it at until step 12.
 
 ![Step 4: the parts to fit, highlighted on the board](bringup_boards/step04_board.png)
 
+![Step 4: where to probe, pin by pin, on U13](bringup_boards/step04_probes.png)
+
 **Program first:** U13 H counter from `ATF22V10_HCOUNT.pld` (rev 08);
 verify and label it.
 
@@ -283,6 +358,8 @@ power switch.  H9:H3 count groups of 8 clocks, 28-127, 800 clocks a line.
 | R61, R62 | Resistor, sync series (beside U13 and U15) | 47 ohm |  |
 
 ![Step 5: the parts to fit, highlighted on the board](bringup_boards/step05_board.png)
+
+![Step 5: where to probe, pin by pin, on U14](bringup_boards/step05_probes.png)
 
 **Program first:** U14 V counter from `ATF22V10_VCOUNT.pld` (rev 03);
 verify and label it.
@@ -331,6 +408,8 @@ instead means the sync isn't right.*
 | (leads) | Test leads, 2: a clip on one end, a probe tip on the other | in the kit | one for ground, one for power |
 
 ![Step 6: the parts to fit, highlighted on the board](bringup_boards/step06_board.png)
+
+![Step 6: where to probe, pin by pin, on U16](bringup_boards/step06_probes.png)
 
 **Program first:** U16 color decoder from `ATF22V10_COLORDECODER.pld`
 (rev 07); verify and label it.
@@ -421,6 +500,8 @@ S2 stay until step 11.
 
 ![Step 7: the parts to fit, highlighted on the board](bringup_boards/step07_board.png)
 
+![Step 7: where to probe, pin by pin, on U7, U8, U9 and U10](bringup_boards/step07_probes.png)
+
 **Program first:** U7, U8, U9 and U10 address muxes, four copies of
 `ATF22V10_QUAD_MUX.pld` (rev 02); verify and label them.
 
@@ -467,6 +548,8 @@ mux's wiring or its H or V input.
 | S4 | Strap (temporary), in U11's socket | 10k | out at step 12 |
 
 ![Step 8: the parts to fit, highlighted on the board](bringup_boards/step08_board.png)
+
+![Step 8: where to probe, pin by pin, on U16](bringup_boards/step08_probes.png)
 
 U31 and U22 need no programming.  U22 must be marked SN74F377AN (the
 silkscreen above its socket says 74F377), not the CD74HCT377E that goes
@@ -517,6 +600,8 @@ only MODE0 and MODE1 (pins 10, 11); the pixel pins are driven by U22 now.
 
 ![Step 9: the parts to fit, highlighted on the board](bringup_boards/step09_board.png)
 
+![Step 9: where to probe, pin by pin, on U2](bringup_boards/step09_probes.png)
+
 **Program first:** U2 Branch from `ATF22V10_BRANCH.pld` (rev 15); verify
 and label it.
 
@@ -551,6 +636,8 @@ white in 1, 2 and 8 bpp and bright green (color 15) in 4 bpp.*
 
 ![Step 10: the parts to fit, highlighted on the board](bringup_boards/step10_board.png)
 
+![Step 10: where to probe, pin by pin, on U12](bringup_boards/step10_probes.png)
+
 **Program first:** U12 I/O decode from `ATF22V10_IO_DECODE.pld`
 (rev 07); verify and label it.
 
@@ -579,6 +666,8 @@ now across the whole screen.*
 | D12-D17 | Diode, row tint | 1N4148 | band (cathode) as on the silkscreen |
 
 ![Step 11: the parts to fit, highlighted on the board](bringup_boards/step11_board.png)
+
+![Step 11: where to probe, pin by pin, on U35](bringup_boards/step11_probes.png)
 
 **Program first:** U35 audio and mode slots from `ATF22V10_AUDIO.pld`
 (rev 04); verify and label it.  U23 needs no programming; it is the
@@ -620,6 +709,8 @@ lines are black.*
 | JP2 shunt | Jumper shunt | Sullins QPC02SXGN-RC | on only for the write check |
 
 ![Step 12: the parts to fit, highlighted on the board](bringup_boards/step12_board.png)
+
+![Step 12: where to probe, pin by pin, on U15, U11, U25 and TP1](bringup_boards/step12_probes.png)
 
 **Program first:** U11 memory control from `ATF22V10_MEM_CTRL.pld`
 (rev 10); verify and label it.  U25 needs no programming.
@@ -709,6 +800,8 @@ each bit toggles at half the frequency of the bit below it.
 
 ![Step 13: the parts to fit, highlighted on the board](bringup_boards/step13_board.png)
 
+![Step 13: where to probe, pin by pin, on U17, U1, U2 and U35](bringup_boards/step13_probes.png)
+
 **Program first:** U1 State from `ATF22V10_STATE.pld` (rev 15) and U17
 instruction register from `ATF22V10_IR.pld` (rev 01); verify and label
 them.
@@ -754,6 +847,8 @@ register at 02h, no register loads but AC, no writes and no PC loads.
 
 ![Step 14: the parts to fit, highlighted on the board](bringup_boards/step14_board.png)
 
+![Step 14: where to probe, pin by pin, on U3](bringup_boards/step14_probes.png)
+
 **Program first:** U3 PC low from `ATF22V10_PC_COUNTER8.pld` (rev 02);
 verify and label it.
 
@@ -788,6 +883,8 @@ or the same frequency as its neighbor, points at that pin.
 
 ![Step 15: the parts to fit, highlighted on the board](bringup_boards/step15_board.png)
 
+![Step 15: where to probe, pin by pin, on U4](bringup_boards/step15_probes.png)
+
 **Program first:** U4 PC high from `ATF22V10_PC_COUNTER8.pld` (rev 02),
 the same file as U3; verify and label it.
 
@@ -819,6 +916,8 @@ and each bit is half the one below.
 | R5-R12 | Resistor, source buffers to the data bus | 47 ohm |  |
 
 ![Step 16: the parts to fit, highlighted on the board](bringup_boards/step16_board.png)
+
+![Step 16: where to probe, pin by pin, on U18 and U26](bringup_boards/step16_probes.png)
 
 These two carry every constant and every branch target, so the ROM can't
 even stop in a loop without them.  They go in together, ahead of the
@@ -927,6 +1026,8 @@ the X and Y registers and they aren't in yet.
 
 ![Step 17: the parts to fit, highlighted on the board](bringup_boards/step17_board.png)
 
+![Step 17: where to probe, pin by pin, on U4](bringup_boards/step17_probes.png)
+
 ![The 32K cartridge board and its parts](bringup_boards/cartridge_32k_board.png)
 
 Build the 32K cartridge: sockets and C1-C3 (100 nF) first, then program
@@ -987,6 +1088,8 @@ cartridge and for U18 and U26 from step 16.  If it is anything else:
 
 ![Step 18: the parts to fit, highlighted on the board](bringup_boards/step18_board.png)
 
+![Step 18: where to probe, pin by pin, on U4](bringup_boards/step18_probes.png)
+
 **Program first:** U5 ALU low and U6 ALU high, two copies of
 `ALU_SHR.pld` (rev 07); verify and label them.
 
@@ -1026,6 +1129,8 @@ got lost inside the stage, so start with the first row.)
 
 ![Step 19: the parts to fit, highlighted on the board](bringup_boards/step19_board.png)
 
+![Step 19: where to probe, pin by pin, on U4](bringup_boards/step19_probes.png)
+
 Turn off the power switch.  Insert U27 into its socket.  Turn on the
 power switch.  Stage 2 clears and shifts the accumulator, which puts AC on
 the bus through U27, then branches to an address held in AC.  It passes,
@@ -1051,6 +1156,8 @@ pins to U27's inputs.
 | C21 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
 
 ![Step 20: the parts to fit, highlighted on the board](bringup_boards/step20_board.png)
+
+![Step 20: where to probe, pin by pin, on U4](bringup_boards/step20_probes.png)
 
 Turn off the power switch.  Insert U21 into its socket.  Turn on the
 power switch.  Stage 3 loads Y with four page numbers and reads a byte
@@ -1093,6 +1200,8 @@ screen) point at the two rows that blink.*
 | C20 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
 
 ![Step 21: the parts to fit, highlighted on the board](bringup_boards/step21_board.png)
+
+![Step 21: where to probe, pin by pin, on U4 and U3](bringup_boards/step21_probes.png)
 
 Turn off the power switch.  Insert U20 into its socket.  Turn on the
 power switch.  Stage 4 loads X with a walking bit and reads a ROM table
@@ -1295,6 +1404,8 @@ start-up (counted by the page test).  It takes about 20 minutes.
 
 ![Step 23: the parts to fit, highlighted on the board](bringup_boards/step23_board.png)
 
+![Step 23: where to probe, pin by pin, on U38 and U42](bringup_boards/step23_probes.png)
+
 **Program first:** U38 shared port from `ATF22V10_PORT.pld` (rev 05) and
 U42 PS/2 receiver from `ATF22V10_PS2.pld` (rev 03); verify and label
 them.
@@ -1387,6 +1498,8 @@ the mouse moved (MOUSE_INIT 00, X 120, Y 45).*
 | J6 | Audio line out jack, 3.5 mm TRRS | Tensility 54-00174 |  |
 
 ![Step 24: the parts to fit, highlighted on the board](bringup_boards/step24_board.png)
+
+![Step 24: where to probe, pin by pin, on U36](bringup_boards/step24_probes.png)
 
 Turn off the power switch.  Insert the DAC register U36 into its socket
 and fit its supply
