@@ -130,13 +130,34 @@ capacitance), so "an empty bus reads FF" holds only when nothing has driven
 it for a while.  No step relies on either: the nop run of steps 13-16
 ignores the bus, and from step 17 on a chip always drives it.
 
-**Meter readings.**  The frequency is what the counter shows; the DC
+**Meter readings.**  Set the multimeter to **DC volts** for every
+voltage reading, with its black lead on GND (TP1 or TP2), and to its
+frequency (Hz) range for every frequency reading.  The frequency is what
+the counter shows; the DC
 average is what the volts range shows for a signal that toggles faster
-than the meter can follow (the duty cycle times 5 V).  Many meters count
+than the meter can follow (the duty cycle times the high level).  Many meters count
 only up to about 10 MHz, so the fastest signals (the 25.175 MHz clock,
 H0 at 12.59 MHz) may read wrong or zero; the slower bits next to them show
 the same thing.  In steps 13-16 the CPU's speed depends on what the RAM
-powered up with, so those readings are given as a range.
+powered up with, so those readings are wider ranges.
+
+**Every reading is a range.**  A reading passes anywhere inside the range
+given for it and fails outside.  The ranges come from these limits
+(`src/scripts/bringup_signals.py` works them out):
+
+| Reading | Range | Why |
+|---|---|---|
+| +5V supply, or a pin pulled up to it | 4.75 to 5.25 V | the USB supply's limits |
+| GND pin | 0 to 0.05 V | |
+| a steady high ("5 V", a logic 1) | 3.5 to 5.25 V | an ATF22V10C output with no load sits between about 3.5 V and the supply |
+| a steady low ("0 V", a logic 0) | 0 to 0.4 V | |
+| a toggling pin's DC average | its duty cycle between those levels | 50 % high gives 1.75 to 2.85 V |
+| the 25.175 MHz clock's DC average | 1.4 to 3.35 V | X1's duty cycle is 40 to 60 % |
+| a frequency | 1 % either side | the oscillator is within 0.01 %; the rest is the meter |
+
+Where the text says a pin "reads 5 V", is "high" or is a 1, it means
+3.5 to 5.25 V; "0 V", "low" or a 0 means 0 to 0.4 V.  Anything in
+between on a pin that should be steady is a fault.
 
 ## Power
 
@@ -214,12 +235,13 @@ legs and prints ON and OFF beside the switch.)
 
 - **Set SW1 to OFF** (lever toward the front).  Confirm on ohms between
   SW1's middle terminal (pin 2, VON) and the terminal nearer the front of
-  the board (pin 1, VFUSE): open with the switch OFF, under 1 Ω with it
+  the board (pin 1, VFUSE): open (over 1 MΩ) with the switch OFF, under 1 Ω with it
   ON.  Leave it OFF.
-- VBUS (F1's input) to GND and +5V (TP3) to GND: open, not a short.
-- D7 on diode test from GND to VFUSE: about 0.6 V forward, open the other
+- VBUS (F1's input) to GND and +5V (TP3) to GND: open (over 10 kΩ once
+  the reading settles), not a short (under 10 Ω).
+- D7 on diode test from GND to VFUSE: 0.5 to 0.8 V forward, open the other
   way.  Reversed, it shorts the supply and F1 trips.
-- D8 on diode test from GND to KCOIL: about 0.3 V forward.  Reversed, it
+- D8 on diode test from GND to KCOIL: 0.15 to 0.45 V forward.  Reversed, it
   shorts VON as soon as SW2 is pressed.
 - C41's + lead goes to +5V (K1's COM side): its stripe faces away from
   the silkscreen's +.
@@ -241,13 +263,13 @@ and TP3 is +5V: clip the black test lead to TP1 for the meter's ground.
 
 | Check | SW1 | SW2 | Expect |
 |---|---|---|---|
-| VON and +5V (TP3) | on | up | 4.75-5.25 V; stop if above 5.5 V |
-| VBUS and VFUSE | on | up | the same as +5V, within 0.05 V |
-| +5V | on | held | 0 V; K1 clicks, D18 goes dark |
-| VON | on | held | still 5 V |
-| +5V | on | let go | back to 5 V, D18 lit |
-| VBUS and VFUSE | off | up | 4.75-5.25 V |
-| VON, +5V | off | up | 0 V, D18 dark |
+| VON and +5V (TP3) | on | up | 4.75 to 5.25 V; stop if above 5.5 V |
+| VBUS and VFUSE | on | up | 4.75 to 5.25 V, and 0 to 0.05 V above the +5V reading |
+| +5V | on | held | 0 to 0.1 V; K1 clicks, D18 goes dark |
+| VON | on | held | still 4.75 to 5.25 V |
+| +5V | on | let go | back to 4.75 to 5.25 V, D18 lit |
+| VBUS and VFUSE | off | up | 4.75 to 5.25 V |
+| VON, +5V | off | up | 0 to 0.1 V, D18 dark |
 
 Pass when every row above reads as listed.
 
@@ -278,9 +300,17 @@ in before X1.
 X1's pins are under the can, so probe at U15's bare pads (the Sync PLD;
 its socket isn't in until step 3):
 
-- Power on: +5 V on U15 pin 24 and 0 V on pin 12.
-- X1's output (CLK) reads **25.175 MHz**, 2.5 V average, at U15 pin 1.  If the meter doesn't reach that, skip it: step 3 shows the
-  clock divided down.
+1. Set the multimeter to **DC volts**, black lead on TP1 (GND).  Turn
+   the power on.
+2. U15 pin 24 (+5 V) reads **4.75 to 5.25 V** and pin 12 (GND) **0 to
+   0.05 V**.
+3. Still on DC volts, measure X1's output (CLK) at U15 pin 1:
+   **1.4 to 3.35 V** (the clock's average; nominally 2.5 V).  A
+   reading of 0 to 0.4 V or above 3.5 V means the clock is not running:
+   check that X1 is the right way round and its four joints.
+4. Then switch the meter to frequency and measure the same pin:
+   **24.92 to 25.43 MHz** (25.175 MHz).  If the meter doesn't reach that,
+   skip this reading: step 3 shows the clock divided down.
 
 ### Step 3: Sync PLD (U15)
 
@@ -304,11 +334,11 @@ power switch.  The Sync PLD's H2:H0 count the clock by themselves.
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
-| H0 (pin 14) | 12.59 MHz | 50 % | 2.50 V |
-| H1 (pin 15) | 6.294 MHz | 50 % | 2.50 V |
-| H2 (pin 16) | 3.147 MHz | 50 % | 2.50 V |
-| CLK_E (pin 9, input) | 25.175 MHz | 50 % | 2.50 V |
-| /WE (pin 20) | 0 | | 5 V (output off while RUN is low, pull-up R63) |
+| H0 (pin 14) | 12.46 to 12.72 MHz | 50 % | 1.75 to 2.85 V |
+| H1 (pin 15) | 6.231 to 6.357 MHz | 50 % | 1.75 to 2.85 V |
+| H2 (pin 16) | 3.116 to 3.178 MHz | 50 % | 1.75 to 2.85 V |
+| CLK_E (pin 9, input) | 24.92 to 25.43 MHz | 50 % | 1.4 to 3.35 V |
+| /WE (pin 20) | 0 |  | 4.75 to 5.25 V (output off while RUN is low, pull-up R63) |
 
 CLK_E is the clock straight from X1, before the long track that takes it
 to every other chip (CPU.md, "RAM write timing"); U15 makes the RAM's
@@ -337,13 +367,13 @@ power switch.  H9:H3 count groups of 8 clocks, 28-127, 800 clocks a line.
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
-| H3 (pin 14) | 1.573 MHz | 50.0 % | 2.50 V |
-| H4 (pin 15) | 786.7 kHz | 50.0 % | 2.50 V |
-| H5 (pin 16) | 377.6 kHz | 52.0 % | 2.60 V |
-| H6 (pin 17) | 188.8 kHz | 52.0 % | 2.60 V |
-| H7 (pin 18) | 94.41 kHz | 52.0 % | 2.60 V |
-| H8 (pin 19) | 62.94 kHz | 64.0 % | 3.20 V |
-| H9 (pin 20) | 31.47 kHz | 64.0 % | 3.20 V |
+| H3 (pin 14) | 1.557 to 1.589 MHz | 50.0 % | 1.75 to 2.85 V |
+| H4 (pin 15) | 778.8 to 794.6 kHz | 50.0 % | 1.75 to 2.85 V |
+| H5 (pin 16) | 373.8 to 381.4 kHz | 52.0 % | 1.8 to 2.95 V |
+| H6 (pin 17) | 186.9 to 190.7 kHz | 52.0 % | 1.8 to 2.95 V |
+| H7 (pin 18) | 93.47 to 95.35 kHz | 52.0 % | 1.8 to 2.95 V |
+| H8 (pin 19) | 62.31 to 63.57 kHz | 64.0 % | 2.2 to 3.55 V |
+| H9 (pin 20) | 31.16 to 31.78 kHz | 64.0 % | 2.2 to 3.55 V |
 
 ### Step 5: V counter PLD (U14)
 
@@ -376,16 +406,16 @@ instead means the sync isn't right.*
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
-| V0 (pin 14) | 15.7 kHz | 50.1 % | 2.50 V |
-| V1 (pin 23) | 7.852 kHz | 50.1 % | 2.50 V |
-| V2 (pin 22) | 3.956 kHz | 50.3 % | 2.51 V |
-| V3 (pin 15) | 1.978 kHz | 50.3 % | 2.51 V |
-| V4 (pin 16) | 959 Hz | 51.2 % | 2.56 V |
-| V5 (pin 21) | 479.5 Hz | 51.2 % | 2.56 V |
-| V6 (pin 20) | 239.8 Hz | 51.2 % | 2.56 V |
-| V7 (pin 17) | 119.9 Hz | 51.2 % | 2.56 V |
-| V8 (pin 18) | 59.94 Hz | 51.2 % | 2.56 V |
-| V9 (pin 19) | 59.94 Hz | 97.5 % | 4.88 V |
+| V0 (pin 14) | 15.54 to 15.86 kHz | 50.1 % | 1.75 to 2.85 V |
+| V1 (pin 23) | 7.773 to 7.931 kHz | 50.1 % | 1.75 to 2.85 V |
+| V2 (pin 22) | 3.916 to 3.996 kHz | 50.3 % | 1.75 to 2.85 V |
+| V3 (pin 15) | 1.958 to 1.998 kHz | 50.3 % | 1.75 to 2.85 V |
+| V4 (pin 16) | 949.4 to 968.6 Hz | 51.2 % | 1.75 to 2.9 V |
+| V5 (pin 21) | 474.7 to 484.3 Hz | 51.2 % | 1.75 to 2.9 V |
+| V6 (pin 20) | 237.4 to 242.2 Hz | 51.2 % | 1.75 to 2.9 V |
+| V7 (pin 17) | 118.7 to 121.1 Hz | 51.2 % | 1.75 to 2.9 V |
+| V8 (pin 18) | 59.34 to 60.54 Hz | 51.2 % | 1.75 to 2.9 V |
+| V9 (pin 19) | 59.34 to 60.54 Hz | 97.5 % | 3.4 to 5.15 V |
 
 ### Step 6: color decoder (U16)
 
@@ -462,10 +492,10 @@ or fine vertical stripes that repeat every 8 pixels.  Yours will differ.*
 
 1. Touch the ground probe to each of these pins in turn: the screen
    turns **black** (1 bpp, every pixel 0), and every output (pins 15-22)
-   reads 0 V.
+   reads 0 to 0.4 V.
 2. Touch the power probe to each of them in turn: the screen turns
    **white** with a black border (8 bpp, every pixel FF), and every
-   output reads 28.77 kHz, 73.1 %, 3.66 V.
+   output reads 28.48 to 29.06 kHz, 73.1 % high, 2.55 to 3.95 V.
 
 | 1. Every pin grounded | 2. Every pin at power |
 |---|---|
@@ -520,9 +550,9 @@ the levels the CPU side came up at, so look only for a toggling signal:
 
 | Address bits | Video read gives | Reading |
 |---|---|---|
-| A15:A9 | H9:H3 (the byte column) | toggling: a frequency, DC average between 0 and 5 V |
+| A15:A9 | H9:H3 (the byte column) | toggling: a frequency of 50 Hz or more, DC average 0.5 to 4.5 V |
 | A6:A2 | V6:V2 (the line) | toggling |
-| A8, A7, A1, A0 | row bits from the audio PLD U35 (not in yet) | may sit at 0 V or 5 V until step 11 |
+| A8, A7, A1, A0 | row bits from the audio PLD U35 (not in yet) | may sit low (0 to 0.4 V) or high (3.5 to 5.25 V) until step 11 |
 
 A bit in the first two rows that sits still at 0 V or 5 V points at that
 mux's wiring or its H or V input.
@@ -691,8 +721,8 @@ lines are black.*
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
-| BLANK_RD (pin 23) | 62.16 kHz | 2.0 % | 0.10 V |
-| /MODE_LD (pin 22) | 31.47 kHz | 99.0 % | 4.95 V |
+| BLANK_RD (pin 23) | 61.54 to 62.78 kHz | 2.0 % | 0.05 to 0.5 V |
+| /MODE_LD (pin 22) | 31.16 to 31.78 kHz | 99.0 % | 3.45 to 5.25 V |
 
 ### Step 12: memory control (U11) and map register (U25)
 
@@ -733,15 +763,15 @@ both frequencies alike.
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
-| Sync PIXEL_ENABLE (pin 19) | 2.365 MHz | 9.4 % | 0.47 V |
-| Mem ctrl /RAM_OE (pin 18) | 2.365 MHz | 95.3 % | 4.77 V |
-| Mem ctrl RUN (pin 17, input) | 0 | | 0 V |
-| Sync /WE (U15 pin 20) | 0 | | 5 V (output off, pull-up) |
-| Mem ctrl /ROM_OE (pin 19) | 0 | | 5 V |
-| Map register Q0-Q7 (pins 2, 5, 6, 9, 12, 15, 16, 19) | 0 | | 0 V (held clear by RUN) |
+| Sync PIXEL_ENABLE (pin 19) | 2.341 to 2.389 MHz | 9.4 % | 0.3 to 0.9 V |
+| Mem ctrl /RAM_OE (pin 18) | 2.341 to 2.389 MHz | 95.3 % | 3.3 to 5.05 V |
+| Mem ctrl RUN (pin 17, input) | 0 |  | 0 to 0.4 V |
+| Sync /WE (U15 pin 20) | 0 |  | 4.75 to 5.25 V (output off, pull-up) |
+| Mem ctrl /ROM_OE (pin 19) | 0 |  | 3.5 to 5.25 V |
+| Map register Q0-Q7 (pins 2, 5, 6, 9, 12, 15, 16, 19) | 0 |  | 0 to 0.4 V (held clear by RUN) |
 
 **Writes.**  Turn off the power switch, put the shunt on JP2 (RUN to
-+5 V) and turn the power on.  One end of R4 is RUN and now reads 5 V;
++5 V) and turn the power on.  One end of R4 is RUN and now reads 4.75 to 5.25 V;
 the other end is GND.
 Clip the ground test lead to TP1 (GND) and touch its tip to
 U15 pin 10 (RW, a store; the State PLD that drives it isn't in yet; the
@@ -751,12 +781,12 @@ every clock that isn't a video read:
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
-| Sync /WE (U15 pin 20), RUN high, RW low | 22.81 MHz | 54.7 % | 2.73 V |
+| Sync /WE (U15 pin 20), RUN high, RW low | 22.58 to 23.04 MHz | 54.7 % | 1.9 to 3.1 V |
 
 Each of these stores writes FF (the bus pull-ups) to the one CPU-side
 address the muxes point at, so one byte of the picture may change; that
 is harmless.  Turn off the power switch, unclip the lead and take the
-shunt off JP2.  Turn the power on: /WE reads a steady 5 V again.
+shunt off JP2.  Turn the power on: /WE reads a steady 4.75 to 5.25 V again.
 
 ## CPU, before the cartridge
 
@@ -781,7 +811,7 @@ instruction's path (2, 3 or 4 clocks) from the data bus, not from the
 instruction register, and with no ROM the only thing on the bus is the
 RAM byte of the last video read, fading back to FF.  So how fast the PC
 counts depends on what the RAM powered up with.  What does not vary: a
-counter bit is high half the time, so every PC bit averages 2.5 V, and
+counter bit is high half the time, so every PC bit averages 1.75 to 2.85 V (nominally 2.5 V), and
 each bit toggles at half the frequency of the bit below it.
 
 ### Step 13: State PLD (U1) and instruction register PLD (U17)
@@ -814,22 +844,22 @@ cycles:
 
 | Pin | Frequency | DC average |
 |---|---|---|
-| Instruction register I1 (U17 pin 15) | 0 | 5 V |
-| Instruction register I0, I2-I7 (U17 pins 14, 16-21) | 0 | 0 V |
-| State Q0 (pin 18) | 8 to 9.3 MHz | 1.7 to 2.6 V |
-| State PC_ENABLE (pin 15) | 8 to 9.3 MHz | 1.7 to 2.6 V |
-| State /LOAD_INSTR (pin 14) | 8 to 9.3 MHz | 3.2 to 3.4 V |
-| State /LOAD_IMM (pin 19) | 5.4 to 8 MHz | 3.4 to 3.9 V |
-| State /LOAD_AC (pin 22) | 8 to 9.3 MHz | 3.2 to 3.4 V |
-| State /LOAD_X, /LOAD_Y (pins 20, 21) | 0 | 5 V |
-| State R/W (pin 23) | 0 | 5 V |
-| State X_ENABLE, Y_ENABLE (pins 16, 17) | 0 to 320 kHz | 1.3 to 5 V |
-| Branch STALL (pin 19) | 1.2 to 1.3 MHz | 0.2 to 0.3 V |
-| Branch /SRC_EN (pin 16) | 8 to 9.3 MHz | 3.2 to 3.4 V |
-| Branch LOAD_PC_LOW, LOAD_PC_HIGH (pins 21, 22) | 0 | 0 V |
-| Branch BRANCH_BLOCK (pin 23) | 0 | 0 V |
-| Branch ALU_DONE (pin 18) | 0 | 0 V |
-| Audio /AC_SEL (pin 21) | 0 | 0 V (instruction bit 1 is 1) |
+| Instruction register I1 (U17 pin 15) | 0 | 3.5 to 5.25 V |
+| Instruction register I0, I2-I7 (U17 pins 14, 16-21) | 0 | 0 to 0.4 V |
+| State Q0 (pin 18) | 8 to 9.3 MHz | 1.15 to 2.95 V |
+| State PC_ENABLE (pin 15) | 8 to 9.3 MHz | 1.15 to 2.95 V |
+| State /LOAD_INSTR (pin 14) | 8 to 9.3 MHz | 2.2 to 3.7 V |
+| State /LOAD_IMM (pin 19) | 5.4 to 8 MHz | 2.35 to 4.2 V |
+| State /LOAD_AC (pin 22) | 8 to 9.3 MHz | 2.2 to 3.7 V |
+| State /LOAD_X, /LOAD_Y (pins 20, 21) | 0 | 3.5 to 5.25 V |
+| State R/W (pin 23) | 0 | 3.5 to 5.25 V |
+| State X_ENABLE, Y_ENABLE (pins 16, 17) | 0 to 320 kHz | 0.9 to 5.25 V |
+| Branch STALL (pin 19) | 1.2 to 1.3 MHz | 0.1 to 0.7 V |
+| Branch /SRC_EN (pin 16) | 8 to 9.3 MHz | 2.2 to 3.7 V |
+| Branch LOAD_PC_LOW, LOAD_PC_HIGH (pins 21, 22) | 0 | 0 to 0.4 V |
+| Branch BRANCH_BLOCK (pin 23) | 0 | 0 to 0.4 V |
+| Branch ALU_DONE (pin 18) | 0 | 0 to 0.4 V |
+| Audio /AC_SEL (pin 21) | 0 | 0 to 0.4 V (instruction bit 1 is 1) |
 
 The steady pins are the firm part of this check: the instruction
 register at 02h, no register loads but AC, no writes and no PC loads.
@@ -853,19 +883,19 @@ register at 02h, no register loads but AC, no writes and no PC loads.
 verify and label it.
 
 Turn off the power switch.  Insert U3 into its socket.  Turn on the
-power switch.  PC low is a binary counter: every bit reads 2.5 V and each
+power switch.  PC low is a binary counter: every bit reads 1.75 to 2.85 V and each
 bit's frequency is half that of the bit below.
 
 | Pin | Frequency | DC average |
 |---|---|---|
-| Q0 (pin 15) | 4 to 6.3 MHz | 2.5 V |
-| Q1 (pin 22) | 2 to 3.2 MHz | 2.5 V |
-| Q2 (pin 21) | 1 to 1.6 MHz | 2.5 V |
-| Q3 (pin 16) | 500 to 790 kHz | 2.5 V |
-| Q4 (pin 20) | 250 to 400 kHz | 2.5 V |
-| Q5 (pin 17) | 120 to 200 kHz | 2.5 V |
-| Q6 (pin 19) | 62 to 99 kHz | 2.5 V |
-| Q7 (pin 18) | 31 to 49 kHz | 2.5 V |
+| Q0 (pin 15) | 4 to 6.3 MHz | 1.75 to 2.85 V |
+| Q1 (pin 22) | 2 to 3.2 MHz | 1.75 to 2.85 V |
+| Q2 (pin 21) | 1 to 1.6 MHz | 1.75 to 2.85 V |
+| Q3 (pin 16) | 500 to 790 kHz | 1.75 to 2.85 V |
+| Q4 (pin 20) | 250 to 400 kHz | 1.75 to 2.85 V |
+| Q5 (pin 17) | 120 to 200 kHz | 1.75 to 2.85 V |
+| Q6 (pin 19) | 62 to 99 kHz | 1.75 to 2.85 V |
+| Q7 (pin 18) | 31 to 49 kHz | 1.75 to 2.85 V |
 
 Measure Q0 first and halve it down the column: the ratios are exact even
 though the first number depends on the RAM.  A bit that reads 0 V or 5 V,
@@ -894,14 +924,14 @@ and each bit is half the one below.
 
 | Pin | Frequency | DC average |
 |---|---|---|
-| Q0 = A8 (pin 15) | 16 to 25 kHz | 2.5 V |
-| Q1 = A9 (pin 22) | 7.8 to 12 kHz | 2.5 V |
-| Q2 = A10 (pin 21) | 3.9 to 6.2 kHz | 2.5 V |
-| Q3 = A11 (pin 16) | 1.9 to 3.1 kHz | 2.5 V |
-| Q4 = A12 (pin 20) | 980 Hz to 1.5 kHz | 2.5 V |
-| Q5 = A13 (pin 17) | 490 to 770 Hz | 2.5 V |
-| Q6 = A14 (pin 19) | 240 to 390 Hz | 2.5 V |
-| Q7 = A15 (pin 18) | 120 to 190 Hz | 2.5 V |
+| Q0 = A8 (pin 15) | 16 to 25 kHz | 1.75 to 2.85 V |
+| Q1 = A9 (pin 22) | 7.8 to 12 kHz | 1.75 to 2.85 V |
+| Q2 = A10 (pin 21) | 3.9 to 6.2 kHz | 1.75 to 2.85 V |
+| Q3 = A11 (pin 16) | 1.9 to 3.1 kHz | 1.75 to 2.85 V |
+| Q4 = A12 (pin 20) | 980 Hz to 1.5 kHz | 1.75 to 2.85 V |
+| Q5 = A13 (pin 17) | 490 to 770 Hz | 1.75 to 2.85 V |
+| Q6 = A14 (pin 19) | 240 to 390 Hz | 1.75 to 2.85 V |
+| Q7 = A15 (pin 18) | 120 to 190 Hz | 1.75 to 2.85 V |
 
 ### Step 16: D register (U18) and D source buffer (U26)
 
@@ -937,12 +967,12 @@ its control pins connected.  Measure at the chips' own pins:
 
 | Pin | Frequency | DC average |
 |---|---|---|
-| U18 pin 1 (/E, from State /LOAD_IMM) | 5.4 to 8 MHz | 3.4 to 3.9 V |
-| U18 pin 11 (CLK) | 25.175 MHz (if the meter reaches it) | 2.5 V |
-| U26 pin 1 (/OE1, from Branch /SRC_EN) | 8 to 9.3 MHz | 3.2 to 3.4 V |
-| U26 pin 19 (/OE2, from instruction register I1) | 0 | 5 V |
-| U18 and U26 pin 20 (+5 V) | 0 | 5 V |
-| U18 and U26 pin 10 (GND) | 0 | 0 V |
+| U18 pin 1 (/E, from State /LOAD_IMM) | 5.4 to 8 MHz | 2.35 to 4.2 V |
+| U18 pin 11 (CLK) | 24.92 to 25.43 MHz (if the meter reaches it) | 1.4 to 3.35 V |
+| U26 pin 1 (/OE1, from Branch /SRC_EN) | 8 to 9.3 MHz | 2.2 to 3.7 V |
+| U26 pin 19 (/OE2, from instruction register I1) | 0 | 3.5 to 5.25 V |
+| U18 and U26 pin 20 (+5 V) | 0 | 4.75 to 5.25 V |
+| U18 and U26 pin 10 (GND) | 0 | 0 to 0.05 V |
 
 This is an assembly check, and it is all step 16 needs: both chips are
 unprogrammed parts, and the nop never passes data through them.  The
@@ -967,13 +997,13 @@ steady, 0 V or 5 V:
 
 | Stage | Waits for | U4 Q2 (pin 21) | U4 Q1 (pin 22) | U4 Q0 (pin 15) |
 |--:|---|---|---|---|
-| 1 | accumulator U19, ALU U5 and U6 | 0 V | 0 V | 5 V |
-| 2 | AC source buffer U27 | 0 V | 5 V | 0 V |
-| 3 | Y register U21 | 0 V | 5 V | 5 V |
-| 4 | X register U20 | 5 V | 0 V | 0 V |
-| 5 | (D source buffer U26, checked again) | 5 V | 0 V | 5 V |
-| 6 | (RAM U31, U32) | 5 V | 5 V | 0 V |
-| 7 | line read buffer U29 | 5 V | 5 V | 5 V |
+| 1 | accumulator U19, ALU U5 and U6 | 0 to 0.4 V | 0 to 0.4 V | 3.5 to 5.25 V |
+| 2 | AC source buffer U27 | 0 to 0.4 V | 3.5 to 5.25 V | 0 to 0.4 V |
+| 3 | Y register U21 | 0 to 0.4 V | 3.5 to 5.25 V | 3.5 to 5.25 V |
+| 4 | X register U20 | 3.5 to 5.25 V | 0 to 0.4 V | 0 to 0.4 V |
+| 5 | (D source buffer U26, checked again) | 3.5 to 5.25 V | 0 to 0.4 V | 3.5 to 5.25 V |
+| 6 | (RAM U31, U32) | 3.5 to 5.25 V | 3.5 to 5.25 V | 0 to 0.4 V |
+| 7 | line read buffer U29 | 3.5 to 5.25 V | 3.5 to 5.25 V | 3.5 to 5.25 V |
 
 Stages 5 and 6 test chips that are already in, so a good board goes
 straight from stage 4 to stage 7; a stop in 5 or 6 is a fault.  U4 Q3-Q7
@@ -1055,13 +1085,13 @@ They aren't in, so it stops there:
 
 | Pin | Reading |
 |---|---|
-| U4 Q0 (pin 15) | 5 V |
-| U4 Q1-Q7 (pins 22, 21, 16, 20, 17, 19, 18) | 0 V |
+| U4 Q0 (pin 15) | 3.5 to 5.25 V |
+| U4 Q1-Q7 (pins 22, 21, 16, 20, 17, 19, 18) | 0 to 0.4 V |
 
 **Stage 1** (PC high = 01).  This one steady reading is the test for the
 cartridge and for U18 and U26 from step 16.  If it is anything else:
 
-- **PC high still counts as in step 15** (every pin 2.5 V at the same
+- **PC high still counts as in step 15** (every pin 1.75 to 2.85 V at the same
   frequencies): the instruction register is still held at 02h, so RUN
   isn't going high.  Check the cartridge is seated, J8's solder joints
   and cartridge U1.
@@ -1100,8 +1130,8 @@ CPU stops in stage 2, which needs the AC source buffer:
 
 | Pin | Reading |
 |---|---|
-| U4 Q1 (pin 22) | 5 V |
-| U4 Q0, Q2 (pins 15, 21) | 0 V |
+| U4 Q1 (pin 22) | 3.5 to 5.25 V |
+| U4 Q0, Q2 (pins 15, 21) | 0 to 0.4 V |
 
 **Stage 2** (PC high = 02).  If it is still in stage 1, PC low (U3) tells
 which check failed.  Q7, Q6, Q5 (pins 18, 19, 17) are 5 V and Q4
@@ -1109,10 +1139,10 @@ which check failed.  Q7, Q6, Q5 (pins 18, 19, 17) are 5 V and Q4
 
 | U3 Q3 | U3 Q2 | Failed check | Look at |
 |---|---|---|---|
-| 0 V | 0 V | zero and sign flags | each ALU's Z (pin 14) to the Branch PLD U2 pins 7 and 13, the high ALU's F3 (pin 21) to U2 pin 8, /LOAD_AC (State pin 22) to U19 |
-| 0 V | 5 V | a data bit, AND, OR or XOR | the ALU F outputs (pins 17, 20, 16, 21) to U19's D pins, U19's Q pins to the ALU A inputs, the D register U18 to the ALU B inputs |
-| 5 V | 0 V | ADD, SUB or the carry flag | the carry from the low ALU to the high ALU, the high ALU's COUT (pin 18) to U2 pin 14, U2's ALU_DONE (pin 18) |
-| 5 V | 5 V | shift right | the shift-in wiring (SHIFT_RIGHT_IN, pin 23) |
+| 0 to 0.4 V | 0 to 0.4 V | zero and sign flags | each ALU's Z (pin 14) to the Branch PLD U2 pins 7 and 13, the high ALU's F3 (pin 21) to U2 pin 8, /LOAD_AC (State pin 22) to U19 |
+| 0 to 0.4 V | 3.5 to 5.25 V | a data bit, AND, OR or XOR | the ALU F outputs (pins 17, 20, 16, 21) to U19's D pins, U19's Q pins to the ALU A inputs, the D register U18 to the ALU B inputs |
+| 3.5 to 5.25 V | 0 to 0.4 V | ADD, SUB or the carry flag | the carry from the low ALU to the high ALU, the high ALU's COUT (pin 18) to U2 pin 14, U2's ALU_DONE (pin 18) |
+| 3.5 to 5.25 V | 3.5 to 5.25 V | shift right | the shift-in wiring (SHIFT_RIGHT_IN, pin 23) |
 
 (Q4 at 5 V with Q3 and Q2 at 5 V is the page's catch-all stop: the CPU
 got lost inside the stage, so start with the first row.)
@@ -1138,8 +1168,8 @@ and the CPU stops in stage 3, which needs the Y register:
 
 | Pin | Reading |
 |---|---|
-| U4 Q0, Q1 (pins 15, 22) | 5 V |
-| U4 Q2 (pin 21) | 0 V |
+| U4 Q0, Q1 (pins 15, 22) | 3.5 to 5.25 V |
+| U4 Q2 (pin 21) | 0 to 0.4 V |
 
 **Stage 3** (PC high = 03).  If it is still in stage 2: U27's /OE1 (Branch
 /SRC_EN, pin 16), its /OE2 (/AC_SEL, audio PLD U35 pin 21), and U19's Q
@@ -1167,8 +1197,8 @@ register:
 
 | Pin | Reading |
 |---|---|
-| U4 Q2 (pin 21) | 5 V |
-| U4 Q0, Q1 (pins 15, 22) | 0 V |
+| U4 Q2 (pin 21) | 3.5 to 5.25 V |
+| U4 Q0, Q1 (pins 15, 22) | 0 to 0.4 V |
 
 **Stage 4** (PC high = 04).  If it is still in stage 3: /LOAD_Y (State
 pin 21) and Y_ENABLE (State pin 17), the ALU F outputs to U21's D pins,
@@ -1218,7 +1248,7 @@ meter:
 *Step 21: the CPU and the memory work, and the ROM waits for U29.*
 
 The PC is in **stage 7** (PC high = 07: U4 Q0, Q1, Q2, pins 15, 22, 21, at
-5 V and Q3-Q7 at 0 V).  If the screen shows something else:
+3.5 to 5.25 V and Q3-Q7 at 0 to 0.4 V).  If the screen shows something else:
 
 - **A two-digit number in the top left corner, the rest black:** that
   test of the ROM's full tests failed; see
@@ -1327,8 +1357,8 @@ not be readable, so that test goes straight to its loop and the screen
 keeps whatever it had.  If the number isn't 01 to 15, or there is none,
 read N off the PC with the meter:
 
-- PC high (U4) Q0-Q7 all **0 V**
-- PC low (U3) Q7 (pin 18) **5 V**; Q6:Q2 (pins 19, 17, 20, 16, 21) are N
+- PC high (U4) Q0-Q7 all **0 V** (0 to 0.4 V)
+- PC low (U3) Q7 (pin 18) **5 V** (3.5 to 5.25 V); Q6:Q2 (pins 19, 17, 20, 16, 21) are N
   in binary, 5 V for a 1 (Q6 is the high bit); Q1 and Q0 toggle (the loop
   is a 3-clock branch, PC low goes F, F+1, F+2)
 
@@ -1423,18 +1453,19 @@ sockets and fit their parts ([IO.md](../architecture/IO.md)):
   (keyboard CLK), D4 (mouse CLK) with its 22k pull-down R60 (all 1N5817).
 - SD card: J4, the dividers R42-R44 (1.8k) and R45-R47 (3.3k) and R48
   (10k MISO pull-up to 3.3 V; MISO goes straight to U38 pin 13).
-  Turn on the power switch and, before plugging the SD card in, check 3.2-3.4 V at
+  Turn on the power switch and, before plugging the SD card in, check 3.2 to 3.4 V at
 U40's output and at the SD socket's pin 4.
 
 - **Port PLD high level.**  The port register drives the pads' CLOCK and
   LATCH (CMOS, high at least 3.5 V) and the SD dividers; the ATF22V10C
   only promises 2.4 V at 4 mA.  With a pad and a card plugged in, measure
-  U38 pins 20 (SCK) and 19 (MOSI) at rest: expect close to 5 V.  Under
+  U38 pins 20 (SCK) and 19 (MOSI) at rest: expect 3.5 to 5.25 V.  Under
   3.5 V the pads will misread; a 4.7k pull-up on each would fix it.
 - **The port rests at EB** (the register clears at power-up): U38 pin 16
-  (K0) 0 V, pin 17 (DATA hold) 5 V, pin 18 (/CS) 0 V, pins 19 and 20 5 V.
+  (K0) 0 to 0.4 V, pin 17 (DATA hold) 3.5 to 5.25 V, pin 18 (/CS) 0 to
+  0.4 V, pins 19 and 20 3.5 to 5.25 V.
   Both PS/2 clock lines are held low at the socket (J5 pin 5 of each half)
-  and RXCLK (U38 pin 11, U42 pin 1) is 0 V.  Once the bring-up ROM's
+  and RXCLK (U38 pin 11, U42 pin 1) is 0 to 0.4 V.  Once the bring-up ROM's
   driver runs with no mouse, it lets the keyboard CLK go (latch FB) so
   that a keyboard can be heard: the keyboard CLK and RXCLK are then high.
 - With no key down row 8 shows FF in every byte; hold a key and its byte
@@ -1457,7 +1488,7 @@ U40's output and at the SD socket's pin 4.
   together (they share DATA, and take turns frame by frame).
 - **RXCLK and the receiver** (scope, two channels: the device's CLK at
   J5 and RXCLK at U42 pin 1).  A byte is 11 clock pulses; RXCLK follows
-  the free device's clock with a high of about 3.9 V (pull-up, diode,
+  the free device's clock with a high of 3.5 to 4.3 V (pull-up, diode,
   22k).  Check that each pulse is one clean edge at U42 (no double
   clocking: the PLD's clock input has no hysteresis, and the PS/2 edges
   are slow); the fix would be a smaller pull-down (10k) or 100 pF from
@@ -1510,12 +1541,12 @@ With no sound playing the sample is 80h:
 
 | DAC pin | Silent | With T (1 kHz tone, 80h ± 48 = B0h / 50h) |
 |---|---|---|
-| Q7 (pin 12) | 5 V | about 1 kHz, 2.5 V |
-| Q6, Q5 (pins 13, 14) | 0 V | about 1 kHz, 2.5 V |
-| Q4 (pin 15) | 0 V | 5 V |
-| Q3-Q0 (pins 16-19) | 0 V | 0 V |
+| Q7 (pin 12) | 3.5 to 5.25 V | 0.9 to 1.1 kHz, 1.75 to 2.85 V |
+| Q6, Q5 (pins 13, 14) | 0 to 0.4 V | 0.9 to 1.1 kHz, 1.75 to 2.85 V |
+| Q4 (pin 15) | 0 to 0.4 V | 3.5 to 5.25 V |
+| Q3-Q0 (pins 16-19) | 0 to 0.4 V | 0 to 0.4 V |
 
-The ladder output sits at about 2.5 V when silent.  Press T: a 1 kHz tone
+The ladder output sits at 2.2 to 2.8 V when silent.  Press T: a 1 kHz tone
 from the line out (into an amplifier or powered speakers); T again stops it.
 
 ![Step 24: the status screen with the test tone on](bringup_screens/step24_tone.png)
