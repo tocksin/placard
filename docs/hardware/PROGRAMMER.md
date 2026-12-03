@@ -10,8 +10,8 @@ for example the Raspberry Pi of
 `pld_program.py` script through a second back end.
 
 **Status: circuit proposal for review.**  Nothing is drawn in KiCad,
-built or tried.  No firmware exists.  The part numbers below are
-candidates: they have **not** been checked at a distributor yet.  The
+built or tried.  No firmware exists.  Only some of the part numbers below have
+been checked at a distributor, and the socket is not chosen yet.  The
 PLD programming sequence is known only from other people's programmers
 (see [Where the method comes from](#where-the-method-comes-from)), so
 the design is unproven until a real chip verifies.
@@ -134,23 +134,33 @@ the feedback resistors set it, so it is a two-resistor change.
 
 ## Candidate parts
 
-Not checked at a distributor yet (Mouser and Digi-Key could not be
-reached from the design session).  Every part number must be confirmed
-active and in stock before the schematic carries it.
+Checked at Digi-Key on 2026-12-02 where the last column says so.
+Every part number must be confirmed active and in stock before the
+schematic carries it.
 
-| Part | Candidate | Qty |
-|---|---|--:|
-| Controller | Arduino Mega 2560 Rev3 (A000067) | 1 |
-| ZIF socket, 28-pin, 0.3 to 0.6 inch | Aries 28-6554-10 | 1 |
-| P-channel MOSFET, logic level, TO-92 | Microchip VP3203N3-G | 3 |
-| N-channel MOSFET, TO-92 | 2N7000 | 1 |
-| Step-up controller, DIP-8 | MC34063AP | 1 |
-| Inductor 220 uH, at least 0.4 A | radial or axial | 1 |
-| Schottky diode, 1 A | 1N5819 | 1 |
-| Schottky diode, small signal | BAT85 | 1 |
-| Capacitors | 470 pF, 100 nF x 3, 100 uF 25 V x 2 | |
-| Resistors | 1 ohm, 180 ohm, 330 ohm, 1.2 k, 10 k x 6, 22 k, 100 k | |
-| Pin headers for the Mega | 2 x 18 and single rows | |
+| Part | Candidate | Qty | Checked |
+|---|---|--:|---|
+| Controller | Arduino Mega 2560 Rev3 (A000067) | 1 | not yet |
+| ZIF socket, 28-pin, 0.3 to 0.6 inch | **not chosen**, see below | 1 | |
+| P-channel MOSFET, logic level, TO-92 | Microchip VP3203N3-G | 3 | active, 804 in stock, $1.85; rated at a 4.5 V gate drive |
+| N-channel MOSFET, TO-92 | 2N7000 | 1 | not yet |
+| Step-up controller, DIP-8 | STMicroelectronics MC34063ABN | 1 | active, 3,716 in stock, $1.15 |
+| Inductor 220 uH, at least 0.4 A | radial or axial | 1 | not yet |
+| Schottky diode, 1 A | 1N5819 | 1 | not yet |
+| Schottky diode, small signal | BAT85 | 1 | not yet |
+| Capacitors | 470 pF, 100 nF x 3, 100 uF 25 V x 2 | | not yet |
+| Resistors | 1 ohm, 180 ohm, 330 ohm, 1.2 k, 10 k x 6, 22 k, 100 k | | not yet |
+| Pin headers for the Mega | 2 x 18 and single rows | | not yet |
+
+**The socket is the open part.**  One socket for both chips needs the
+wide-slot "universal" kind, whose contacts take a 0.3 inch chip as well
+as a 0.6 inch one.  The two 28-pin ZIF sockets looked up at Digi-Key,
+Aries 28-6554-10 ($17.67) and 3M 228-1277-00-0602J ($31.28), are both
+listed as 0.6 inch row spacing only, and a search there for a universal
+one found nothing.  Until a universal socket with a real part number is
+found, the fallback is two plain sockets (24-pin 0.3 inch and 28-pin
+0.6 inch) wired to the same Mega pins as in the pin map, which changes
+nothing else in the circuit.
 
 ## Firmware and software
 
@@ -183,7 +193,9 @@ descriptions of the method.
 
 ## Open points
 
-- Confirm the part numbers at a distributor.
+- Find a 28-pin universal (0.3 to 0.6 inch) ZIF socket with a part
+  number at a distributor, or fall back to two sockets.
+- Confirm the remaining part numbers at a distributor.
 - EDIT voltage: 12 V or 10.5 V.
 - Whether the Mega's USB supply holds +5 V within the PLD's limits
   while it is powered through the switch.
