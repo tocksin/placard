@@ -21,6 +21,16 @@ BRINGUP.md are this script's output:
 Signals that change inside a clock (the memory control PLD's /RAM_OE,
 /ROM_OE and /WE are low only in the low half of the clock) are counted
 with a 50 % clock.
+
+Tolerances (2026-12-03, from the first build: every reading in the guide
+is a range, not a nominal value).  A frequency is given +/- F_TOL around
+the model's value (the oscillator is +/- 100 ppm; the rest is the meter's
+counter).  A DC level is given between what the chips' output levels
+allow: a high is V_HIGH (an ATF22V10C output is only guaranteed 2.4 V at
+4 mA and, unloaded, sits between about 3.5 V and the supply, 4.75-5.25 V),
+a low is V_LOW, and a toggling pin's average is its duty between those
+(dc_range), rounded outward to 0.05 V.  The clock itself (X1, 40-60 %
+duty) is clock_range().
 """
 
 import sys
@@ -204,6 +214,15 @@ class Meter:
         return out
 
 
+F_TOL = 0.01                 # frequency readings: +/- 1 %
+V_HIGH = (3.5, 5.25)         # a logic high, V
+V_LOW = (0.0, 0.4)           # a logic low, V
+V_SUPPLY = (4.75, 5.25)      # the +5V rail and anything pulled up to it
+HIGH_TXT = '%.4g to %.4g V' % V_HIGH
+LOW_TXT = '%.4g to %.4g V' % V_LOW
+SUPPLY_TXT = '%.4g to %.4g V' % V_SUPPLY
+
+
 def fmt_f(f):
     if f == 0:
         return '0 (DC)'
@@ -214,14 +233,38 @@ def fmt_f(f):
     return '%.4g Hz' % f
 
 
+def f_range(f, tol=F_TOL):
+    """a frequency reading as a range, both ends in the unit of the nominal value"""
+    unit, k = ('MHz', 1e6) if f >= 1e6 else ('kHz', 1e3) if f >= 1e3 else ('Hz', 1.0)
+    return '%.4g to %.4g %s' % (f * (1 - tol) / k, f * (1 + tol) / k, unit)
+
+
+def dc_range(duty_lo, duty_hi=None):
+    """the DC average of a pin high for duty_lo..duty_hi of the time, as a range:
+    lowest with the lowest high level and a 0 V low, highest with the highest of both,
+    rounded outward to 0.05 V"""
+    import math
+    duty_hi = duty_lo if duty_hi is None else duty_hi
+    lo = duty_lo * V_HIGH[0] + (1 - duty_lo) * V_LOW[0]
+    hi = duty_hi * V_HIGH[1] + (1 - duty_hi) * V_LOW[1]
+    lo = math.floor(lo * 20 + 1e-9) / 20
+    hi = math.ceil(hi * 20 - 1e-9) / 20
+    return '%.4g to %.4g V' % (lo, hi)
+
+
+def clock_range():
+    """the 25.175 MHz clock: X1's duty is 40 to 60 %"""
+    return dc_range(0.4, 0.6)
+
+
 def table(rows, title):
     lines = ['%s' % title, '', '| Pin | Frequency | Duty (high) | DC average |', '|---|---|---|---|']
     for n, f, duty in rows:
         if f == 0:
-            dc = 'high, 5 V' if duty > 0.5 else 'low, 0 V'
-            lines.append('| %s | %s | %s | %s |' % (n, '0 (DC)', '-', dc))
+            dc = HIGH_TXT if duty > 0.5 else LOW_TXT
+            lines.append('| %s | %s | %s | %s |' % (n, '0', '', dc))
         else:
-            lines.append('| %s | %s | %.1f %% | %.2f V |' % (n, fmt_f(f), duty * 100, duty * 5))
+            lines.append('| %s | %s | %.1f %% | %s |' % (n, f_range(f), duty * 100, dc_range(duty)))
     return '\n'.join(lines) + '\n'
 
 
@@ -373,10 +416,11 @@ def range_table(runs, title):
         fs = [r[i][1] for r in runs]
         ds = [r[i][2] for r in runs]
         if max(fs) == 0:
-            lines.append('| %s | 0 | %s |' % (n, '5 V' if ds[0] > 0.5 else '0 V'))
+            lines.append('| %s | 0 | %s |' % (n, HIGH_TXT if ds[0] > 0.5 else LOW_TXT))
         else:
             lines.append('| %s | %s | %s |' % (n, span(fs, lambda f: fmt_f(float('%.2g' % f))),
-                                               span(ds, lambda d: '%.1f V' % (d * 5))))
+                                               dc_range(float('%.1f' % (min(ds) * 5)) / 5,
+                                                        float('%.1f' % (max(ds) * 5)) / 5)))
     return '\n'.join(lines) + '\n'
 
 
