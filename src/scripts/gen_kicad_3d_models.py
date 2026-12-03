@@ -20,7 +20,7 @@ by construction.
 | Molex_87715-9106_Expansion_Slot | expansion slots J9-J12 | generated: the J8 model, shifted with the footprint |
 | PS2_Kycon_KMDGX-6S-6S-S4N | stacked PS/2 J5 | generated: 14 x 13.5 x 25 mm shield, mouse (green) top, keyboard (purple) bottom |
 | Jack_3.5mm_Tensility_54-00174_Horizontal | audio line out J6 | generated: 6.6 x 12.3 x 5 mm body, 5 mm barrel 2.5 mm past the face |
-| SW_Toggle_CIT_ANT11TFHQE | power switch SW1 | generated: bracket, body, 1/4-40 bushing and lever |
+| SW_Toggle_CIT_ANT11TFHQE | power switch SW1 | generated from CIT's ANT catalog (option H): bracket, body, 1/4-40 bushing and lever |
 | SD_Hirose_DM1AA_SF_PEJ82 | SD socket J4 | generated: 28.4 x 30.9 mm from KiCad's footprint outline, 2.8 mm high, card opening at the +y end |
 | Fuse_Bourns_MF-RG300 | polyfuse F1 | generated: 7.1 x 3.0 mm disc, 11 mm high, seated 3 mm up |
 | SNES_Pad_Socket_Horizontal | SNES ports J2, J3 | generated from photos and measurements: 42.8 x 16 x 21 mm incl. pins (16 above the board), flange, pin blocks, bent pins |
@@ -35,7 +35,7 @@ clearances in KiCad's 3D viewer and the case; replace one with the maker's
 STEP file of the same name if it is wanted exact.  KiCad's models are CC-BY-SA
 4.0 with the KiCad libraries' exception (designs using them are unaffected).
 
-Date: 2026-11-02
+Date: 2026-12-03
 """
 
 import os
@@ -233,17 +233,19 @@ def snes():
 
 
 def toggle():
-    # CIT ANT11TFHQE: right-angle PCB toggle, bracket on the board edge with two legs,
-    # 1/4-40 bushing and lever out over the edge, three lugs at the back
+    # CIT ANT11TFHQE (ANT catalog, terminal option H): right-angle PCB toggle; the bracket is
+    # the plate on the body's front face, 2.5 mm inside the board edge, with two legs 5.08 mm
+    # apart; 1/4-40 bushing (7.11 mm) and lever out over the edge; three terminals 12.7 mm
+    # behind the bracket
     name = "SW_Toggle_CIT_ANT11TFHQE"
     z = 5.2
-    bracket = box(-7.0, 0, 7.0, 0.8, 0, 11.5).cut(cyl_y(0, z, 6.4, -0.1, 1.0))
-    feet = [box(x - 1.0, 0.8, x + 1.0, 3.8, 0, 0.8) for x in (-6.35, 6.35)]
-    bushing = cyl_y(0, z, 6.35, -6.5, 0.01)
-    lever = (cq.Workplane("XZ").circle(1.5).workplane(offset=3.0).circle(1.1).loft()
-             .translate((0, 6.5, z)))
-    body = box(-6.3, 0.8, 6.3, 12.5, z - 4.2, z + 4.2)
-    save(name, [("bracket", METAL, [bracket, bushing] + feet + pins(name, 0.8, want={"MP"}, flat=True)),
+    y0 = 2.5                                  # the bracket legs (the footprint's MP pads)
+    bracket = box(-7.0, y0 - 0.25, 7.0, y0 + 0.25, 0, 11.5).cut(cyl_y(0, z, 6.4, y0 - 0.35, y0 + 0.35))
+    bushing = cyl_y(0, z, 6.35, y0 - 7.11, y0 - 0.24)
+    lever = (cq.Workplane("XZ").circle(1.5).workplane(offset=8.0).circle(1.1).loft()
+             .translate((0, 7.11 - y0 + 8.0, z)))        # 8 mm out from the bushing's end
+    body = box(-6.35, y0 + 0.25, 6.35, y0 + 0.25 + 8.89, z - 4.2, z + 4.2)
+    save(name, [("bracket", METAL, [bracket, bushing] + pins(name, 0.8, want={"MP"}, flat=True)),
                 ("lever", TIN, [lever]),
                 ("body", BLACK, [body]),
                 ("lugs", TIN, pins(name, z - 3.0, want={"1", "2", "3"}, flat=True))])

@@ -22,7 +22,7 @@ have no edge.
 | Molex_87715-9106_Expansion_Slot | expansion slots J9-J12: the cartridge's connector, offset 7.63 mm so the card keepout stays where the 2 x 20 slot had it (+ card shell keepout) | A1-A32, B1-B32, 1.0 mm, key after 11 |
 | PS2_Kycon_KMDGX-6S-6S-S4N | stacked PS/2 J5 | A1-A6 (top), B1-B6 (bottom), SH |
 | SNES_Pad_Socket_Horizontal | SNES pad ports J2, J3 (pins measured: 4 + 3, 4 mm, 6.5 mm gap) | 1-7 |
-| SW_Toggle_CIT_ANT11TFHQE | power switch SW1 | 1 on throw, 2 common, 3 unused throw |
+| SW_Toggle_CIT_ANT11TFHQE | power switch SW1 (pads from CIT's ANT catalog, option H; ON/OFF on the silkscreen) | 1 on throw, 2 common, 3 unused throw, MP bracket legs |
 | Jack_3.5mm_Tensility_54-00174_Horizontal | audio line out jack J6 | T (two legs), R1, R2, S |
 | USB_C_Receptacle_GCT_USB4125_6P_HandSolder | USB-C power J13 | A5 A9 A12 B5 B9 B12, S1 |
 | Relay_SPDT_CIT_J107 | reset relay K1 (Omron G5LE-1 DC5 now; drawn for the CIT J107 first, same pads) | 1 COM, 2/5 coil, 3 NO, 4 NC (as the G5LE) |
@@ -53,7 +53,7 @@ Silkscreen: the body outline in silk is cut back around the pads and holes
 (SILK_PAD_GAP) and stops SILK_EDGE_GAP inside the board edge on an edge
 connector, so DRC's silk-over-mask and silk-to-edge checks pass.
 
-Date: 2026-11-21
+Date: 2026-12-03
 """
 
 import os
@@ -169,18 +169,21 @@ def silk_rect(x0, y0, x1, y1, w, items, edge=None):
                    ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)))
 
 
-def text(kind, val, x, y, layer, size=1.0, hide=False):
-    return ('  (fp_text %s "%s" (at %s %s) (layer "%s")%s\n    (effects (font (size %s %s) (thickness %s)))\n  )\n'
-            % (kind, val, f(x), f(y), layer, " hide" if hide else "", f(size), f(size), f(size * 0.15)))
+def text(kind, val, x, y, layer, size=1.0, hide=False, angle=0):
+    return ('  (fp_text %s "%s" (at %s %s%s) (layer "%s")%s\n    (effects (font (size %s %s) (thickness %s)))\n  )\n'
+            % (kind, val, f(x), f(y), " %s" % f(angle) if angle else "", layer, " hide" if hide else "",
+               f(size), f(size), f(size * 0.15)))
 
 
-def footprint(name, descr, body, pads, edge=None, extra="", crtyd=None):
+def footprint(name, descr, body, pads, edge=None, extra="", crtyd=None, checked=False):
     """body = (x0, y0, x1, y1) of the part on the board (F.Fab, silk, courtyard).
     edge = y of the front face for an edge connector (drawn on Dwgs.User).
-    crtyd = (x0, y0, x1, y1) of a courtyard larger than the body (a card's shell)."""
+    crtyd = (x0, y0, x1, y1) of a courtyard larger than the body (a card's shell).
+    checked = the pads are from the manufacturer's drawing, so no PRELIMINARY note."""
     x0, y0, x1, y1 = body
     s = '(footprint "%s" (version 20221018) (generator pcbnew)\n  (layer "F.Cu")\n' % name
-    s += '  (descr "%s (Placard, gen_kicad_connectors.py; PRELIMINARY, check the datasheet)")\n' % descr
+    s += '  (descr "%s (Placard, gen_kicad_connectors.py%s)")\n' % (
+        descr, "" if checked else "; PRELIMINARY, check the datasheet")
     s += '  (tags "%s")\n  (attr through_hole)\n' % name.replace("_", " ")
     s += text("reference", "REF**", (x0 + x1) / 2, y1 + 1.5, "F.SilkS")
     s += text("value", name, (x0 + x1) / 2, y1 + 3.0, "F.Fab")
@@ -364,12 +367,30 @@ def snes():
 
 
 def toggle():
-    # right-angle PCB toggle, 1/4-40 bushing out the case side: 3 pins at 4.7 mm, 2 bracket pins
-    pads = [pad(str(n), (n - 2) * 4.7, 10.0, 2.5, 1.6, "oval" if n != 1 else "rect") for n in (1, 2, 3)]
-    pads += [pad("MP", -6.35, 3.0, 2.8, 1.8), pad("MP", 6.35, 3.0, 2.8, 1.8)]
+    # CIT ANT series, terminal option H (horizontal mount, right angle PC pins), single pole,
+    # from CIT's ANT catalog (rev C, 2/2024, "Terminal Options"): three terminals in a row at
+    # 4.70 mm; the support bracket is the plate on the body's front face, 12.70 mm ahead of the
+    # terminal row, with two legs 5.08 mm apart; five 1.85 mm holes.  Body 12.70 mm wide.
+    # The first footprint (rev A board) had the legs 7.0 mm ahead of the terminals and 12.7 mm
+    # apart, so on rev A the terminals fit and the legs hang 2.7 mm outside the board edge.
+    # The legs sit TOGGLE_LEG inside the edge (pad copper 1.1 mm from it), so the bracket plate
+    # and the start of the bushing are over the board and the bushing still reaches out past
+    # the edge (7.11 mm long, 4.6 mm of it outside).
+    # ON/OFF (2026-12-03): the catalog's switch function table gives 2-1 closed with the lever
+    # toward terminal 3, and SW1 switches between 1 and 2, so ON is on the terminal 3 side.
+    ty = TOGGLE_LEG + 12.7
+    pads = [pad(str(n), (n - 2) * 4.7, ty, 2.5, 1.6, "oval" if n != 1 else "rect") for n in (1, 2, 3)]
+    pads += [pad("MP", -2.54, TOGGLE_LEG, 2.8, 1.85), pad("MP", 2.54, TOGGLE_LEG, 2.8, 1.85)]
+    extra = text("user", "ON", 8.9, 7.5, "F.SilkS", size=1.2, angle=90)
+    extra += text("user", "OFF", -8.9, 7.5, "F.SilkS", size=1.2, angle=90)
     footprint("SW_Toggle_CIT_ANT11TFHQE",
-              "CIT ANT11TFHQE toggle switch, SPDT, right angle PCB, 1/4-40 bushing over the edge",
-              (-7.0, -9.5, 7.0, 12.5), pads, edge=0.0)
+              "CIT ANT11TFHQE toggle switch, SPDT, right angle PCB, 1/4-40 bushing over the edge; "
+              "pads from CIT's ANT catalog, terminal option H",
+              (-7.0, TOGGLE_LEG - 7.11, 7.0, ty + 2.0), pads, edge=0.0, extra=extra, checked=True)
+
+
+# the power switch's bracket legs, mm inside the board edge
+TOGGLE_LEG = 2.5
 
 
 def pushbutton():

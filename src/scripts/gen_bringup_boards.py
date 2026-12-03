@@ -20,6 +20,15 @@ A step with straps also gets a close-up of the sockets that hold them
 and the test lead clip points.  The straps come from the "- **Sn**, in
 Un (...): ... pin a ... to pin b ... Out at step m." lines of the guide.
 
+Probe points: every pin a step tells you to measure or touch is marked
+with a magenta dot on that step's board picture, and the step gets a
+close-up (stepNN_probes.png) of each part it probes: the part the same
+way up as on the board, every pin numbered, the pins to probe in magenta
+with the signal's name.  They come from the PROBES table below, which
+follows the guide's readings tables: keep the two in step (--check
+verifies that every pin exists on the board and that the guide shows
+every close-up).
+
 The parts are read from the Ref column of each step's table in
 BRINGUP.md ("U7-U10 sockets", "R14, R17", ...), so the pictures follow the
 guide: rerun this after the tables or the layout change.  Straps, test
@@ -33,7 +42,7 @@ builds it.  A Ref the board doesn't have is reported and the run fails.
 Images go to docs/hardware/bringup_boards/.  KiCad isn't needed: the
 board file is read as text and never written.
 
-Date: 2026-11-12
+Date: 2026-12-03
 """
 
 import math
@@ -267,8 +276,72 @@ STYLE = {
 
 STRAP_COL = '#0a8f3c'
 
+PROBE_COL = '#d6007a'
 
-def draw(parts, edge, state, title, path, scale=1.0, legend=True, straps=()):
+
+def _seq(pins, names):
+    return list(zip([str(p) for p in pins], names))
+
+
+PC_PINS = (15, 22, 21, 16, 20, 17, 19, 18)          # PC PLD Q0..Q7
+_PC_HIGH = _seq(PC_PINS, ['Q0 = A8', 'Q1 = A9', 'Q2 = A10', 'Q3 = A11', 'Q4 = A12', 'Q5 = A13',
+                          'Q6 = A14', 'Q7 = A15'])
+_STAGE = [('U4', _seq(PC_PINS, ['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7']))]
+
+# step -> [(ref, [(pad, signal)])]: the pins that step's text and tables name
+PROBES = {
+    1: [('F1', [('1', 'VBUS'), ('2', 'VFUSE')]),
+        ('SW1', [('1', 'VFUSE'), ('2', 'VON')]),
+        ('D7', [('1', 'VFUSE (band)')]),
+        ('K1', [('1', '+5V'), ('4', 'VON'), ('5', 'KCOIL')]),
+        ('D8', [('1', 'KCOIL (band)')]),
+        ('C41', [('1', '+ lead')]),
+        ('TP1', [('1', 'GND')]),
+        ('TP3', [('1', '+5V')])],
+    2: [('X1', [('1', 'pin 1')]),
+        ('U15', [('1', 'CLK'), ('12', 'GND'), ('24', '+5 V')])],
+    3: [('U15', [('14', 'H0'), ('15', 'H1'), ('16', 'H2'), ('9', 'CLK_E'), ('20', '/WE'), ('11', 'RUN')])],
+    4: [('U13', _seq(range(14, 21), ['H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9']))],
+    5: [('U14', _seq((14, 23, 22, 15, 16, 21, 20, 17, 18, 19),
+                     ['V0', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'V7', 'V8', 'V9']))],
+    6: [('U16', _seq(range(2, 12), ['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'MODE0', 'MODE1']) +
+         _seq((15, 16, 21, 22, 18, 17, 20, 19),
+              ['RED1', 'RED2', 'RED3', 'BLU2', 'BLU3', 'GRN1', 'GRN2', 'GRN3']))],
+    7: [('U7', _seq(range(20, 24), ['A0', 'A1', 'A8', 'A9'])),
+        ('U8', _seq(range(20, 24), ['A2', 'A3', 'A10', 'A11'])),
+        ('U9', _seq(range(20, 24), ['A4', 'A5', 'A12', 'A13'])),
+        ('U10', _seq(range(20, 24), ['A6', 'A7', 'A14', 'A15']))],
+    8: [('U16', [('10', 'MODE0'), ('11', 'MODE1')])],
+    9: [('U2', [('15', '/PIX_LD')])],
+    10: [('U12', [('15', '/CE_HI')])],
+    11: [('U35', [('23', 'BLANK_RD'), ('22', '/MODE_LD')])],
+    12: [('U15', [('19', 'PIXEL_ENABLE'), ('20', '/WE'), ('10', 'RW')]),
+         ('U11', [('18', '/RAM_OE'), ('17', 'RUN'), ('19', '/ROM_OE'), ('14', 'RW')]),
+         ('U25', _seq((2, 5, 6, 9, 12, 15, 16, 19), ['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7'])),
+         ('TP1', [('1', 'GND')])],
+    13: [('U17', _seq(range(14, 22), ['I0', 'I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7'])),
+         ('U1', [('18', 'Q0'), ('15', 'PC_ENABLE'), ('14', '/LOAD_INSTR'), ('19', '/LOAD_IMM'),
+                 ('22', '/LOAD_AC'), ('20', '/LOAD_X'), ('21', '/LOAD_Y'), ('23', 'R/W'),
+                 ('16', 'X_ENABLE'), ('17', 'Y_ENABLE')]),
+         ('U2', [('19', 'STALL'), ('16', '/SRC_EN'), ('21', 'LOAD_PC_LOW'), ('22', 'LOAD_PC_HIGH'),
+                 ('23', 'BRANCH_BLOCK'), ('18', 'ALU_DONE')]),
+         ('U35', [('21', '/AC_SEL')])],
+    14: [('U3', _seq(PC_PINS, ['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7']))],
+    15: [('U4', _PC_HIGH)],
+    16: [('U18', [('1', '/E'), ('11', 'CLK'), ('20', '+5 V'), ('10', 'GND')]),
+         ('U26', [('1', '/OE1'), ('19', '/OE2'), ('20', '+5 V'), ('10', 'GND')])],
+    17: _STAGE, 18: _STAGE, 19: _STAGE, 20: _STAGE,
+    21: _STAGE + [('U3', [('18', 'Q7'), ('19', 'Q6'), ('17', 'Q5'), ('20', 'Q4'), ('16', 'Q3'),
+                          ('21', 'Q2')])],
+    23: [('U38', [('20', 'SCK'), ('19', 'MOSI'), ('18', '/CS'), ('17', 'DATA hold'), ('16', 'K0'),
+                  ('13', 'MISO'), ('11', 'RXCLK')]),
+         ('U42', [('1', 'RXCLK'), ('14', 'inhibit')])],
+    24: [('U36', _seq(range(12, 20), ['Q7', 'Q6', 'Q5', 'Q4', 'Q3', 'Q2', 'Q1', 'Q0']))],
+}
+
+
+
+def draw(parts, edge, state, title, path, scale=1.0, legend=True, straps=(), probes=()):
     """state: ref -> 'now' | 'socket' | 'empty' | 'out' | 'done' (anything
     else is 'later'); straps: the ones in place during this step"""
     import matplotlib
@@ -343,6 +416,10 @@ def draw(parts, edge, state, title, path, scale=1.0, legend=True, straps=()):
                           for t in mine),
                 ha='center', va='center', fontsize=fs, color=STRAP_COL, fontweight='bold',
                 zorder=8, bbox=dict(fc='white', ec=STRAP_COL, lw=0.6, pad=1.5))
+    for ref, pins in probes:
+        for num, _ in pins:
+            px, py = parts[ref].pads[num]
+            ax.plot([px], [py], 'o', color=PROBE_COL, ms=6, mec='white', mew=0.7, zorder=9)
     fig.text(0.012, 1 - 0.30 / (h * k + 0.9), title, fontsize=12 * min(1.0, scale * 1.0) + 1,
              fontweight='bold', va='center')
     if legend:
@@ -357,6 +434,9 @@ def draw(parts, edge, state, title, path, scale=1.0, legend=True, straps=()):
         if straps:
             from matplotlib.lines import Line2D
             hs.append(Line2D([0], [0], color=STRAP_COL, lw=2.2, marker='o', ms=4, label='strap'))
+        if probes:
+            from matplotlib.lines import Line2D
+            hs.append(Line2D([0], [0], color=PROBE_COL, lw=0, marker='o', ms=5, label='probe here'))
         if 'done' in state.values():
             hs.append(Patch(fc=STYLE['done']['fc'], ec=STYLE['done']['ec'], label='already fitted'))
         hs.append(Patch(fc=STYLE['later']['fc'], ec=STYLE['later']['ec'], label='later'))
@@ -454,6 +534,105 @@ def closeup(parts, straps, leads, step, path):
     print('wrote', os.path.relpath(path, ROOT))
 
 
+def probe_closeup(parts, probes, step, path):
+    """every part this step probes, enlarged, the same way up as on the
+    board: all pins numbered, the probed ones in magenta with their signal"""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle, Circle
+
+    k = 0.2                                   # inches per mm
+    NAME = 1.25                               # mm of label per character, at the font used
+    panels = []
+    for ref, pins in probes:
+        p = parts[ref]
+        b = p.box()
+        w, h = b[2] - b[0], b[3] - b[1]
+        many = len(p.pads) >= 8
+        vert = h > w                          # pin rows down the sides
+        longest = max(len(n) for _, n in pins) + 3
+        if many and vert:
+            mx, my = longest * NAME + 2, 2
+        elif many:
+            mx, my = 3, longest * NAME + 2
+        else:
+            mx, my = longest * NAME + 2, 4
+        panels.append((ref, pins, p, b, vert, many, w + 2 * mx, h + 2 * my))
+    rows, cur, curw = [], [], 0
+    for pan in panels:                        # pack the panels into rows
+        if cur and curw + pan[6] > 150:
+            rows.append(cur)
+            cur, curw = [], 0
+        cur.append(pan)
+        curw += pan[6]
+    rows.append(cur)
+    total_w = max(sum(pan[6] for pan in row) for row in rows)
+    row_h = [max(pan[7] for pan in row) for row in rows]
+    total_h = sum(row_h)
+    head = 0.45
+    fig = plt.figure(figsize=(max(total_w * k, 7.5), total_h * k + head))
+    fw, fh = fig.get_size_inches()
+    y_top = total_h * k
+    for row, rh in zip(rows, row_h):
+        left = 0.0
+        y_top -= rh * k
+        for ref, pins, p, b, vert, many, pw, ph in row:
+            ax = fig.add_axes([left * k / fw, y_top / fh, pw * k / fw, rh * k / fh])
+            left += pw
+            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+            ax.set_xlim(cx - pw / 2, cx + pw / 2)
+            ax.set_ylim(cy + rh / 2, cy - rh / 2)
+            ax.set_aspect('equal')
+            ax.axis('off')
+            ax.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fc='#eef1f5',
+                                   ec='#6c727c', lw=1.2))
+            if many:                      # the name goes between the pin rows
+                ax.text(cx, cy, ref, ha='center', va='center', fontsize=12, fontweight='bold',
+                        color='#333333', rotation=90 if vert else 0)
+            else:
+                ax.text(cx, b[1] - 2.0, ref, ha='center', va='center', fontsize=11,
+                        fontweight='bold', color='#333333')
+            hot = dict(pins)
+            r = 0.85 if many else 1.0
+            for num, (x, y) in p.pads.items():
+                if not num:
+                    continue
+                on = num in hot
+                fc = PROBE_COL if on else 'white'
+                if num == '1':
+                    ax.add_patch(Rectangle((x - r, y - r), 2 * r, 2 * r, fc=fc, ec='#333333', lw=1,
+                                           zorder=3))
+                else:
+                    ax.add_patch(Circle((x, y), r, fc=fc, ec='#333333', lw=1, zorder=3))
+                if many and vert:
+                    side = -1 if x < cx else 1
+                    tx, ty, ha, va = x + side * 2.0, y, ('right' if side < 0 else 'left'), 'center'
+                    rot = 0
+                elif many:
+                    side = -1 if y < cy else 1
+                    tx, ty, ha, va = x, y + side * 2.0, 'center', ('bottom' if side < 0 else 'top')
+                    rot = 90
+                else:
+                    side = -1 if x < cx - 0.01 else 1     # outside the outline
+                    tx, ty, ha, va = (b[0] - 1.0 if side < 0 else b[2] + 1.0), y, \
+                        ('right' if side < 0 else 'left'), 'center'
+                    rot = 0
+                if on:
+                    label = ('%s  %s' % (hot[num], num)) if (ha == 'right' and many) else \
+                        ('%s  %s' % (num, hot[num])) if many else hot[num]
+                    ax.text(tx, ty, label, ha=ha, va=va, rotation=rot, fontsize=9, fontweight='bold',
+                            color=PROBE_COL, zorder=5)
+                elif many:
+                    ax.text(tx, ty, num, ha=ha, va=va, rotation=rot, fontsize=8, color='#777777')
+    fig.text(0.01, 1 - 0.22 / fh,
+             'Step %d: where to probe (same way up as the board picture; pin 1 is the square pad)' % step,
+             fontsize=11, fontweight='bold', va='center')
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+    print('wrote', os.path.relpath(path, ROOT))
+
+
 def main(argv):
     steps = read_steps()
     parts, edge = read_board(BOARD)
@@ -468,6 +647,17 @@ def main(argv):
     never = sorted(r for r in parts if r not in listed and not r.startswith(NOT_PARTS))
     if never:
         print('on the board but in no step: %s' % ', '.join(never))
+    doc = open(DOC).read()
+    for step, plist in sorted(PROBES.items()):
+        for ref, pins in plist:
+            p = parts.get(ref)
+            miss = [n for n, _ in pins if p is None or n not in p.pads]
+            if miss:
+                bad = True
+                print('step %d probes: no pin %s on %s' % (step, ', '.join(miss), ref))
+        if 'bringup_boards/step%02d_probes.png' % step not in doc:
+            bad = True
+            print('step %d: the guide does not show step%02d_probes.png' % (step, step))
     if bad:
         return 1
     if '--check' in argv:
@@ -492,7 +682,10 @@ def main(argv):
         else:
             here = [t for t in straps if t['first'] <= key < t['out']]
             draw(parts, edge, state, 'Step %d: %s' % (key, title),
-                 os.path.join(OUT, 'step%02d_board.png' % key), straps=here)
+                 os.path.join(OUT, 'step%02d_board.png' % key), straps=here,
+                 probes=PROBES.get(key, ()))
+            if key in PROBES:
+                probe_closeup(parts, PROBES[key], key, os.path.join(OUT, 'step%02d_probes.png' % key))
             new = [t for t in straps if t['first'] == key]
             if new:
                 closeup(parts, new, [l for l in leads if l[0] == key], key,
