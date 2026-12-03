@@ -43,7 +43,11 @@ close-up of the socket with every pin numbered.
 Every pin a step asks you to measure or touch is a magenta dot on that
 picture, and a second picture under it shows each of those parts
 enlarged, the same way up, with every pin numbered and the pins to probe
-named.
+named.  Every probe point is one you reach from the top of the board: a
+chip or socket pin, the lead of a resistor, diode or the polyfuse, a
+switch terminal, a test point loop or a bare pad.  Nothing is probed at
+the relay, the electrolytic capacitors, the oscillator or a connector,
+whose pins are only reachable from the bottom.
 `src/scripts/gen_bringup_boards.py` draws them from the parts tables, the
 strap descriptions, its list of probe points and the board layout.
 
@@ -184,7 +188,7 @@ between on a pin that should be steady is a fault.
 
 ![Step 1: the parts to fit, highlighted on the board](bringup_boards/step01_board.png)
 
-![Step 1: where to probe, pin by pin, on F1, SW1, D7, K1, D8, C41, TP1 and TP3](bringup_boards/step01_probes.png)
+![Step 1: where to probe, pin by pin, on F1, SW1, D7, D8, R64, TP1 and TP3](bringup_boards/step01_probes.png)
 
 Fit only these power input parts on the bare board (power sheet).
 Leave U40, C40 and C47 (the 3.3 V regulator) for step 23, with the SD card.
@@ -243,8 +247,8 @@ legs and prints ON and OFF beside the switch.)
   way.  Reversed, it shorts the supply and F1 trips.
 - D8 on diode test from GND to KCOIL: 0.15 to 0.45 V forward.  Reversed, it
   shorts VON as soon as SW2 is pressed.
-- C41's + lead goes to +5V (K1's COM side): its stripe faces away from
-  the silkscreen's +.
+- Look at C41 from above: its stripe faces away from the silkscreen's +.
+  (Its leads can't be reached from the top, so this check is by eye.)
 
 **First power-up.**  With SW1 OFF, plug in a 5 V USB-C supply (3 A).
 Nothing should happen yet: D18 stays dark.  Then, without the meter:
@@ -260,12 +264,23 @@ Nothing should happen yet: D18 stays dark.  Then, without the meter:
 
 **Voltage checks.**  Now take the meter.  TP1 and TP2 are GND
 and TP3 is +5V: clip the black test lead to TP1 for the meter's ground.
+Probe from the top of the board, at the leads the picture above marks:
+
+| Net | Probe at |
+|---|---|
+| VBUS | F1's lead on the square pad |
+| VFUSE | F1's other lead, or D7's lead at its band |
+| VON | SW1's middle terminal |
+| +5V | TP3 |
+| KCOIL | D8's lead at its band |
+| K1's NO contact | R64's lead on the square pad |
 
 | Check | SW1 | SW2 | Expect |
 |---|---|---|---|
 | VON and +5V (TP3) | on | up | 4.75 to 5.25 V; stop if above 5.5 V |
 | VBUS and VFUSE | on | up | 4.75 to 5.25 V, and 0 to 0.05 V above the +5V reading |
 | +5V | on | held | 0 to 0.1 V; K1 clicks, D18 goes dark |
+| KCOIL | on | held | 4.75 to 5.25 V (0 to 0.1 V with SW2 up) |
 | VON | on | held | still 4.75 to 5.25 V |
 | +5V | on | let go | back to 4.75 to 5.25 V, D18 lit |
 | VBUS and VFUSE | off | up | 4.75 to 5.25 V |
@@ -293,7 +308,7 @@ every other part goes in with the step that first needs it.  X1 has no
 socket: solder it in, with the can's dot or square corner (pin 1) on
 the footprint's pin 1.  Pin 1 is the square pad, at the one square corner
 of the silkscreen outline (the other three corners are rounded); the
-picture below marks it.  A rev A board has no other pin 1 mark; rev B
+second picture above marks it in orange.  A rev A board has no other pin 1 mark; rev B
 adds a heavy corner mark outside the outline.  C43 (lower profile) goes
 in before X1.
 
@@ -1434,7 +1449,7 @@ start-up (counted by the page test).  It takes about 20 minutes.
 
 ![Step 23: the parts to fit, highlighted on the board](bringup_boards/step23_board.png)
 
-![Step 23: where to probe, pin by pin, on U38 and U42](bringup_boards/step23_probes.png)
+![Step 23: where to probe, pin by pin, on U38, U42, R49, R55 and U40](bringup_boards/step23_probes.png)
 
 **Program first:** U38 shared port from `ATF22V10_PORT.pld` (rev 05) and
 U42 PS/2 receiver from `ATF22V10_PS2.pld` (rev 03); verify and label
@@ -1454,7 +1469,7 @@ sockets and fit their parts ([IO.md](../architecture/IO.md)):
 - SD card: J4, the dividers R42-R44 (1.8k) and R45-R47 (3.3k) and R48
   (10k MISO pull-up to 3.3 V; MISO goes straight to U38 pin 13).
   Turn on the power switch and, before plugging the SD card in, check 3.2 to 3.4 V at
-U40's output and at the SD socket's pin 4.
+U40's output lead (pin 3, marked in the picture).
 
 - **Port PLD high level.**  The port register drives the pads' CLOCK and
   LATCH (CMOS, high at least 3.5 V) and the SD dividers; the ATF22V10C
@@ -1464,7 +1479,9 @@ U40's output and at the SD socket's pin 4.
 - **The port rests at EB** (the register clears at power-up): U38 pin 16
   (K0) 0 to 0.4 V, pin 17 (DATA hold) 3.5 to 5.25 V, pin 18 (/CS) 0 to
   0.4 V, pins 19 and 20 3.5 to 5.25 V.
-  Both PS/2 clock lines are held low at the socket (J5 pin 5 of each half)
+  Both PS/2 clock lines are held low (0 to 0.4 V; probe them at the
+  pull-ups' leads away from +5V: R49 for the mouse CLK, R55 for the
+  keyboard CLK, marked in the picture)
   and RXCLK (U38 pin 11, U42 pin 1) is 0 to 0.4 V.  Once the bring-up ROM's
   driver runs with no mouse, it lets the keyboard CLK go (latch FB) so
   that a keyboard can be heard: the keyboard CLK and RXCLK are then high.
@@ -1472,7 +1489,7 @@ U40's output and at the SD socket's pin 4.
   loses a bit.  Typed keys echo on row 9.
 - Press buttons on a SNES pad: row 12 changes.  While the pads are read
   the mouse's clock is let go for about 30 us (after a 100 us hold): a
-  scope on J5's mouse CLK pin shows the short high pulse once a frame.
+  scope on the mouse CLK (R49's lead) shows the short high pulse once a frame.
 - With no card SD_INIT is 01; with a card it should be 00, and FS_MOUNT 00
   on a FAT16 or FAT32 card.  Press S to try again after changing cards.
 - With the power switch off, plug the mouse in, then turn the power switch on: MOUSE_INIT 00, and moving it changes X
@@ -1486,8 +1503,8 @@ U40's output and at the SD socket's pin 4.
   typed keys echo, and Caps Lock lights its Caps Lock light.  Check
   typing with the mouse plugged in too, and that both keep working
   together (they share DATA, and take turns frame by frame).
-- **RXCLK and the receiver** (scope, two channels: the device's CLK at
-  J5 and RXCLK at U42 pin 1).  A byte is 11 clock pulses; RXCLK follows
+- **RXCLK and the receiver** (scope, two channels: the device's CLK at its
+  pull-up's lead, R49 or R55, and RXCLK at U42 pin 1).  A byte is 11 clock pulses; RXCLK follows
   the free device's clock with a high of 3.5 to 4.3 V (pull-up, diode,
   22k).  Check that each pulse is one clean edge at U42 (no double
   clocking: the PLD's clock input has no hysteresis, and the PS/2 edges

@@ -24,7 +24,14 @@ Probe points: every pin a step tells you to measure or touch is marked
 with a magenta dot on that step's board picture, and the step gets a
 close-up (stepNN_probes.png) of each part it probes: the part the same
 way up as on the board, every pin numbered, the pins to probe in magenta
-with the signal's name.  They come from the PROBES table below, which
+with the signal's name.  Only spots a probe reaches from the top of the
+board are used (Justin, 2026-12-03): chip and socket pins, the leads of
+resistors, diodes and the polyfuse, the switch terminals, the test point
+loops and bare pads.  The pins of the relay, the electrolytic capacitors,
+the oscillator and the connectors are under their bodies and can only be
+reached from the bottom, so --check refuses them (BOTTOM_ONLY).  A pin
+labelled 'pin 1 ...' is not a probe point: it shows which way round a
+part goes, in the close-up only.  They come from the PROBES table below, which
 follows the guide's readings tables: keep the two in step (--check
 verifies that every pin exists on the board and that the guide shows
 every close-up).
@@ -288,17 +295,26 @@ _PC_HIGH = _seq(PC_PINS, ['Q0 = A8', 'Q1 = A9', 'Q2 = A10', 'Q3 = A11', 'Q4 = A1
                           'Q6 = A14', 'Q7 = A15'])
 _STAGE = [('U4', _seq(PC_PINS, ['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7']))]
 
+# parts whose pins are under the body: no probe reaches them from the top of the board
+BOTTOM_ONLY_PREFIX = ('K', 'X', 'J')
+BOTTOM_ONLY = {'C41', 'C44', 'SW2', 'D18'}
+
+
+def is_mark(label):
+    """an orientation mark in the close-up, not a probe point"""
+    return label.startswith('pin 1')
+
+
 # step -> [(ref, [(pad, signal)])]: the pins that step's text and tables name
 PROBES = {
     1: [('F1', [('1', 'VBUS'), ('2', 'VFUSE')]),
         ('SW1', [('1', 'VFUSE'), ('2', 'VON')]),
         ('D7', [('1', 'VFUSE (band)')]),
-        ('K1', [('1', '+5V'), ('4', 'VON'), ('5', 'KCOIL')]),
         ('D8', [('1', 'KCOIL (band)')]),
-        ('C41', [('1', '+ lead')]),
+        ('R64', [('1', 'K1 NO')]),
         ('TP1', [('1', 'GND')]),
         ('TP3', [('1', '+5V')])],
-    2: [('X1', [('1', 'pin 1')]),
+    2: [('X1', [('1', 'pin 1 (square pad)')]),
         ('U15', [('1', 'CLK'), ('12', 'GND'), ('24', '+5 V')])],
     3: [('U15', [('14', 'H0'), ('15', 'H1'), ('16', 'H2'), ('9', 'CLK_E'), ('20', '/WE'), ('11', 'RUN')])],
     4: [('U13', _seq(range(14, 21), ['H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9']))],
@@ -335,7 +351,10 @@ PROBES = {
                           ('21', 'Q2')])],
     23: [('U38', [('20', 'SCK'), ('19', 'MOSI'), ('18', '/CS'), ('17', 'DATA hold'), ('16', 'K0'),
                   ('13', 'MISO'), ('11', 'RXCLK')]),
-         ('U42', [('1', 'RXCLK'), ('14', 'inhibit')])],
+         ('U42', [('1', 'RXCLK'), ('14', 'inhibit')]),
+         ('R49', [('2', 'mouse CLK')]),
+         ('R55', [('2', 'keyboard CLK')]),
+         ('U40', [('3', '+3.3 V')])],
     24: [('U36', _seq(range(12, 20), ['Q7', 'Q6', 'Q5', 'Q4', 'Q3', 'Q2', 'Q1', 'Q0']))],
 }
 
@@ -417,7 +436,9 @@ def draw(parts, edge, state, title, path, scale=1.0, legend=True, straps=(), pro
                 ha='center', va='center', fontsize=fs, color=STRAP_COL, fontweight='bold',
                 zorder=8, bbox=dict(fc='white', ec=STRAP_COL, lw=0.6, pad=1.5))
     for ref, pins in probes:
-        for num, _ in pins:
+        for num, label in pins:
+            if is_mark(label):
+                continue
             px, py = parts[ref].pads[num]
             ax.plot([px], [py], 'o', color=PROBE_COL, ms=6, mec='white', mew=0.7, zorder=9)
     fig.text(0.012, 1 - 0.30 / (h * k + 0.9), title, fontsize=12 * min(1.0, scale * 1.0) + 1,
@@ -599,7 +620,9 @@ def probe_closeup(parts, probes, step, path):
                 if not num:
                     continue
                 on = num in hot
-                fc = PROBE_COL if on else 'white'
+                mark = on and is_mark(hot[num])
+                col = STYLE['now']['ec'] if mark else PROBE_COL
+                fc = (STYLE['now']['fc'] if mark else PROBE_COL) if on else 'white'
                 if num == '1':
                     ax.add_patch(Rectangle((x - r, y - r), 2 * r, 2 * r, fc=fc, ec='#333333', lw=1,
                                            zorder=3))
@@ -622,7 +645,7 @@ def probe_closeup(parts, probes, step, path):
                     label = ('%s  %s' % (hot[num], num)) if (ha == 'right' and many) else \
                         ('%s  %s' % (num, hot[num])) if many else hot[num]
                     ax.text(tx, ty, label, ha=ha, va=va, rotation=rot, fontsize=9, fontweight='bold',
-                            color=PROBE_COL, zorder=5)
+                            color=col, zorder=5)
                 elif many:
                     ax.text(tx, ty, num, ha=ha, va=va, rotation=rot, fontsize=8, color='#777777')
     fig.text(0.01, 1 - 0.22 / fh,
@@ -655,6 +678,10 @@ def main(argv):
             if miss:
                 bad = True
                 print('step %d probes: no pin %s on %s' % (step, ', '.join(miss), ref))
+            if (ref.startswith(BOTTOM_ONLY_PREFIX) or ref in BOTTOM_ONLY) and \
+                    not all(is_mark(n) for _, n in pins):
+                bad = True
+                print('step %d probes: %s can only be reached from the bottom of the board' % (step, ref))
         if 'bringup_boards/step%02d_probes.png' % step not in doc:
             bad = True
             print('step %d: the guide does not show step%02d_probes.png' % (step, step))
