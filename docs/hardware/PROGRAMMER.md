@@ -11,7 +11,7 @@ for example the Raspberry Pi of
 
 **Status: circuit proposal for review.**  Nothing is drawn in KiCad,
 built or tried.  No firmware exists.  Only some of the part numbers below have
-been checked at a distributor, and the socket is not chosen yet.  The
+been checked at a distributor.  The
 PLD programming sequence is known only from other people's programmers
 (see [Where the method comes from](#where-the-method-comes-from)), so
 the design is unproven until a real chip verifies.
@@ -141,7 +141,7 @@ schematic carries it.
 | Part | Candidate | Qty | Checked |
 |---|---|--:|---|
 | Controller | Arduino Mega 2560 Rev3 (A000067) | 1 | not yet |
-| ZIF socket, 28-pin, 0.3 to 0.6 inch | **not chosen**, see below | 1 | |
+| ZIF socket, 28-pin, 0.3 to 0.6 inch | 3M Textool 228-1277-00-0602J, see below | 1 | active, 72 in stock, $31.28 |
 | P-channel MOSFET, logic level, TO-92 | Microchip VP3203N3-G | 3 | active, 804 in stock, $1.85; rated at a 4.5 V gate drive |
 | N-channel MOSFET, TO-92 | 2N7000 | 1 | not yet |
 | Step-up controller, DIP-8 | STMicroelectronics MC34063ABN | 1 | active, 3,716 in stock, $1.15 |
@@ -152,15 +152,37 @@ schematic carries it.
 | Resistors | 1 ohm, 180 ohm, 330 ohm, 1.2 k, 10 k x 6, 22 k, 100 k | | not yet |
 | Pin headers for the Mega | 2 x 18 and single rows | | not yet |
 
-**The socket is the open part.**  One socket for both chips needs the
-wide-slot "universal" kind, whose contacts take a 0.3 inch chip as well
-as a 0.6 inch one.  The two 28-pin ZIF sockets looked up at Digi-Key,
-Aries 28-6554-10 ($17.67) and 3M 228-1277-00-0602J ($31.28), are both
-listed as 0.6 inch row spacing only, and a search there for a universal
-one found nothing.  Until a universal socket with a real part number is
-found, the fallback is two plain sockets (24-pin 0.3 inch and 28-pin
-0.6 inch) wired to the same Mega pins as in the pin map, which changes
-nothing else in the circuit.
+**The socket.**  One socket for both chips needs the wide-slot
+"universal" kind, whose contacts take a 0.3 inch chip as well as a
+0.6 inch one.  3M's Textool Universal DIP sockets are that kind: their
+data sheet (TS-0392) says the extra wide contact zone takes DIPs with
+0.300 to 0.600 inch between rows.  The data sheet lists these, all
+active at Digi-Key on 2026-12-02:
+
+| Positions | Part number | In stock | Price | Body length |
+|--:|---|--:|--:|--:|
+| 28 | 228-1277-00-0602J | 72 | $31.28 | 50.5 mm |
+| 28 | 228-1371-00-0602J | 35 | $44.68 | 50.5 mm |
+| 40 | 240-1280-00-0602J | 142 | $35.95 | 65.8 mm |
+
+The 28-pin one is the choice: every position is used and it is the
+cheapest.  A 40-pin one would work the same with 12 positions left
+unconnected.  Its tails are two rows 0.600 inch apart at 0.100 inch
+pitch, so on the board it is an ordinary wide 28-pin DIP footprint
+under a body 22.9 mm wide, with the lever past one end.
+
+Two things to know:
+
+- Digi-Key's own table lists these as "0.6 inch row spacing".  That is
+  the spacing of the tails on the board, not the chips it takes.
+- The data sheet's ordering table calls 228-1371 the "socket" and
+  228-1277 the "mating receptacle", and lists tail codes 09, 19, 29 and
+  39 but not the 00 that the stocked part carries.  Which of the two
+  has the lever, and the tail length of the 00 version, is to be
+  confirmed from the part's own drawing before the footprint is drawn.
+
+The Aries 28-6554-10 ($17.67) and the Aries 526 series (28-526-10,
+$13.26) are cheaper but take 0.6 inch chips only.
 
 ## Firmware and software
 
@@ -193,8 +215,8 @@ descriptions of the method.
 
 ## Open points
 
-- Find a 28-pin universal (0.3 to 0.6 inch) ZIF socket with a part
-  number at a distributor, or fall back to two sockets.
+- Confirm from 3M's drawing which of 228-1277 and 228-1371 is the
+  lever socket, and its tail length.
 - Confirm the remaining part numbers at a distributor.
 - EDIT voltage: 12 V or 10.5 V.
 - Whether the Mega's USB supply holds +5 V within the PLD's limits
