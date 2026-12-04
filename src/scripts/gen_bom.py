@@ -24,7 +24,7 @@ shells, screws) are added here.
     python3 src/scripts/gen_kicad_schematic.py    # after a part change
     python3 src/scripts/gen_bom.py
 
-Date: 2026-11-17
+Date: 2026-12-04
 """
 import csv
 import glob
@@ -35,7 +35,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicad_sch_lib as K  # noqa: E402
 
-DATE = "2026-11-21"
+DATE = "2026-12-04"
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 KDIR = os.path.join(ROOT, "kicad")
 
@@ -135,6 +135,8 @@ PRICES = {
     "WP7113ID": (0.21, "Mouser", ""),
     "5011": (0.45, "est.", "Digi-Key (Keystone 5011, black)"),
     "5010": (0.45, "est.", "Digi-Key (Keystone 5010, red)"),
+    "5012": (0.45, "est.", "Digi-Key (Keystone 5012, white)"),
+    "5014": (0.45, "est.", "Digi-Key (Keystone 5014, yellow)"),
     "SA5.0A": (0.64, "Mouser", ""),
     "1N5817-TP": None,                              # by quantity, below
     "1N4148-TAP": None,                             # by quantity, below

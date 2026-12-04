@@ -92,3 +92,13 @@ outputs; regenerate them before ordering rev B.
     flange at the board edge, so it fits rev B as it is; it has not been
     rechecked against a rev A board, where the flange stands outside the
     edge.
+  - Clip points for the bring-up test leads (2026-12-04): on the first
+    build the strap resistors pulled out of U23's socket when the test
+    leads were clipped to them (BRINGUP.md steps 6 and 8). New on the power
+    sheet and in the BOM: TP4 (Keystone 5012, white) through R65 10k to
+    GND, and TP5 (Keystone 5014, yellow) through R66 10k to +5V. On the
+    board: Update PCB from Schematic brings in the four parts; place the
+    two loops where a lead clipped to them reaches U16 and U15, with each
+    resistor beside its loop. BRINGUP.md still shows the rev A way (leads
+    clipped to straps S1 and S2); once the board has TP4 and TP5, steps 6,
+    8 and 11 change to clip onto them and strap S2 goes away.

@@ -503,6 +503,16 @@ nothing needs clipping while the board is powered:
 - **Ground lead:** clip it to strap S1's lead at U23's pin 19 (10k to GND).
 - **Power lead:** clip it to strap S2's lead at U23's pin 12 (10k to +5 V).
 
+The straps pull out of the socket easily once a lead is clipped to them
+(found on the first build).  Put a slight kink in each strap lead so the
+socket grips it, clip the leads on before you plug the straps in, and
+rest the leads' wires on the bench so their weight isn't on the straps.
+Rev B boards will have two clip points for this, each behind its own 10k
+resistor: TP4 (white, R65 to GND) for the ground lead and TP5 (yellow,
+R66 to +5 V) for the power lead.  With those, strap S2 isn't needed and
+nothing is clipped to a strap.  They are on the schematic but not on the
+board yet, so this guide still shows the straps.
+
 ![Step 6: straps S1 and S2 in U23's socket, pin by pin, and where the test leads clip on](bringup_boards/step06_straps.png)
 
 Insert U16 into its socket, and connect the monitor and USB power cable.
