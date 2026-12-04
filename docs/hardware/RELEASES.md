@@ -1,6 +1,6 @@
 # Board releases
 
-Date: 2026-12-03
+Date: 2026-12-04
 
 Board revisions use letters from A (skipping I, O, Q, S, X, Z). The letter is
 in each board's title block, on its silkscreen ("PLC-100x REV n"), in the
@@ -36,6 +36,15 @@ fab outputs in `kicad/fab/`.
   lever toward the back edge) and X1's pin 1 is marked only by the square
   pad and the outline's one square corner. [BRINGUP.md](BRINGUP.md) steps 1
   and 2 say what to do.
+- Found on the first build (2026-12-04), main board: the VGA connector J7
+  (Assmann A-HDF 15 A-KG/T) is slightly larger than its footprint, which was
+  KiCad's generic high-density D-sub. Assmann's drawing ASS 4897 CO has the
+  three pin rows 2.54 mm apart (footprint: 1.98 mm), 3.4 mm board-lock
+  holes (footprint: 3.2 mm) and the board locks 11.43 mm behind the flange
+  face (footprint: 4.94 mm from the board edge). On rev A the front and
+  back rows of pins need bending about 0.5 mm toward the middle row to go
+  in, and by the drawing the flange stands about 6.5 mm outside the board
+  edge. [BRINGUP.md](BRINGUP.md) step 5 says what to do.
 
 ## Rev B (working)
 
@@ -70,3 +79,16 @@ outputs; regenerate them before ordering rev B.
     back edge), OFF on the terminal 1 side.
   - X1 `Oscillator_DIP-14`: a heavy corner mark outside the outline at
     pin 1, visible with the can soldered in.
+  - J7 (2026-12-04): new footprint
+    `DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG`, drawn from Assmann's
+    drawing ASS 4897 CO, replaces KiCad's generic one in the library, the
+    video-out schematic sheet and the BOM: rows 2.54 mm apart at 8.89, 11.43
+    and 13.97 mm from the flange face, 3.4 mm board-lock holes on the middle
+    row, flange face at the board edge. Its origin is the middle of the
+    flange face, not pin 1. On the board: Update PCB from Schematic swaps
+    the footprint; then J7 has to sit with its origin on the back edge,
+    which puts its pins about 7 mm further in than now, and its nine nets
+    need rerouting. The case back wall's VGA opening was drawn for the
+    flange at the board edge, so it fits rev B as it is; it has not been
+    rechecked against a rev A board, where the flange stands outside the
+    edge.

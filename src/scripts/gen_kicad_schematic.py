@@ -906,7 +906,7 @@ def sheet_video_out(b):
     j7 = s.part("placard_std:DE15_Receptacle_HighDensity_MountingHoles", "J7", 316.23, 101.6, {
         "1": "VGA_R", "2": "VGA_G", "3": "VGA_B", "4": None, "5": "GND", "6": "GND", "7": "GND", "8": "GND",
         "9": None, "10": "GND", "11": None, "12": None, "13": "~{VGA_HSYNC}", "14": "~{VGA_VSYNC}", "15": None, "0": "GND"},
-        value="VGA", footprint="placard:DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm",
+        value="VGA", footprint="placard:DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG",
         ref_at=(311, 84), value_at=(311, 126), bare=("1", "2", "3"))
     xc = 264.16
     for color, pin, xj in (("VGA_R", "1", None), ("VGA_G", "2", 274.32), ("VGA_B", "3", 281.94)):
