@@ -150,6 +150,25 @@ H0 at 12.59 MHz) may read wrong or zero; the slower bits next to them show
 the same thing.  In steps 13-16 the CPU's speed depends on what the RAM
 powered up with, so those readings are wider ranges.
 
+**Check +5V after every step.**  Each PLD draws about 100 mA, so the
+current climbs as the chips go in: the first build drew 1.0 A with step 11
+done.  The cable and the board's own power path (polyfuse, switch, relay
+contact) lose voltage in step with it, so a supply that was fine at step 3
+can be too low by step 11.  After the chips of a step are in, read **TP3:
+4.75 to 5.25 V**.  If it is lower, fix that before anything else; no other
+reading or picture can be trusted.  On the first build the step 11 screen
+stayed black at 4.4 V and was right again at 4.78 V.
+
+- Use a USB-C supply good for 3 A and a short cable rated for 3 A.  A thin
+  or long cable lost 0.7 V at 1 A on the first build.
+- To tell the cable from the board, read VBUS at F1's lead on the USB
+  side.  If it is under 4.75 V, the cable or supply is the loss.  From
+  there to TP3 the board loses 0.1 to 0.25 V for each amp it draws (0.17 V
+  at 1.0 A on the first build).
+- On a bench supply, set the current limit above what the board draws
+  (1.5 A is enough through step 11).  A limit of 200 mA trips with a good
+  board and looks like a short.
+
 **If you use an oscilloscope.**  A scope is not needed, but if you look at
 a signal with one, switch the probe to **10x** and set the channel's probe
 ratio to 10X to match.  A probe at 1x passes only about 6 MHz, so the fast
