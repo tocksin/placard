@@ -1,6 +1,6 @@
 # PLD programmer on a Raspberry Pi
 
-Date: 2026-12-02
+Date: 2026-12-04
 
 A Raspberry Pi 3 with an XGecu programmer plugged into it programs the
 Placard's ATF22V10C PLDs and the cartridge EEPROM from the command line,
@@ -9,10 +9,9 @@ program.  The Pi has no screen or keyboard: the laptop reaches it over
 SSH, so Claude (working through the laptop) can program a chip when
 asked, and the only hands-on part is swapping the chip in the socket.
 
-**Status:** written and checked against minipro 0.7.4's source and chip
-list and with the JED files in the repository (commands printed, not
-run); not yet tried on a Pi or a programmer.
-The first real chip is the test of the whole chain.
+**Status:** in use.  The Pi, minipro 0.7.4 and an XGecu T48 (firmware
+00.1.03) programmed and verified the first chip, U15 Sync, on
+2026-12-04.  The EEPROM path has not been tried yet.
 
 ## What it needs
 
@@ -109,6 +108,10 @@ found.` means the cable, the udev rule or the login).  `minipro -L
 ATF22V10C` must list `ATF22V10C` and `ATF22V10C(UES)`.  If minipro says
 the programmer's firmware is out of date, it still works; leave the
 firmware alone unless a chip fails.
+
+On a T48 minipro 0.7.4 also prints `Warning: T48 support is not yet
+complete!` every time.  The ATF22V10C writes and verifies all the same,
+and did so with firmware 00.1.03 where minipro expected 01.1.39.
 
 ## Programming a chip
 
