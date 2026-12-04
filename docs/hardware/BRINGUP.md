@@ -43,13 +43,18 @@ close-up of the socket with every pin numbered.
 Every pin a step asks you to measure or touch is a magenta dot on that
 picture, and a second picture under it shows each of those parts
 enlarged, the same way up, with every pin numbered and the pins to probe
-named.  Every probe point is one you reach from the top of the board: a
+named.  Under each name is what that pin should read, the same ranges as
+the step's table or text, so the second picture is the only one you need
+in front of you while probing.  "Touch" marks a pin you touch a test lead
+to, and "no reading" one that is only a place to look when something is
+wrong.  Every probe point is one you reach from the top of the board: a
 chip or socket pin, the lead of a resistor, diode or the polyfuse, a
 switch terminal, a test point loop or a bare pad.  Nothing is probed at
 the relay, the electrolytic capacitors, the oscillator or a connector,
 whose pins are only reachable from the bottom.
 `src/scripts/gen_bringup_boards.py` draws them from the parts tables, the
-strap descriptions, its list of probe points and the board layout.
+strap descriptions, its list of probe points, the readings tables of this
+guide and the board layout.
 
 ## Before you start
 
@@ -683,6 +688,9 @@ The Branch PLD goes in now only for /PIX_LD (pin 15), which is just
 PIXEL_ENABLE inverted; the rest of it waits for the CPU, and it needs no
 straps.  Turn off the power switch.  Take strap S3 (U2 pin 15 to pin 12)
 out, then insert U2 into its socket.  Turn on the power switch.
+
+/PIX_LD (U2 pin 15) is PIXEL_ENABLE upside down, so it reads 2.341 to
+2.389 MHz and averages 3.15 to 4.8 V (high 90.6 % of the time).
 
 The pixel buffer now loads only on the video read, and the left 16 byte
 columns show **random RAM** in the color mode on MODE1:MODE0.  Rows
