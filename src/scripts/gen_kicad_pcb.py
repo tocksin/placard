@@ -84,7 +84,7 @@ TOP = "Dwgs.User"            # dimensions and notes
 NOTE = "Cmts.User"           # zones and labels
 PULL_LAYER = "Eco1.User"     # chip puller room past the socket ends
 
-FP_DSUB = "placard:DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm"
+FP_DSUB = "placard:DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG"
 FP_AUDIO = "placard:Jack_3.5mm_Tensility_54-00174_Horizontal"
 FP_USBC = "placard:USB_C_Receptacle_GCT_USB4125_6P_HandSolder"
 FP_SD = "placard:SD_Hirose_DM1AA_SF_PEJ82"

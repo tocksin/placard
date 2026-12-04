@@ -25,7 +25,7 @@ by construction.
 | Fuse_Bourns_MF-RG300 | polyfuse F1 | generated: 7.1 x 3.0 mm disc, 11 mm high, seated 3 mm up |
 | SNES_Pad_Socket_Horizontal | SNES ports J2, J3 | generated from photos and measurements: 42.8 x 16 x 21 mm incl. pins (16 above the board), flange, pin blocks, bent pins |
 | SW_Tactile_SPST_Angled_PTS645Vx58-2LFS | reset button SW2 | KiCad's own model, copied |
-| DSUB-15-HD_Female_Horizontal_..._MountingHolesOffset4.94mm | VGA J7 | KiCad's own model, copied |
+| DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG | VGA J7 | generated from Assmann's drawing ASS 4897 CO: 30.81 x 12.55 mm flange at the board edge, D shell and screwlocks past it |
 | USB_C_Receptacle_GCT_USB4125_6P_HandSolder | USB-C J13 | KiCad's USB4125 model, copied |
 | Relay_SPDT_CIT_J107 | reset relay K1 | generated: 15.4 x 19.0 x 15.5 mm sealed box, 1.0 mm standoff (CIT J107 drawing) |
 
@@ -38,6 +38,7 @@ STEP file of the same name if it is wanted exact.  KiCad's models are CC-BY-SA
 Date: 2026-12-03
 """
 
+import math
 import os
 import re
 import shutil
@@ -251,6 +252,23 @@ def toggle():
                 ("lugs", TIN, pins(name, z - 3.0, want={"1", "2", "3"}, flat=True))])
 
 
+def vga():
+    # Assmann WSW A-HDF 15 A-KG/T (drawing ASS 4897 CO rev 15): flange 30.81 x 12.55 mm with its
+    # face at the board edge (footprint y = 0), D shell 16.33 x 7.9 mm standing 5.8 mm past it,
+    # two 4-40 screwlocks (4.75 mm hex, 4.8 mm long) 24.99 mm apart, housing back to 16.1 mm.
+    # The shell's height above the board (6.3 mm to its middle) is scaled off the drawing.
+    name = "DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG"
+    z = 6.3
+    flange = box(-15.405, 0.0, 15.405, 0.8, 0, 12.55)
+    shell = box(-8.165, -5.8, 8.165, 0.0, z - 3.95, z + 3.95).edges("|Y").fillet(2.0)
+    locks = [cq.Workplane("XZ").polygon(6, 4.75 / math.cos(math.pi / 6)).extrude(4.8).translate((x, 4.8, z))
+             for x in (-12.495, 12.495)]
+    housing = box(-15.405, 0.8, 15.405, 16.1, 0, 10.5)
+    save(name, [("shell", METAL, [flange, shell] + locks + pins(name, 1.0, want={"0"})),
+                ("body", BLACK, [housing]),
+                ("pins", TIN, pins(name, 1.0, want={str(n) for n in range(1, 16)}))])
+
+
 def sd_socket():
     # Hirose DM1AA-SF-PEJ(82): KiCad's footprint outline (silk box 28.4 x 30.9 mm),
     # 2.8 mm high (typical), metal cover; the card goes in at the +y end, contact
@@ -309,8 +327,7 @@ def main():
     relay()
     copy_stock("Button_Switch_THT.3dshapes/SW_Tactile_SPST_Angled_PTS645Vx58-2LFS",
                "SW_Tactile_SPST_Angled_PTS645Vx58-2LFS")
-    dsub = "DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm"
-    copy_stock("Connector_Dsub.3dshapes/" + dsub, dsub)
+    vga()
     copy_stock("Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal",
                "USB_C_Receptacle_GCT_USB4125_6P_HandSolder")
 

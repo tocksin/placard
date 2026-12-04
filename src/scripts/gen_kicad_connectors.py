@@ -23,16 +23,16 @@ have no edge.
 | PS2_Kycon_KMDGX-6S-6S-S4N | stacked PS/2 J5 | A1-A6 (top), B1-B6 (bottom), SH |
 | SNES_Pad_Socket_Horizontal | SNES pad ports J2, J3 (pins measured: 4 + 3, 4 mm, 6.5 mm gap) | 1-7 |
 | SW_Toggle_CIT_ANT11TFHQE | power switch SW1 (pads from CIT's ANT catalog, option H; ON/OFF on the silkscreen) | 1 on throw, 2 common, 3 unused throw, MP bracket legs |
+| DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG | VGA J7 (pads from Assmann's drawing ASS 4897 CO; rows 2.54 mm apart) | 1-15, 0 the two board locks |
 | Jack_3.5mm_Tensility_54-00174_Horizontal | audio line out jack J6 | T (two legs), R1, R2, S |
 | USB_C_Receptacle_GCT_USB4125_6P_HandSolder | USB-C power J13 | A5 A9 A12 B5 B9 B12, S1 |
 | Relay_SPDT_CIT_J107 | reset relay K1 (Omron G5LE-1 DC5 now; drawn for the CIT J107 first, same pads) | 1 COM, 2/5 coil, 3 NO, 4 NC (as the G5LE) |
 
 Copies of KiCad's own footprints, unchanged but for the 3D model path (and,
-for J4 and J7, the silk stopped inside the board edge where they overhang it):
+for J4, the silk stopped inside the board edge where it overhangs it):
 SD_Hirose_DM1AA_SF_PEJ82 (J4; its pads renamed to the SD_Card symbol's pins: SW 10,
 WP 11, shield SH 12 front / 13 back, CP left without a pin), Fuse_Bourns_MF-RG300 (F1),
-SW_Tactile_SPST_Angled_PTS645Vx58-2LFS (SW2), DSUB-15-HD_Female_Horizontal_...
-(J7 VGA).
+SW_Tactile_SPST_Angled_PTS645Vx58-2LFS (SW2).
 
 3D models: every footprint here names its model as
 ${KIPRJMOD}/lib/placard.3dshapes/<footprint>.step, in the repo, so the main
@@ -393,6 +393,34 @@ def toggle():
 TOGGLE_LEG = 2.5
 
 
+def vga():
+    # Assmann WSW A-HDF 15 A-KG/T (drawing ASS 4897 CO rev 15, "P.C.B layout pattern, 15 position
+    # female"): three rows of five 1.0 mm holes at 2.29 mm, the middle row shifted 1.145 mm, rows
+    # 2.54 mm apart (the 1.98 mm in the drawing is the row pitch at the mating face, not at the
+    # board); two 3.4 mm board-lock holes 24.99 mm apart in line with the middle row, 11.43 mm
+    # behind the flange face, so the rows are 8.89, 11.43 and 13.97 mm behind it.  Body 30.81 mm
+    # wide; its back end (16.1 mm) is scaled off the drawing.  Seen from above with the flange
+    # toward the bottom, pins 1-5 are the back row and the middle row sits to the right, as on
+    # KiCad's own DE-15 footprints.
+    # The first footprint (rev A board) was KiCad's generic DSUB-15-HD ..._P2.29x1.98mm_EdgePin
+    # Offset3.03mm_Housed_MountingHolesOffset4.94mm: rows 1.98 mm apart, 3.2 mm lock holes 4.94 mm
+    # from the edge.  On rev A the outer rows need bending 0.56 mm inward and the flange stands
+    # 6.49 mm outside the board edge.
+    half = VGA_LOCKS / 2
+    pads = [pad(str(n), -4.315 + 2.29 * (n - 1), 13.97, 1.6, 1.0) for n in range(1, 6)]
+    pads += [pad(str(n), -5.46 + 2.29 * (n - 6), 11.43, 1.6, 1.0) for n in range(6, 11)]
+    pads += [pad(str(n), -4.315 + 2.29 * (n - 11), 8.89, 1.6, 1.0) for n in range(11, 16)]
+    pads += [pad("0", -half, 11.43, 4.4, 3.4), pad("0", half, 11.43, 4.4, 3.4)]
+    footprint(VGA_NAME,
+              "Assmann WSW A-HDF 15 A-KG/T, DE-15 high-density receptacle (VGA), right angle, board locks "
+              "and 4-40 screwlocks, flange at the board edge; pads from Assmann's drawing ASS 4897 CO",
+              (-15.405, 0.0, 15.405, 16.1), pads, edge=0.0, checked=True)
+
+
+VGA_NAME = "DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG"
+VGA_LOCKS = 24.99            # between the two board-lock holes
+
+
 def pushbutton():
     # right-angle PCB pushbutton, snap-in: 3 pins at 4.7 mm, 2 snap-in legs
     pads = [pad(str(n), (n - 2) * 4.7, 9.0, 2.2, 1.4) for n in (1, 2, 3)]
@@ -528,8 +556,7 @@ def main():
           rename={("SW", "8"): "10", ("WP", "5.4"): "11", ("SH", "10.45"): "12", ("SH", "-8.2"): "13"})
     stock("Fuse", "Fuse_Bourns_MF-RG300", "a generated 3D model (KiCad has none)")
     stock("Button_Switch_THT", "SW_Tactile_SPST_Angled_PTS645Vx58-2LFS", "KiCad's 3D model, copied into the project")
-    stock("Connector_Dsub", "DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm",
-          "KiCad's 3D model, copied into the project", edge=6.99)   # J7's flange over the back edge
+    vga()
 
 
 if __name__ == "__main__":

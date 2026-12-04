@@ -418,6 +418,14 @@ power switch.  H9:H3 count groups of 8 clocks, 28-127, 800 clocks a line.
 **Program first:** U14 V counter from `ATF22V10_VCOUNT.pld` (rev 03);
 verify and label it.
 
+**J7 on a rev A board.**  The rev A footprint's three pin rows are 1.98 mm
+apart and the connector's are 2.54 mm, so J7 does not drop straight in.
+Bend the front and the back row of pins about 0.5 mm toward the middle row
+(a flat blade pushed along the whole row keeps them even), start all
+fifteen pins in their holes, then press the two board locks home; their
+holes are a little tight.  The connector's flange stands outside the back
+edge of the board.  Solder the two board locks as well as the pins.
+
 Turn off the power switch.  Insert U14 into its socket, and connect a VGA
 monitor.  Turn on the power switch.  V9:V0 count lines, 499-1023, 525
 lines a frame.  The monitor should now lock to 640 x 480 at 60 Hz and show a **black screen** (the
