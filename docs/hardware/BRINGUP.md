@@ -336,6 +336,8 @@ its socket isn't in until step 3):
 | U15 | PLD, Sync | ATF22V10C-7PX, programmed from `ATF22V10_SYNC.pld` |  |
 | U15 socket | IC socket | DIP-24 0.3" (On Shore ED241DT) |  |
 | C15 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
+| R4 | Resistor, RUN pull-down | 10k | holds RUN low until the cartridge goes in |
+| R63 | Resistor, /WE pull-up | 10k | holds /WE high while RUN is low |
 
 ![Step 3: the parts to fit, highlighted on the board](bringup_boards/step03_board.png)
 
@@ -343,6 +345,12 @@ its socket isn't in until step 3):
 
 **Program first:** U15 Sync from `ATF22V10_SYNC.pld` (rev 12); verify
 and label it.
+
+Solder R4 and R63 first (lowest parts first), then the socket and C15.
+R4 pulls RUN down to GND and R63 pulls /WE up to +5V.  Nothing else
+drives RUN until the cartridge goes in at step 17, and without R4 it
+would float: U15 could then switch its /WE output on, and from step 8
+that could write the RAM.
 
 Turn off the power switch.  Insert U15 into its socket.  Turn on the
 power switch.  The Sync PLD's H2:H0 count the clock by themselves.
@@ -353,12 +361,14 @@ power switch.  The Sync PLD's H2:H0 count the clock by themselves.
 | H1 (pin 15) | 6.231 to 6.357 MHz | 50 % | 1.75 to 2.85 V |
 | H2 (pin 16) | 3.116 to 3.178 MHz | 50 % | 1.75 to 2.85 V |
 | CLK_E (pin 9, input) | 24.92 to 25.43 MHz | 50 % | 1.4 to 3.35 V |
+| RUN (pin 11, input) | 0 |  | 0 to 0.05 V (pull-down R4) |
 | /WE (pin 20) | 0 |  | 4.75 to 5.25 V (output off while RUN is low, pull-up R63) |
 
 CLK_E is the clock straight from X1, before the long track that takes it
 to every other chip (CPU.md, "RAM write timing"); U15 makes the RAM's
-/WE from it, but lets go of the pin while RUN (pin 11) is low,
-which R4 holds it at until step 12.
+/WE from it, but lets go of the pin while RUN (pin 11) is low, and R4
+holds RUN low.  The only time RUN goes high before the cartridge is the
+write check in step 12, with the shunt on JP2.
 
 ### Step 4: H counter PLD (U13)
 
@@ -584,7 +594,6 @@ mux's wiring or its H or V input.
 | U22 socket | IC socket | DIP-20 0.3" (On Shore ED20DT) |  |
 | C31, C22 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
 | RN1 | Resistor network, 8 bussed, SIP-9 (data bus pull-ups) | 10k (Bourns 4609X-101-103LF) | dot (pin 1, common) to +5V |
-| R63 | Resistor, /WE pull-up | 10k |  |
 | U2 socket | IC socket | DIP-24 0.3" (On Shore ED241DT) | empty for now, holds strap S3 |
 | C2 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
 | U11 socket | IC socket | DIP-24 0.3" (On Shore ED241DT) | empty for now, holds strap S4 |
@@ -601,7 +610,7 @@ silkscreen above its socket says 74F377), not the CD74HCT377E that goes
 in U23.
 
 The video now reads the RAM.  Nothing writes it:
-U15 lets go of /WE while RUN is low, so R63 holds it high.  The pixel
+U15 lets go of /WE while RUN is low (R4, fitted at step 3), so R63 holds it high.  The pixel
 buffer's load strobe /PIX_LD and the RAM's /OE come from PLDs that aren't
 in yet, so turn off the power switch and put in:
 
@@ -749,7 +758,6 @@ lines are black.*
 | U25 | Map register, octal D flip-flop with clear | TI CD74ACT273E |  |
 | U25 socket | IC socket | DIP-20 0.3" (On Shore ED20DT) |  |
 | C25 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
-| R4 | Resistor, RUN pull-down | 10k |  |
 | JP2 | Pin header, 1 x 2 (bring-up jumper) | Sullins PREC002SAAN-RC | RUN to +5 V |
 | JP2 shunt | Jumper shunt | Sullins QPC02SXGN-RC | on only for the write check |
 
