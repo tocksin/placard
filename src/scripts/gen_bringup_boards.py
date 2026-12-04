@@ -568,7 +568,9 @@ def draw(parts, edge, state, title, path, scale=1.0, legend=True, straps=(), pro
     for t in straps:
         p = parts[t['ref']]
         (ax1, ay1), (ax2, ay2) = p.pads[t['a']], p.pads[t['b']]
-        ax.plot([ax1, ax2], [ay1, ay2], color=STRAP_COL, lw=2.2, zorder=7, solid_capstyle='round')
+        pts = strap_path(p, t)
+        ax.plot([q[0] for q in pts], [q[1] for q in pts], color=STRAP_COL, lw=2.2, zorder=7,
+                solid_capstyle='round', solid_joinstyle='round')
         ax.plot([ax1, ax2], [ay1, ay2], 'o', color=STRAP_COL, ms=4.5, zorder=7)
     for ref in sorted(set(t['ref'] for t in straps)):
         # one label per socket, outside it, on the side nearer its straps
@@ -615,6 +617,63 @@ def draw(parts, edge, state, title, path, scale=1.0, legend=True, straps=(), pro
     fig.savefig(path, dpi=110)
     plt.close(fig)
     print('wrote', os.path.relpath(path, ROOT))
+
+
+STRAP_CLEAR = 1.3        # mm: a strap drawn nearer than this to a pin it doesn't join looks connected
+STRAP_SIDE = 2.3         # mm: how far a strap steps in from its pin row to pass the pins between its ends
+
+
+def strap_path(p, t):
+    """the points of strap t's line on part p: straight from pin to pin, unless that
+    passes over (or brushes) a pin the strap does not connect to.  Then it leaves each
+    pin square to its row: a strap along one row steps in STRAP_SIDE toward the middle
+    of the socket and runs past the pins between its ends; a strap from one row to the
+    other runs down the middle of the socket."""
+    (x1, y1), (x2, y2) = p.pads[t['a']], p.pads[t['b']]
+    if not strap_crosses(p, t, [(x1, y1), (x2, y2)]):
+        return [(x1, y1), (x2, y2)]
+    b = p.box()
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    if b[3] - b[1] > b[2] - b[0]:                     # pin rows run down the page
+        same = abs(x1 - x2) < 0.1
+        run = x1 + math.copysign(STRAP_SIDE, cx - x1) if same else cx
+        corners = [(x1, y1), (run, y1), (run, y2), (x2, y2)]
+    else:
+        same = abs(y1 - y2) < 0.1
+        run = y1 + math.copysign(STRAP_SIDE, cy - y1) if same else cy
+        corners = [(x1, y1), (x1, run), (x2, run), (x2, y2)]
+    return round_corners(corners, 1.0)
+
+
+def round_corners(pts, r):
+    """the polyline pts with each corner replaced by an arc of radius r"""
+    out = [pts[0]]
+    for a, c, b in zip(pts, pts[1:], pts[2:]):
+        la, lb = math.hypot(a[0] - c[0], a[1] - c[1]), math.hypot(b[0] - c[0], b[1] - c[1])
+        k = min(r, la / 2, lb / 2)
+        pa = (c[0] + (a[0] - c[0]) * k / la, c[1] + (a[1] - c[1]) * k / la)
+        pb = (c[0] + (b[0] - c[0]) * k / lb, c[1] + (b[1] - c[1]) * k / lb)
+        for i in range(9):                            # a quadratic curve from pa to pb, pulled to c
+            u = i / 8
+            out.append(((1 - u) ** 2 * pa[0] + 2 * u * (1 - u) * c[0] + u * u * pb[0],
+                        (1 - u) ** 2 * pa[1] + 2 * u * (1 - u) * c[1] + u * u * pb[1]))
+    return out + [pts[-1]]
+
+
+def strap_crosses(p, t, pts):
+    """the pins of p, other than the strap's own two, that the line pts passes over"""
+    hit = []
+    for num, (x, y) in p.pads.items():
+        if num in (t['a'], t['b']):
+            continue
+        for (ax_, ay_), (bx, by) in zip(pts, pts[1:]):
+            dx, dy = bx - ax_, by - ay_
+            L2 = dx * dx + dy * dy
+            u = 0 if not L2 else max(0.0, min(1.0, ((x - ax_) * dx + (y - ay_) * dy) / L2))
+            if math.hypot(x - ax_ - u * dx, y - ay_ - u * dy) < STRAP_CLEAR:
+                hit.append(num)
+                break
+    return hit
 
 
 def closeup(parts, straps, leads, step, path):
@@ -674,12 +733,25 @@ def closeup(parts, straps, leads, step, path):
                 dx, dy = 0, (-2.6 if y < cy else 2.6)
             ax.text(x + dx, y + dy, num, ha='center', va='center', fontsize=9,
                     fontweight='bold' if hot else 'normal', color='#000000' if hot else '#555555')
-        for t in straps:
+        for nth, t in enumerate(straps):
             if t['ref'] != r:
                 continue
-            (x1, y1), (x2, y2) = p.pads[t['a']], p.pads[t['b']]
-            ax.plot([x1, x2], [y1, y2], color=STRAP_COL, lw=4, zorder=4, solid_capstyle='round')
-            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+            pts = strap_path(p, t)
+            # a white edge under each strap, so where two cross one is seen to pass over
+            # the other, not to join it
+            dense = []                                # the edge stops short of the strap's own pins
+            for q0, q1 in zip(pts, pts[1:]):
+                n = max(1, int(math.hypot(q1[0] - q0[0], q1[1] - q0[1]) / 0.2))
+                dense += [(q0[0] + (q1[0] - q0[0]) * i / n, q0[1] + (q1[1] - q0[1]) * i / n) for i in range(n)]
+            dense = [q for q in dense if min(math.hypot(q[0] - e[0], q[1] - e[1])
+                                             for e in (pts[0], pts[-1])) > 1.2]
+            ax.plot([q[0] for q in dense], [q[1] for q in dense], color='white', lw=8,
+                    zorder=4 + 0.01 * nth, solid_capstyle='butt', solid_joinstyle='round')
+            ax.plot([q[0] for q in pts], [q[1] for q in pts], color=STRAP_COL, lw=4, zorder=4 + 0.01 * nth,
+                    solid_capstyle='round', solid_joinstyle='round')
+            mid = max(zip(pts, pts[1:]),                          # the label sits on the long run
+                      key=lambda q: math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]))
+            mx, my = (mid[0][0] + mid[1][0]) / 2, (mid[0][1] + mid[1][1]) / 2
             ax.text(mx, my, '%s\n%s' % (t['name'], t['kind']), ha='center', va='center', fontsize=9,
                     fontweight='bold', color=STRAP_COL, zorder=5,
                     bbox=dict(fc='white', ec=STRAP_COL, lw=1, pad=2))
@@ -867,6 +939,11 @@ def main(argv):
         p = parts.get(t['ref'])
         if p is None or t['a'] not in p.pads or t['b'] not in p.pads:
             print('strap %s: no such pins on %s' % (t['name'], t['ref']))
+            return 1
+        over = strap_crosses(p, t, strap_path(p, t))
+        if over:
+            print('strap %s is drawn over pin %s of %s, which it does not connect to'
+                  % (t['name'], ', '.join(over), t['ref']))
             return 1
     os.makedirs(OUT, exist_ok=True)
     done, empty = set(), set()
