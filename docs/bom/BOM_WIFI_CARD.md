@@ -1,6 +1,6 @@
 # Bill of materials: WiFi card assembly PLC-2005
 
-Date: 2026-11-21
+Date: 2026-12-04
 
 The WiFi expansion card ([WIFICARD.md](../architecture/WIFICARD.md)), built: the bare PCB, its PLD and socket, the WiFi board (soldered in on its own pin headers) and the passives.  Optional: it goes in any expansion slot, which needs that slot's socket fitted on the main board.  No shell yet.
 

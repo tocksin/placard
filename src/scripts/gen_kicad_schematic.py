@@ -539,6 +539,23 @@ def sheet_power(b):
             path(s, "+5V", (x, yt), tp["1"])
             s.power("+5V", x, yt)
     note(s, 296, 216, ["TP1, TP2 GND (black Keystone 5011), TP3 +5V after K1", "(red 5010): clip points for the bring-up test leads."], size=2.2)
+    # clip points for the bring-up test leads that set a pin (Justin, 2026-12-04, rev B): each loop
+    # is behind its own 10k, so the lead needs no strap to clip on and a slipped probe does no harm
+    xd, xu = 358.14, 383.54
+    tp = s.part("placard_std:TestPoint", "TP4", xd, 177.8, {"1": "TP_LOW"}, value="10k to GND", bare=("1",),
+                ref_at=(xd + 2.0, 171.8), value_at=(xd + 2.0, 174.3), extra_props=dict(tp_props, MPN="5012"))
+    r = s.part("placard_std:R_US", "R65", xd, 185.42, {"1": "TP_LOW", "2": "GND"}, value="10k", bare=("1", "2"))
+    path(s, "TP_LOW", tp["1"], r["1"])
+    path(s, "GND", r["2"], (xd, 195.58))
+    s.power("GND", xd, 195.58)
+    tp = s.part("placard_std:TestPoint", "TP5", xu, 195.58, {"1": "TP_HIGH"}, value="10k to +5V", angle=180, bare=("1",),
+                ref_at=(xu + 2.0, 199.5), value_at=(xu + 2.0, 202.0), extra_props=dict(tp_props, MPN="5014"))
+    r = s.part("placard_std:R_US", "R66", xu, 185.42, {"1": "+5V", "2": "TP_HIGH"}, value="10k", bare=("1", "2"))
+    path(s, "+5V", (xu, 177.8), r["1"])
+    path(s, "TP_HIGH", r["2"], tp["1"])
+    s.power("+5V", xu, 177.8)
+    note(s, 296, 231, ["TP4 10k to GND (white 5012), TP5 10k to +5V (yellow 5014):",
+                       "clip points for the test leads that set a pin through 10k."], size=2.2)
     return s
 
 
