@@ -49,7 +49,7 @@ builds it.  A Ref the board doesn't have is reported and the run fails.
 Images go to docs/hardware/bringup_boards/.  KiCad isn't needed: the
 board file is read as text and never written.
 
-Date: 2026-12-03
+Date: 2026-12-04
 """
 
 import math
