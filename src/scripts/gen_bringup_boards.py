@@ -361,6 +361,153 @@ PROBES = {
 
 
 
+# ---------------------------------------------------------------- readings
+# What each probed pin should read, drawn beside it in the close-up so the
+# close-up is the one picture needed while probing.  The ranges come from the
+# guide itself: the "| Pin | Frequency | ... |" tables of each step are read
+# and matched to PROBES by pin number and signal name; READ_MORE adds the
+# readings a step gives in its text.  --check fails when a probed pin has no
+# reading, or a READ_MORE range is not in that step's text.
+HIGH, LOW, SUPPLY, GND0 = '3.5 to 5.25 V', '0 to 0.4 V', '4.75 to 5.25 V', '0 to 0.05 V'
+TOGGLING = ['toggling: 50 Hz or more', '0.5 to 4.5 V']
+STAGE_AT = {17: 1, 18: 2, 19: 3, 20: 4, 21: 7}       # step -> the test stage the PC stops in
+NO_READING = 'no reading'                            # a point to touch or clip to, or a picture check
+
+# step -> {(ref, pin): [lines]}
+READ_MORE = {
+    1: {('F1', '1'): [SUPPLY], ('F1', '2'): [SUPPLY], ('SW1', '1'): [SUPPLY], ('D7', '1'): [SUPPLY],
+        ('SW1', '2'): ['on: ' + SUPPLY, 'off: 0 to 0.1 V'],
+        ('D8', '1'): ['SW2 up: 0 to 0.1 V', 'SW2 held: ' + SUPPLY],
+        ('TP3', '1'): ['on: ' + SUPPLY, 'SW2 held or off: 0 to 0.1 V'],
+        ('R64', '1'): [NO_READING], ('TP1', '1'): ['black lead']},
+    2: {('U15', '1'): ['1.4 to 3.35 V', '24.92 to 25.43 MHz'], ('U15', '12'): [GND0], ('U15', '24'): [SUPPLY]},
+    6: dict([(('U16', str(n)), ['touch']) for n in range(2, 12)] +
+            [(('U16', str(n)), ['grounded: ' + LOW, 'at power: 28.48 to 29.06 kHz, 2.55 to 3.95 V'])
+             for n in range(15, 23)]),
+    7: dict([((u, str(n)), TOGGLING) for u in ('U9', 'U10') for n in range(20, 24)] +      # A4-A7, A12-A15
+            [(('U8', str(n)), TOGGLING) for n in range(20, 24)] +                          # A2, A3, A10, A11
+            [(('U7', '23'), TOGGLING),                                                     # A9
+             (('U7', '20'), [LOW + ' or', HIGH]), (('U7', '21'), [LOW + ' or', HIGH]),     # A0, A1
+             (('U7', '22'), [LOW + ' or', HIGH]),                                          # A8
+             (('U10', '21'), [LOW + ' or', HIGH])]),                                       # A7
+    8: {('U16', '10'): ['touch'], ('U16', '11'): ['touch']},
+    9: {('U2', '15'): ['2.341 to 2.389 MHz', '3.15 to 4.8 V']},
+    10: {('U12', '15'): [NO_READING, '(the screen is the check)']},
+    12: {('U15', '10'): ['touch (ground lead)'], ('U11', '14'): ['same net as U15 pin 10'],
+         ('U15', '20'): [SUPPLY, 'JP2 on, RW low: 22.58 to 23.04 MHz, 1.9 to 3.1 V'],
+         ('TP1', '1'): ['ground lead']},
+    21: dict([(('U3', '18'), ['a failed test: ' + HIGH])] +
+             [(('U3', str(pin)), ['failed test number, bit %d' % n])       # PC low = x80 + 4 x number
+              for n, pin in enumerate((21, 16, 20, 17, 19))]),
+    23: {('U38', '20'): [HIGH], ('U38', '19'): [HIGH], ('U38', '18'): [LOW], ('U38', '17'): [HIGH],
+         ('U38', '16'): [LOW], ('U38', '13'): [NO_READING], ('U38', '11'): [LOW], ('U42', '1'): [LOW],
+         ('U42', '14'): [NO_READING, '(scope check)'], ('R49', '2'): [LOW], ('R55', '2'): [LOW],
+         ('U40', '3'): ['3.2 to 3.4 V']},
+}
+
+
+def _expand(text):
+    """'Q0, Q2-Q4' -> {'Q0', 'Q2', 'Q3', 'Q4'}; '14, 16-21' -> {'14', '16', ...}"""
+    out = set()
+    for a, n0, n1 in re.findall(r'(/?[A-Za-z_]*)(\d+)-/?[A-Za-z_]*(\d+)', text):
+        lo, hi = sorted((int(n0), int(n1)))
+        out |= {'%s%d' % (a, n) for n in range(lo, hi + 1)}
+    return out | set(re.findall(r'[/+]?[A-Za-z0-9_.]+(?: V\b)?', text))
+
+
+def step_sections(doc):
+    """step number -> that step's text"""
+    parts = re.split(r'^### Step (\d+):', doc, flags=re.M)
+    out = {}
+    for n, body in zip(parts[1::2], parts[2::2]):
+        out[int(n)] = re.split(r'^## ', body, flags=re.M)[0]
+    return out
+
+
+def table_rows(text):
+    """the reading tables of one step: [(first cell, {column name: cell})]"""
+    rows, head = [], None
+    for line in text.split('\n'):
+        if not line.startswith('|'):
+            head = None
+            continue
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if head is None:
+            head = cells if cells[0] in ('Pin', 'DAC pin') else []
+        elif head and not set(line) <= set('|-: '):
+            rows.append((cells[0], dict(zip(head[1:], cells[1:]))))
+    return rows
+
+
+def _lines(cols):
+    """one table row's cells -> the lines drawn beside the pin"""
+    out = []
+    for name, cell in cols.items():
+        cell = re.sub(r'\s*\(.*?\)', '', cell).strip()
+        if name == 'Duty' or cell in ('', '0'):
+            continue
+        if name.startswith('With T'):
+            cell = 'tone: ' + cell
+        elif name == 'Silent':
+            cell = 'silent: ' + cell
+        out.append(cell)
+    return out
+
+
+def read_readings(doc):
+    """step -> {(ref, pin): [lines]} for every probed pin that has a reading"""
+    sections = step_sections(doc)
+    out = {}
+    for step, plist in PROBES.items():
+        got = dict(READ_MORE.get(step, {}))
+        rows = table_rows(sections.get(step, ''))
+        if step in STAGE_AT:
+            for n, pin in enumerate(PC_PINS):
+                got.setdefault(('U4', str(pin)), [HIGH if STAGE_AT[step] >> n & 1 else LOW])
+        for ref, pins in plist:
+            for pin, name in pins:
+                if is_mark(name) or (ref, pin) in got:
+                    continue
+                for first, cols in rows:
+                    refs = set(re.findall(r'\b[UR]\d+\b', first))
+                    m = re.search(r'\bpins? ([\d, -]+)', first)
+                    if refs and ref not in refs:
+                        continue
+                    if not m or pin not in _expand(m.group(1)):
+                        continue
+                    base = name.split(' = ')[0]
+                    rest = first[:m.start()] + first[m.end():]
+                    if base not in _expand(rest) and \
+                            not re.search(r'(?<![\w/])' + re.escape(base) + r'(?!\w)', rest):
+                        continue
+                    got[(ref, pin)] = _lines(cols)
+                    break
+        out[step] = got
+    return out
+
+
+def check_readings(doc):
+    """every probed pin has a reading, and each range READ_MORE gives is in its step's text"""
+    bad = []
+    sections = step_sections(doc)
+    reads = read_readings(doc)
+    for step, plist in sorted(PROBES.items()):
+        text = re.sub(r'\s+', ' ', sections.get(step, ''))
+        for (ref, pin), lines in reads[step].items():
+            if len(lines) > 2:            # the name and two lines are all that fit beside one pin
+                bad.append('step %d: %s pin %s has more than two lines of reading' % (step, ref, pin))
+        for ref, pins in plist:
+            for pin, name in pins:
+                if not is_mark(name) and not reads[step].get((ref, pin)):
+                    bad.append('step %d: no reading for %s pin %s (%s)' % (step, ref, pin, name))
+        for (ref, pin), lines in READ_MORE.get(step, {}).items():
+            for rng in re.findall(r'[\d.]+ to [\d.]+ (?:V|MHz|kHz|Hz)', ' '.join(lines)):
+                if rng not in text:
+                    bad.append('step %d: %s pin %s reads "%s", which is not in the step\'s text'
+                               % (step, ref, pin, rng))
+    return bad
+
+
 def draw(parts, edge, state, title, path, scale=1.0, legend=True, straps=(), probes=()):
     """state: ref -> 'now' | 'socket' | 'empty' | 'out' | 'done' (anything
     else is 'later'); straps: the ones in place during this step"""
@@ -556,16 +703,18 @@ def closeup(parts, straps, leads, step, path):
     print('wrote', os.path.relpath(path, ROOT))
 
 
-def probe_closeup(parts, probes, step, path):
+def probe_closeup(parts, probes, step, path, reads=None):
     """every part this step probes, enlarged, the same way up as on the
-    board: all pins numbered, the probed ones in magenta with their signal"""
+    board: all pins numbered, the probed ones in magenta with their signal
+    and, from reads {(ref, pin): [lines]}, what the pin should read"""
+    reads = reads or {}
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle, Circle
 
     k = 0.2                                   # inches per mm
-    NAME = 1.25                               # mm of label per character, at the font used
+    NAME = 0.5                                # mm of label per character, at the font used
     panels = []
     for ref, pins in probes:
         p = parts[ref]
@@ -574,6 +723,8 @@ def probe_closeup(parts, probes, step, path):
         many = len(p.pads) >= 8
         vert = h > w                          # pin rows down the sides
         longest = max(len(n) for _, n in pins) + 3
+        # a reading's lines are drawn smaller than the name: 0.8 of a name character each
+        longest = max([longest] + [len(t) * 0.8 + 1 for pin, _ in pins for t in reads.get((ref, pin), [])])
         if many and vert:
             mx, my = longest * NAME + 2, 2
         elif many:
@@ -645,12 +796,29 @@ def probe_closeup(parts, probes, step, path):
                 if on:
                     label = ('%s  %s' % (hot[num], num)) if (ha == 'right' and many) else \
                         ('%s  %s' % (num, hot[num])) if many else hot[num]
-                    ax.text(tx, ty, label, ha=ha, va=va, rotation=rot, fontsize=9, fontweight='bold',
-                            color=col, zorder=5)
+                    lines = [] if mark else reads.get((ref, num), [])
+                    if not lines:
+                        ax.text(tx, ty, label, ha=ha, va=va, rotation=rot, fontsize=9, fontweight='bold',
+                                color=col, zorder=5)
+                    else:
+                        # the name, then what to read, stacked across the pin row's direction
+                        # so each pin's block stays beside its own pin
+                        n = len(lines)
+                        pitch = 0.82                      # mm between text lines: three fit one pin pitch
+                        for i, t in enumerate([label] + lines):
+                            off = (i - n / 2) * pitch
+                            if many and not vert:         # rotated text: lines step along x
+                                px, py = tx + off, ty
+                            else:
+                                px, py = tx, ty + off
+                            ax.text(px, py, t, ha=ha, va=va, rotation=rot, fontsize=9 if i == 0 else 8,
+                                    fontweight='bold' if i == 0 else 'normal',
+                                    color=col if i == 0 else '#222222', zorder=5)
                 elif many:
                     ax.text(tx, ty, num, ha=ha, va=va, rotation=rot, fontsize=8, color='#777777')
     fig.text(0.01, 1 - 0.22 / fh,
-             'Step %d: where to probe (same way up as the board picture; pin 1 is the square pad)' % step,
+             'Step %d: where to probe and what to read (same way up as the board picture; '
+             'pin 1 is the square pad)' % step,
              fontsize=11, fontweight='bold', va='center')
     fig.savefig(path, dpi=110)
     plt.close(fig)
@@ -686,8 +854,12 @@ def main(argv):
         if 'bringup_boards/step%02d_probes.png' % step not in doc:
             bad = True
             print('step %d: the guide does not show step%02d_probes.png' % (step, step))
+    for msg in check_readings(doc):
+        bad = True
+        print(msg)
     if bad:
         return 1
+    reads = read_readings(doc)
     if '--check' in argv:
         return 0
     straps, leads = read_straps()
@@ -713,7 +885,8 @@ def main(argv):
                  os.path.join(OUT, 'step%02d_board.png' % key), straps=here,
                  probes=PROBES.get(key, ()))
             if key in PROBES:
-                probe_closeup(parts, PROBES[key], key, os.path.join(OUT, 'step%02d_probes.png' % key))
+                probe_closeup(parts, PROBES[key], key, os.path.join(OUT, 'step%02d_probes.png' % key),
+                              reads=reads.get(key))
             new = [t for t in straps if t['first'] == key]
             if new:
                 closeup(parts, new, [l for l in leads if l[0] == key], key,
