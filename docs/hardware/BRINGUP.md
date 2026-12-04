@@ -1,6 +1,6 @@
 # Bring-up: build order and a test for each chip
 
-Date: 2026-12-03
+Date: 2026-12-04
 
 This is the order to put the chips in, with a quick test after each one.
 Every test needs only a multimeter with DC volts and a frequency counter
@@ -144,6 +144,13 @@ only up to about 10 MHz, so the fastest signals (the 25.175 MHz clock,
 H0 at 12.59 MHz) may read wrong or zero; the slower bits next to them show
 the same thing.  In steps 13-16 the CPU's speed depends on what the RAM
 powered up with, so those readings are wider ranges.
+
+**If you use an oscilloscope.**  A scope is not needed, but if you look at
+a signal with one, switch the probe to **10x** and set the channel's probe
+ratio to 10X to match.  A probe at 1x passes only about 6 MHz, so the fast
+signals read small: on the first build H0 (12.59 MHz) showed only a 2.5 V
+swing at 1x and a full swing at 10x, while the slower H1 and H2 looked
+right either way.  Clip the probe's ground lead to TP1 or TP2.
 
 **Every reading is a range.**  A reading passes anywhere inside the range
 given for it and fails outside.  The ranges come from these limits
