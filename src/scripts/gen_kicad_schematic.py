@@ -23,7 +23,7 @@ placard_cartridge_32k.pdf, set to open without the bookmarks panel.
 --check exports the netlist with kicad-cli and compares it with the nets
 listed here, then runs the ERC.
 
-Date: 2026-11-21
+Date: 2026-12-04
 """
 import os
 import re
