@@ -20,7 +20,7 @@ KiCad project has one PCB).  All three share the libraries in `kicad/lib/`.
 | Sheet | File | Title | What goes on it |
 |--:|---|---|---|
 | 1 | `placard.kicad_sch` | Root: block diagram | sheet boxes only, laid out like `reference/placard_block_diagram.png` |
-| 2 | `power.kicad_sch` | Power and clock | 12 V input J13, D8, SW1, 5 V regulator U43 with L1, D7 and C41/C48-C52, reset button SW2 with R64 and C53, 3.3 V regulator U40, oscillator X1, STALL_OUT pull-up, RUN pull-down, JP1/JP2, power LED |
+| 2 | `power.kicad_sch` | Power and clock | 12 V input J13, SW1, 5 V regulator U43 with L1, D7 and C41/C48-C52, reset button SW2 with R64 and C53, 3.3 V regulator U40, oscillator X1, STALL_OUT pull-up, RUN pull-down, JP1/JP2, power LED |
 | 3 | `control.kicad_sch` | Control | U1 State, U2 Branch, U17 instruction register |
 | 4 | `pc_mux.kicad_sch` | Program counter and address mux | U3, U4 PC, U7-U10 address mux |
 | 5 | `alu_regs.kicad_sch` | ALU and registers | U5, U6 ALU, U19 AC, U20 X, U21 Y |
@@ -174,8 +174,7 @@ Choices made while drawing that a revision should not undo by accident:
 - U36 (audio DAC register) is on the audio rail: VCC on DAC_5V, GND on
   GNDA, where its ladder returns.
 - Rev B power input (Justin, 2026-12-04): 12 V DC on barrel jack J13
-  (center positive), D8 (SB540 in series, so a reversed plug does
-  nothing), SW1, then U43, an LM2678T-5.0 step-down
+  (center positive), SW1, then U43, an LM2678T-5.0 step-down
   regulator, makes +5V.  The PLDs can draw about 2.5 A at 5 V, which is
   about 1.3 A from the 12 V input.  Rev A took 5 V from USB-C and lost
   0.9 V at 1 A in the cable and the input path
@@ -183,7 +182,10 @@ Choices made while drawing that a revision should not undo by accident:
 - No fuse and no TVS on the input (Justin, 2026-12-05): a 12 V 3 A wall
   adapter limits its own current below what a 3 A-hold polyfuse needs to
   trip, and U43 limits a short on +5V.  Without them the input stands a
-  mistaken adapter up to the capacitors' 25 V.
+  mistaken adapter up to the capacitors' 25 V.  No reverse-polarity
+  diode either (Justin, 2026-12-05): a center-negative adapter would
+  damage U43 and the input capacitors, so the board and the case say
+  center positive at the jack.  There is no D8.
 - U43's parts: C41 and C48 (470 uF 25 V low-impedance) and C49 (470 nF
   ceramic, at the pin) on the input, C50 (10 nF) boost, D7 (SB540) catch
   diode, L1 (22 uH 7.5 A), C51 and C52 (470 uF) on +5V.  The values are

@@ -93,7 +93,7 @@ NOTES = {
     "AS7C4096A-12JIN": "The card's one surface-mount part (Justin, 2026-11-16): no 512K SRAM this fast is made in a DIP",
     "MF-RG300-0": "Part number from the footprint (Fuse_Bourns_MF-RG300)",
     "LM2678T-5.0/NOPB": "The 5 V supply, from the 12 V input; bolt its heat sink on before soldering",
-    "SB540-E3/54": "D8 in series with the input (a reversed plug does nothing), D7 the regulator's catch diode",
+    "SB540-E3/54": "The regulator's catch diode",
     "EEU-FR1E471": "Low-impedance type, 25 V: the regulator's ripple current runs through these, so no general-purpose part",
     "2100LL-220-H-RC": "The regulator's output inductor",
     "TL2285OA": "Only contacts 2-3 and 4-5 are used: one pole stops the regulator, the other drains +5V through R64",

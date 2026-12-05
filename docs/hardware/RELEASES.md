@@ -111,11 +111,14 @@ outputs; regenerate them before ordering rev B.
   its own 5 V, sensed on the board:
   - J13 is a 12 V barrel jack (Same Sky PJ-102AH, 2.0 mm center pin,
     center positive) in place of the USB-C receptacle; R1 and R2 (the CC
-    resistors) are gone.  New D8 (SB540) in series blocks a reversed
-    plug.  Polyfuse F1 and TVS D7 are gone (2026-12-05): the wall adapter
+    resistors) are gone.  Polyfuse F1 and TVS D7 are gone (2026-12-05): the wall adapter
     limits its own current below the fuse's trip point, U43 limits a
     short on +5V, and they were the lowest-voltage parts on the input
-    (16 V and 17 V; the capacitors are 25 V).  SW1 stays and now switches 12 V
+    (16 V and 17 V; the capacitors are 25 V).  There is no
+    reverse-polarity diode (2026-12-05, dropped to save its heat and
+    drop): a center-negative adapter would damage U43 and the input
+    capacitors, so mark the jack center positive on the silkscreen and
+    the case.  D8 is not used.  SW1 stays and now switches 12 V
     at about half the current.
   - U43, a TI LM2678T-5.0/NOPB (TO-220-7 with staggered leads, 5 A,
     260 kHz) with its heat sink (Boyd 507302B00000G), L1 (22 uH 7.5 A,
@@ -128,7 +131,7 @@ outputs; regenerate them before ordering rev B.
     U43's ON/OFF pin low, the other drains +5V through R64 (now 68 ohm) to
     under the 0.7 V the PLDs need for a clean power-up reset; C53 (1 uF)
     on ON/OFF holds the regulator off a moment after release.
-  - Cost: the main board BOM goes from $200.99 to $217.72.  The power
+  - Cost: the main board BOM goes from $200.99 to $216.39.  The power
     adapter (12 V 3 A, 2.1 mm plug, center positive, such as CUI
     SWI36-12-N-P5) replaces the USB-C supply and cable at about the same
     price; it is in no BOM.

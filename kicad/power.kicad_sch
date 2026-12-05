@@ -6949,93 +6949,6 @@
 		)
 	)
 	(symbol
-		(lib_id "placard_std:D_Schottky")
-		(at 68.58 81.28 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dbed8c05-8a67-5614-868c-b53c9e28ae46")
-		(property "Reference" "D8"
-			(at 61.58 78.08 0)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify right top)
-			)
-		)
-		(property "Value" "SB540"
-			(at 69.58 77.88 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify right bottom)
-			)
-		)
-		(property "Footprint" "placard:D_DO-201AD_P15.24mm_Horizontal"
-			(at 68.58 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 68.58 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 68.58 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay"
-			(at 68.58 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SB540-E3/54"
-			(at 68.58 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bd659afd-1a85-5d3c-a549-9f0c85c55f84")
-		)
-		(pin "2"
-			(uuid "a91c2158-584e-5319-a3a7-ab4636ecf9e7")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "D8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "placard_std:SW_SPST")
 		(at 93.98 81.28 0)
 		(unit 1)
@@ -9615,7 +9528,7 @@
 		)
 		(uuid "c93db5f0-bbb3-5ffc-ae73-ac52054f6b11")
 	)
-	(text "current).  D8 blocks a reversed"
+	(text "current).  A center-negative plug"
 		(exclude_from_sim no)
 		(at 25 110 0)
 		(effects
@@ -9626,7 +9539,7 @@
 		)
 		(uuid "d521b9d5-4777-553f-ba81-bf9acc2fb29c")
 	)
-	(text "plug.  SW1 power.  U43 makes +5V"
+	(text "does damage.  SW1.  U43 makes +5V"
 		(exclude_from_sim no)
 		(at 25 114 0)
 		(effects
@@ -9727,23 +9640,13 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 81.28) (xy 64.77 81.28)
+			(xy 45.72 81.28) (xy 88.9 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2051a64f-8596-5b0b-84df-cf89a4145e40")
-	)
-	(wire
-		(pts
-			(xy 72.39 81.28) (xy 88.9 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5277e286-5dde-5b7d-b021-e4f8b9657e35")
+		(uuid "1843cc87-7cdb-5091-bbaa-2d7ee280e40e")
 	)
 	(symbol
 		(lib_id "placard_std:C")
