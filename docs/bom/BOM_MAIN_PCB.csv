@@ -1,7 +1,5 @@
 Qty,References,Part number,Manufacturer,Description,Value,Unit price USD,Line total USD,Price from,Notes,Footprint,On schematic
 1,,PLC-1001 rev B,(custom PCB),"PCB, main board, 290 x 215 mm, 4-layer, 1.6 mm, HASL lead-free",,16.00,16.00,est.: JLCPCB/PCBWay typical,,,no
-1,,507302B00000G,Boyd,"Heat sink, TO-220, vertical, bolt-on, 24 C/W (on U43)",,0.37,0.37,"est.: Mouser, 2026-12-04","U43's tab is GND, so no insulator",,no
-1,,,,M3 x 8 pan head screw and M3 nut (heat sink to U43),,0.10,0.10,est.: any M3 x 8 machine screw and nut,,,no
 20,U1 U2 U3 U4 U5 U6 U7 U8 U9 U10 U11 U12 U13 U14 U15 U16 U17 U35 U38 U42,ATF22V10C-7PX,Microchip,"PLD, 22V10, 7.5 ns, PDIP-24 0.3"" (programmed)",,2.99,59.80,Mouser,"State U1; Branch U2; PC U3, U4; ALU U5, U6; Address mux U7-U10; Memory control U11; I/O decode U12; H counter U13; V counter U14; Sync U15; Color decoder U16; Instruction register U17; Audio slot U35; Shared port U38; PS/2 receiver U42",placard:DIP-24_W7.62mm_Socket_Puller,yes
 5,U18 U19 U20 U21 U22,SN74F377AN,Texas Instruments,"Octal D flip-flop with enable, 74F, DIP-20",,1.54,7.70,Mouser,,placard:DIP-20_W7.62mm_Socket_Puller,yes
 1,U23,CD74HCT377E,Texas Instruments,"Octal D flip-flop with enable, 74HCT, DIP-20 (line code: drives the row tint)",,1.29,1.29,Mouser,,placard:DIP-20_W7.62mm_Socket_Puller,yes
@@ -10,7 +8,7 @@ Qty,References,Part number,Manufacturer,Description,Value,Unit price USD,Line to
 2,U31 U32,AS7C256C-15PCN,Alliance Memory,"SRAM, 32K x 8, 15 ns, PDIP-28 0.3""",,15.21,30.42,Mouser,,placard:DIP-28_W7.62mm_Socket_Puller,yes
 1,U36,SN74HCT574N,Texas Instruments,"Octal D flip-flop, 3-state, 74HCT, DIP-20",,1.46,1.46,Mouser,,placard:DIP-20_W7.62mm_Socket_Puller,yes
 1,U40,MCP1700-3302E/TO,Microchip,"3.3 V LDO regulator, 250 mA, TO-92",,0.50,0.50,Mouser,,placard:TO-92_Inline,yes
-1,U43,LM2678T-5.0/NOPB,Texas Instruments,"Step-down regulator, 5 V 5 A, 260 kHz, 8-40 V in, TO-220-7 with staggered leads",,8.32,8.32,"Mouser: 2026-12-04, only 11 in stock","The 5 V supply, from the 12 V input; bolt its heat sink on before soldering",placard:TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical,yes
+1,U43,OKX-T/5-D12P-C,Murata Power Solutions,"Step-down module, 5 V (set by R1) 5 A, 8.3-13.8 V in, On/Off positive logic, SIP-5 through hole",,7.80,7.80,"Mouser: 2026-12-05, 1,279 in stock; Digi-Key about 2,000","The 5 V supply, from the 12 V input.  Needs a regulated 12 V adapter: 15 V absolute max",placard:Converter_DCDC_Murata_OKX-T5_SIP5,yes
 1,X1,ECS-100A-251.7,ECS Inc.,"Clock oscillator, 25.175 MHz, 5 V, full-size DIP-14 can",25.175 MHz,4.06,4.06,"Digi-Key: Mouser has no stock (Justin, 2026-10-22)",,placard:Oscillator_DIP-14,yes
 2,J2 J3,,,"SNES controller socket, 7 pin",SNES pad,4.00,8.00,est.: ZedLabz right-angle SNES port (Amazon/eBay),,placard:SNES_Pad_Socket_Horizontal,yes
 1,J4,DM1AA-SF-PEJ(82),Hirose,SD card socket,SD (SPI),4.56,4.56,"Mouser: SMD, push-push (no horizontal through-hole SD socket exists)",,placard:SD_Hirose_DM1AA_SF_PEJ82,yes
@@ -21,11 +19,11 @@ Qty,References,Part number,Manufacturer,Description,Value,Unit price USD,Line to
 4,J9 J10 J11 J12,87715-9106,Molex,"Expansion slot: card edge, 64 contacts, 1.0 mm, keyed (PCIe x4 style), vertical TH, as the cartridge slot",,2.88,11.52,Mouser,"Optional (Justin, 2026-10-22): fit only the slots a card will go in; the computer runs with none.  The same connector as the cartridge slot (EXPANSION.md)",placard:Molex_87715-9106_Expansion_Slot,yes
 1,J13,PJ-102AH,Same Sky,"DC barrel jack, 2.0 mm center pin, 5.5 mm sleeve, 5 A, right angle, through hole (12 V in, center positive)",,0.83,0.83,Mouser: 2026-12-04,,placard:BarrelJack_CUI_PJ-102AH_Horizontal,yes
 1,SW1,ANT11TFHQE,CIT Relay and Switch,"Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing",,4.50,4.50,est.: Digi-Key; Mouser has no stock,,placard:SW_Toggle_CIT_ANT11TFHQE,yes
-1,SW2,TL2285OA,E-Switch,"Reset button: push button, two poles (DPDT), momentary, vertical, through hole, 0.1 A 30 V",,1.13,1.13,Mouser: 2026-12-04,"Only contacts 2-3 and 4-5 are used: one pole stops the regulator, the other drains +5V through R64",placard:SW_Push_DPDT_E-Switch_TL2285,yes
+1,SW2,TL2285OA,E-Switch,"Reset button: push button, two poles (DPDT), momentary, vertical, through hole, 0.1 A 30 V",,1.13,1.13,Mouser: 2026-12-04,"Only contacts 2-3 and 4-5 are used: one pole stops U43, the other drains +5V through R64",placard:SW_Push_DPDT_E-Switch_TL2285,yes
 10,D1 D2 D3 D4 D5 D6 D9 D10 D11 D19,1N5817-TP,Micro Commercial Co,"Schottky diode, 1 A, DO-41 (black)",1N5817,0.15,1.50,est.: MCC 1N5817-TP,"Black DO-41 Schottky, so it is not mixed up with the glass 1N4148s; any 1N5817 (MCC, onsemi, Diodes Inc.)",placard:D_DO-41_SOD81_P7.62mm_Horizontal_Pad1.6,yes
-1,D7,SB540-E3/54,Vishay,"Schottky diode, 5 A 40 V, DO-201AD axial",SB540,1.33,1.33,Mouser: 2026-12-04,The regulator's catch diode,placard:D_DO-201AD_P15.24mm_Horizontal,yes
 6,D12 D13 D14 D15 D16 D17,1N4148-TAP,Vishay,"Small-signal diode, DO-35 (glass)",1N4148,0.26,1.56,Mouser: Vishay 1N4148-TAP,"Any 1N4148 (Vishay, onsemi, Diodes Inc.)",placard:D_DO-35_SOD27_P7.62mm_Horizontal,yes
 1,D18,WP7113ID,Kingbright,"Power LED, 5 mm, red diffused, through hole (on +5V)",,0.21,0.21,Mouser,"D18 with R59 (1k, about 3 mA); any 5 mm LED fits, pick the color",placard:LED_D5.0mm,yes
+1,R1,MFR-25FBF52-1K47,Yageo,"Resistor, metal film 1%, 1/4 W, axial",1.47k,0.10,0.10,est.: Yageo MFR-25FBF52 series,Sets U43's output to 5.0 V,placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value,yes
 10,R3 R4 R13 R39 R40 R41 R48 R63 R65 R66,MFR-25FBF52-10K,Yageo,"Resistor, metal film 1%, 1/4 W, axial",10k,0.04,0.40,est.: Yageo MFR-25FBF52 series,,placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value,yes
 10,R5 R6 R7 R8 R9 R10 R11 R12 R61 R62,MFR-25FBF52-47R,Yageo,"Resistor, metal film 1%, 1/4 W, axial",47,0.04,0.40,est.: Yageo MFR-25FBF52 series,,placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value,yes
 5,R14 R17 R45 R46 R47,MFR-25FBF52-3K3,Yageo,"Resistor, metal film 1%, 1/4 W, axial",3.3k,0.10,0.50,est.: Yageo MFR-25FBF52 series,,placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value,yes
@@ -43,15 +41,13 @@ Qty,References,Part number,Manufacturer,Description,Value,Unit price USD,Line to
 1,R64,MFR-25FBF52-68R,Yageo,"Resistor, metal film 1%, 1/4 W, axial",68,0.10,0.10,est.: Yageo MFR-25FBF52 series,,placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value,yes
 1,RN1,4609X-101-103LF,Bourns,"Resistor network, 8 bussed, SIP-9",10k,0.39,0.39,Mouser: Bourns 4609X-101-103LF,,placard:R_Array_SIP9,yes
 34,C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C25 C26 C27 C29 C31 C32 C35 C36 C38 C42 C43,FG28X7R1H104KNT00,TDK,"Ceramic capacitor, 5 mm pitch",100n,0.10,3.40,Mouser: TDK FG28X7R1H104KNT00 (KEMET C320C104K5R5TA is $0.66 at Mouser),,placard:C_Disc_D5.0mm_W2.5mm_P5.00mm,yes
-3,C40 C47 C53,C330C105K5R5TA,KEMET,"Ceramic capacitor, 5 mm pitch",1u,0.57,1.71,Mouser: KEMET C330C105K5R5TA,,placard:C_Disc_D5.0mm_W2.5mm_P5.00mm,yes
-4,C41 C48 C51 C52,EEU-FR1E471,Panasonic,"Electrolytic capacitor, radial 10.0 mm, 5.00 mm pitch",470u,0.97,3.88,Mouser: 2026-12-04,"Low-impedance type, 25 V: the regulator's ripple current runs through these, so no general-purpose part",placard:CP_Radial_D10.0mm_P5.00mm,yes
+2,C40 C47,C330C105K5R5TA,KEMET,"Ceramic capacitor, 5 mm pitch",1u,0.57,1.14,Mouser: KEMET C330C105K5R5TA,,placard:C_Disc_D5.0mm_W2.5mm_P5.00mm,yes
+2,C41 C49,EEU-FR1E471,Panasonic,"Electrolytic capacitor, radial 10.0 mm, 5.00 mm pitch",470u,0.97,1.94,Mouser: 2026-12-04,"Low-impedance type, 25 V",placard:CP_Radial_D10.0mm_P5.00mm,yes
 1,C44,25YXJ220M6.3X11,Rubycon,"Electrolytic capacitor, radial 6.3 mm, 2.50 mm pitch",220u,0.35,0.35,est.: Rubycon YXJ series (Digi-Key; Panasonic EEU-FR1C221 out of stock),,placard:CP_Radial_D6.3mm_P2.50mm,yes
 1,C45,FG24C0G1H153JNT06,TDK,"Ceramic capacitor, 5 mm pitch",15n C0G,0.58,0.58,Mouser: TDK FG24C0G1H153JNT06 (KEMET C320C153K1G5TA non-stocked),,placard:C_Disc_D5.0mm_W2.5mm_P5.00mm,yes
 1,C46,FG22X7R1E226MRT06,TDK,"Ceramic capacitor, 5 mm pitch",22u,1.73,1.73,"Mouser: TDK FG22X7R1E226MRT06, 25 V X7R (FG24X5R1A226MRT06 does not exist, FG24X5R1E226MRT06 is obsolete)",,placard:C_Disc_D5.0mm_W2.5mm_P5.00mm,yes
-1,C49,FG28X7R1H474KRT06,TDK,"Ceramic capacitor, 5 mm pitch",470n,0.36,0.36,Mouser: 2026-12-04,,placard:C_Disc_D5.0mm_W2.5mm_P5.00mm,yes
-1,C50,FG28X7R1H103KNT06,TDK,"Ceramic capacitor, 5 mm pitch",10n,0.23,0.23,Mouser: 2026-12-04,,placard:C_Disc_D5.0mm_W2.5mm_P5.00mm,yes
+1,C48,FG26X5R1H106KRT06,TDK,"Ceramic capacitor, 5 mm pitch",10u,1.33,1.33,Mouser: 2026-12-05,"U43's input capacitor: low-ESR ceramic, rated twice the input as Murata asks",placard:C_Disc_D7.5mm_W5.0mm_P5.00mm,yes
 2,JP1 JP2,PREC002SAAN-RC,Sullins,"Pin header, 1 x 2, 2.54 mm (bring-up jumper)",,0.15,0.30,est.: Sullins PREC002SAAN-RC,,placard:PinHeader_1x02_P2.54mm_Vertical,yes
-1,L1,2100LL-220-H-RC,Bourns,"Inductor, 22 uH, 7.5 A, 12 mohm, horizontal toroid, through hole",22u,3.24,3.24,Mouser: 2026-12-04,The regulator's output inductor,placard:L_Toroid_Horizontal_D21.8mm_P19.60mm_Bourns_2100,yes
 2,TP1 TP2,5011,Keystone Electronics,"Test point, multipurpose loop, through hole (bring-up test lead clip point)",GND,0.45,0.90,"est.: Digi-Key (Keystone 5011, black)",,placard:TestPoint_Keystone_5010-5014_Multipurpose,yes
 1,TP3,5010,Keystone Electronics,"Test point, multipurpose loop, through hole (bring-up test lead clip point)",+5V,0.45,0.45,"est.: Digi-Key (Keystone 5010, red)",,placard:TestPoint_Keystone_5010-5014_Multipurpose,yes
 1,TP4,5012,Keystone Electronics,"Test point, multipurpose loop, through hole (bring-up test lead clip point)",10k to GND,0.45,0.45,"est.: Digi-Key (Keystone 5012, white)",,placard:TestPoint_Keystone_5010-5014_Multipurpose,yes

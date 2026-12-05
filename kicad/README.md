@@ -1,6 +1,6 @@
 # KiCad project
 
-Date: 2026-12-04
+Date: 2026-12-05
 
 The Placard schematic and PCB layout, one KiCad project for the main board
 and one for each cartridge.  The files are saved by KiCad 9, so open them
@@ -20,7 +20,7 @@ rev B.
 | `wifi_card/` | the WiFi expansion card (one PLD and an ESP32-C3-DevKitM-1 board, docs/architecture/WIFICARD.md), its own project (`wifi_card.kicad_pro`, one sheet and a board with the parts placed, not routed), using the same `lib/`.  The sheet is written by `gen_kicad_schematic.py --wificard` and the board by `gen_kicad_wificard_pcb.py` (KiCad 9), which keeps an existing board unless run with `--force` |
 | `placard.kicad_pcb` | the main board, routed: 4 layers (F.Cu, In1.Cu = GND, In2.Cu = VCC, B.Cu) |
 | `lib/placard.kicad_sym` | PLD symbols: `ATF22V10C` (generic) and one `ATF22V10C_<name>` per `.pld` file, with its pin names |
-| `lib/placard_parts.kicad_sym` | other project symbols: `AS7C256C` SRAM, `Expansion_Slot`, `Cartridge_Slot`, `SNES_Pad_Socket`, `PS2_Dual_Stacked`, `USB_C_Power` (rev A), and the rev B power input: `Barrel_Jack_Power`, `LM2678T`, `L`, `SW_Push_DPDT` |
+| `lib/placard_parts.kicad_sym` | other project symbols: `AS7C256C` SRAM, `Expansion_Slot`, `Cartridge_Slot`, `SNES_Pad_Socket`, `PS2_Dual_Stacked`, `USB_C_Power` (rev A), and the rev B power input: `Barrel_Jack_Power`, `OKX-T5_SIP5`, `SW_Push_DPDT` |
 | `lib/placard_std.kicad_sym` | copies of the stock KiCad symbols the sheets use (74xx, R, C, D, connectors, regulator, the cartridge EEPROM `28C256`, and the power symbols `+5V`, `GND`, `+3V3`, `GNDA`, `PWR_FLAG`) with larger pin text, written by `src/scripts/gen_kicad_std.py` |
 | `lib/placard.pretty/` | project footprints: the main board's connectors and switches (written by `src/scripts/gen_kicad_connectors.py`), and kit versions of KiCad's DIP socket footprints (`DIP-nn_..._Socket_Puller`: chip-puller room on User.Eco1, part number in silkscreen) and of the axial resistor (`..._Value`: value in silkscreen), written by `src/scripts/gen_kicad_kit_footprints.py`, and copies of the KiCad 9.0.6 footprints the boards use (capacitors, diodes, LED, pin header, oscillator, TO-92, SIP resistor array, mounting holes, net tie; KiCad 9 format), written by `src/scripts/gen_kicad_stock_footprints.py` |
 | `lib/placard.3dshapes/` | 3D models (STEP) for the connectors, switches and polyfuse, named after their footprints and referenced as `${KIPRJMOD}/lib/placard.3dshapes/...`, so they show in any KiCad version without a 3D library path; written by `src/scripts/gen_kicad_3d_models.py` (CadQuery), which also copies in KiCad's own models for SW2, J7 and J13, and KiCad's models for the stock, socket and resistor footprints, copied by `src/scripts/gen_kicad_stock_footprints.py` |
@@ -98,8 +98,8 @@ SRAM, the expansion slot (Molex 87715-9106 as the cartridge slot, contacts A1-A3
 and the cartridge slot (Molex 87715-9106, 2 x 32 keyed, contacts A1-A32
 and B1-B32), as in EXPANSION.md, with the +5 V and GND contacts stacked on
 one pin each, the SNES pad socket (IO.md) and
-the rev B power input's parts (`Barrel_Jack_Power`, the 12 V jack; `LM2678T`, the
-5 V step-down regulator; `L`, its inductor; `SW_Push_DPDT`, the two-pole reset button) and
+the rev B power input's parts (`Barrel_Jack_Power`, the 12 V jack; `OKX-T5_SIP5`, the
+Murata 5 V step-down module; `SW_Push_DPDT`, the two-pole reset button) and
 `USB_C_Power`, rev A's 5 V input: a power-only 6-contact USB-C receptacle
 (GCT USB4125, footprint `placard:USB_C_Receptacle_GCT_USB4125_6P_HandSolder`:
 KiCad's USB4125 footprint with the SMD pads 1.5 mm longer for the iron, made by gen_kicad_connectors.py)

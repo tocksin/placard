@@ -54,7 +54,7 @@ Silkscreen: the body outline in silk is cut back around the pads and holes
 (SILK_PAD_GAP) and stops SILK_EDGE_GAP inside the board edge on an edge
 connector, so DRC's silk-over-mask and silk-to-edge checks pass.
 
-Date: 2026-12-04
+Date: 2026-12-05
 """
 
 import os
@@ -454,6 +454,18 @@ def push_dpdt():
               (-1.5, -7.0, 6.5, 1.0), pads, checked=True)
 
 
+def okx_t5():
+    # Murata OKX-T/5-D12 step-down module (data sheet MDC_OKX-T/5-D12 Series.A02, "Recommended footprint
+    # (viewed from top)"): five 0.64 mm square pins in one row, pin 1 at the right, 2 and 3 at 2.54 and
+    # 5.08 mm, 4 and 5 at 17.78 and 20.32 mm; holes 0.94 mm (1.0 here); outline 23.37 x 7.62 mm with the
+    # pin row 1.52 mm from its edge and from the pin 1 end.  The module stands 10.2 mm tall.
+    xs = {1: 0.0, 2: -2.54, 3: -5.08, 4: -17.78, 5: -20.32}
+    pads = [pad(str(n), x, 0, 1.6, 1.0) for n, x in xs.items()]
+    footprint("Converter_DCDC_Murata_OKX-T5_SIP5",
+              "Murata OKX-T/5-D12 5 A step-down module, SIP-5 (1 VOUT, 2 TRIM, 3 GND, 4 VIN, 5 ON/OFF), 23.4 x 7.6 mm, 10.2 mm tall",
+              (-21.85, -6.1, 1.52, 1.52), pads, checked=True)
+
+
 def usb_c(extend=1.5):
     # KiCad's USB4125 footprint with the SMD pads lengthened toward -y (out the
     # back of the body); each pad's inner end stays where GCT draws it
@@ -561,6 +573,7 @@ def main():
     usb_c()
     relay()
     push_dpdt()
+    okx_t5()
     wifi_module()
     # J4 (Hirose DM1AA-SF-PEJ(82); the Kyocera 5638 went obsolete 2026-10-25) sits with
     # its card opening 15.45 mm past its origin on the left board edge

@@ -37,7 +37,7 @@ marks pin 1 only by its one square corner, which the can covers).
 
 Run gen_kicad_kit_footprints.py first (its footprints name the socket models).
 
-Date: 2026-12-04
+Date: 2026-12-05
 """
 
 import os
@@ -65,15 +65,12 @@ STOCK = [("Capacitor_THT", "C_Disc_D5.0mm_W2.5mm_P5.00mm"), ("Capacitor_THT", "C
          ("Oscillator", "Oscillator_DIP-14"), ("Package_SO", "SOJ-36_10.16x23.495mm_P1.27mm"),      # the memory card's SRAM (2026-11-16)
          ("Package_TO_SOT_THT", "TO-92_Inline"),
          ("Resistor_THT", "R_Array_SIP9"), ("TestPoint", "TestPoint_Keystone_5010-5014_Multipurpose"),
-         # the rev B power input (2026-12-04): 12 V jack, LM2678T regulator, its inductor, capacitors and diodes
+         # the rev B power input (2026-12-05): 12 V jack, the regulator module's capacitors
          ("Connector_BarrelJack", "BarrelJack_CUI_PJ-102AH_Horizontal"),
-         ("Package_TO_SOT_THT", "TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical"),
-         ("Inductor_THT", "L_Toroid_Horizontal_D21.8mm_P19.60mm_Bourns_2100"),
-         ("Capacitor_THT", "CP_Radial_D10.0mm_P5.00mm"), ("Diode_THT", "D_DO-201AD_P15.24mm_Horizontal")]
+         ("Capacitor_THT", "CP_Radial_D10.0mm_P5.00mm"), ("Capacitor_THT", "C_Disc_D7.5mm_W5.0mm_P5.00mm")]
 
 # stock footprints whose model KiCad 9.0.6 names but doesn't ship: the model line is dropped
-NO_MODEL = {"TestPoint_Keystone_5010-5014_Multipurpose", "BarrelJack_CUI_PJ-102AH_Horizontal",
-            "TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical", "L_Toroid_Horizontal_D21.8mm_P19.60mm_Bourns_2100"}
+NO_MODEL = {"TestPoint_Keystone_5010-5014_Multipurpose", "BarrelJack_CUI_PJ-102AH_Horizontal"}
 
 # (KiCad library, stock footprint, placard name, pad size, drill): stock footprint, pads changed
 DERIVED = [("Diode_THT", "D_DO-41_SOD81_P7.62mm_Horizontal", "D_DO-41_SOD81_P7.62mm_Horizontal_Pad1.6", 1.6, 1.0)]
@@ -89,6 +86,10 @@ KIT_MODELS["R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value"] = \
 SILK_FIX = {
     "LED_D5.0mm": [("(end 3.77 0)\n\t\t(stroke\n\t\t\t(width 0.12)",
                     "(end 3.87 0)\n\t\t(stroke\n\t\t\t(width 0.12)")],
+    # the jack's front face sits on the board's back edge (y 13.7): its silk stops 0.4 mm inside it
+    "BarrelJack_CUI_PJ-102AH_Horizontal": [("(start -4.6 13.8)\n\t\t(end -4.6 -0.8)", "(start -4.6 13.3)\n\t\t(end -4.6 -0.8)"),
+                                           ("(start 4.6 4.8)\n\t\t(end 4.6 13.8)", "(start 4.6 4.8)\n\t\t(end 4.6 13.3)"),
+                                           ("(start 4.6 13.8)\n\t\t(end -4.6 13.8)", "(start 4.6 13.3)\n\t\t(end -4.6 13.3)")],
 }
 
 

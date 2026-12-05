@@ -5,8 +5,8 @@ symbols for the parts KiCad's own libraries do not have: the AS7C256C SRAM,
 the memory card's AS7C4096A SRAM, the WiFi card's ESP32-C3-DevKitM-1 board,
 the expansion slot, the ROM cartridge slot, the SNES pad socket, the
 stacked dual PS/2 socket, the USB-C power input (rev A) and the rev B power
-input's parts (12 V barrel jack, LM2678T regulator, inductor, two-pole reset
-button).  They are drawn like the PLD symbols (gen_kicad_symbols.py): pins
+input's parts (12 V barrel jack, Murata OKX-T/5 regulator module, two-pole
+reset button).  They are drawn like the PLD symbols (gen_kicad_symbols.py): pins
 grouped by bus and function, not by number.
 
     python3 gen_kicad_parts.py               writes kicad/lib/placard_parts.kicad_sym
@@ -16,7 +16,7 @@ The other parts come from KiCad's libraries (kicad/README.md lists which).
 Rerunning this overwrites the library, so make changes here, not in KiCad's
 symbol editor.  The pinouts are from CHIPS.md, EXPANSION.md and IO.md.
 
-Date: 2026-12-04
+Date: 2026-12-05
 """
 
 import os
@@ -194,18 +194,18 @@ def barrel_jack():
                   datasheet="~", vcc=None, gnd=None, ref="J", min_w=6 * 2.54)
 
 
-def lm2678():
-    # TI LM2678T-5.0/NOPB, 5 V 5 A 260 kHz step-down regulator, TO-220-7 with staggered leads (NDZ0007B):
-    # 1 switch output, 2 input, 3 boost capacitor, 4 ground, 5 not connected, 6 feedback, 7 ON/OFF
-    # (off below 0.8 V, has its own pull-up, never above 6 V).  Power flows left to right.
-    left = [(5, "NC", "no_connect"), None, (2, "VIN", "power_in"), None, (7, "ON/OFF", "passive")]
-    right = [(6, "FB", "input"), None, (1, "SW", "power_out"), None, (3, "CB", "passive")]
-    return symbol("LM2678T", [(left, right)], "LM2678T-5.0/NOPB",
-                  "5 V 5 A 260 kHz step-down regulator, 8-40 V in, TO-220-7 staggered leads "
-                  "(1 SW, 2 VIN, 3 CB, 4 GND, 5 NC, 6 FB, 7 ON/OFF)",
-                  "buck step-down switching regulator 5V 5A LM2678 Placard",
-                  footprint="placard:TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical", datasheet="~",
-                  vcc=None, gnd=(4, "GND"), min_w=10 * 2.54)
+def okx_t5():
+    # Murata OKX-T/5-D12P-C, a ready-made 5 A step-down module (SIP, 5 pins; data sheet MDC_OKX-T/5-D12
+    # Series.A02): 1 +Vout, 2 Trim (a resistor to GND sets the output: 1.47k = 5.0 V), 3 GND, 4 +Vin
+    # (8.3-13.8 V), 5 On/Off (P = positive logic: open = on, below 0.4 V = off).  Power flows left to right.
+    left = [(4, "VIN", "power_in"), None, (5, "ON/OFF", "input")]
+    right = [(1, "VOUT", "power_out"), None, (2, "TRIM", "passive")]
+    return symbol("OKX-T5_SIP5", [(left, right)], "OKX-T/5-D12P-C",
+                  "Non-isolated step-down module, 8.3-13.8 V in, 0.75-5.5 V out set by a resistor, 5 A, SIP-5 "
+                  "(1 VOUT, 2 TRIM, 3 GND, 4 VIN, 5 ON/OFF: open = on)",
+                  "DC-DC converter buck module point of load 5V 5A Murata OKX Placard",
+                  footprint="placard:Converter_DCDC_Murata_OKX-T5_SIP5", datasheet="~",
+                  vcc=None, gnd=(3, "GND"), min_w=10 * 2.54)
 
 
 def raw_symbol(sym, ref, value, desc, keywords, footprint, graphics, pins, ref_at, value_at, flags=""):
@@ -232,15 +232,6 @@ def line(pts, kind="default"):
 
 def circle(x, y, r):
     return '      (circle (center %s %s) (radius %s)\n        %s\n      )\n' % (fmt(x), fmt(y), fmt(r), STROKE)
-
-
-def inductor():
-    # drawn as KiCad's Device:L: four half turns between pin 1 (top) and pin 2 (bottom)
-    g = "".join('      (arc (start 0 %s) (mid 0.635 %s) (end 0 %s)\n        %s\n      )\n'
-                % (fmt(y), fmt(y + 0.635), fmt(y + 1.27), STROKE) for y in (-2.54, -1.27, 0, 1.27))
-    pins = pin("passive", 0, 3.81, 270, "1", 1, length=1.27) + pin("passive", 0, -3.81, 90, "2", 2, length=1.27)
-    return raw_symbol("L", "L", "L", "Inductor", "inductor choke coil Placard", "", g, pins,
-                      (1.905, 1.27), (1.905, -1.27), flags=" (pin_numbers hide) (pin_names (offset 0) hide)")
 
 
 def push_dpdt():
@@ -288,7 +279,7 @@ def oscillator():
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else OUT
     write_lib(out, [sram(), sram_512k(), wifi_module(), expansion_slot(), cartridge_slot(), snes_socket(), ps2_dual(), mcp1700(),
-                    oscillator(), usb_c_power(), barrel_jack(), lm2678(), inductor(), push_dpdt()])
+                    oscillator(), usb_c_power(), barrel_jack(), okx_t5(), push_dpdt()])
 
 
 if __name__ == "__main__":

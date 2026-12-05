@@ -111,7 +111,7 @@ outputs; regenerate them before ordering rev B.
   its own 5 V, sensed on the board:
   - J13 is a 12 V barrel jack (Same Sky PJ-102AH, 2.0 mm center pin,
     center positive) in place of the USB-C receptacle; R1 and R2 (the CC
-    resistors) are gone.  Polyfuse F1 and TVS D7 are gone (2026-12-05): the wall adapter
+    resistors) are gone, and R1's number now goes to U43's trim resistor.  Polyfuse F1 and TVS D7 are gone (2026-12-05): the wall adapter
     limits its own current below the fuse's trip point, U43 limits a
     short on +5V, and they were the lowest-voltage parts on the input
     (16 V and 17 V; the capacitors are 25 V).  There is no
@@ -120,40 +120,46 @@ outputs; regenerate them before ordering rev B.
     capacitors, so mark the jack center positive on the silkscreen and
     the case.  D8 is not used.  SW1 stays and now switches 12 V
     at about half the current.
-  - U43, a TI LM2678T-5.0/NOPB (TO-220-7 with staggered leads, 5 A,
-    260 kHz) with its heat sink (Boyd 507302B00000G), L1 (22 uH 7.5 A,
-    Bourns 2100LL-220-H-RC), catch diode D7 (SB540), C41 and C48 on the
-    input and C51 and C52 on +5V (Panasonic EEU-FR1E471, 470 uF 25 V), C49
-    470 nF at the input pin, C50 10 nF boost.  C41 was the 220 uF bulk
+  - U43 is a ready-made step-down module, Murata OKX-T/5-D12P-C (SIP-5,
+    5 A, 93 %, 8.3 to 13.8 V in, 15 V absolute maximum), chosen
+    2026-12-05 because the LM2678T-5.0 with its inductor, catch diode,
+    boost capacitor and heat sink did not fit the power corner.  R1
+    (1.47k 1 %) from its TRIM pin to GND sets 5.0 V.  C48 (10 uF 50 V
+    ceramic) sits at its input pins, C41 (470 uF 25 V) is bulk for the
+    adapter's cable, and C49 (470 uF) is on +5V.  The adapter must be a
+    regulated 12 V one: an unregulated transformer wart can rise past
+    15 V with no load and kill the module.  C41 was the 220 uF bulk
     capacitor on +5V.
   - Reset: relay K1 and its diode are gone.  SW2 is a two-pole push button
-    (E-Switch TL2285OA, vertical, pressed from above).  One pole pulls
-    U43's ON/OFF pin low, the other drains +5V through R64 (now 68 ohm) to
-    under the 0.7 V the PLDs need for a clean power-up reset; C53 (1 uF)
-    on ON/OFF holds the regulator off a moment after release.
-  - Cost: the main board BOM goes from $200.99 to $216.39.  The power
+    (E-Switch TL2285OA, vertical, pressed from above).  One pole grounds
+    U43's ON/OFF pin, the other drains +5V through R64 (now 68 ohm) to
+    under the 0.7 V the PLDs need for a clean power-up reset.  After
+    release the module waits about 6 ms before its output rises, past the
+    contact bounce.
+  - Cost: the main board BOM goes from $200.99 to $209.16.  The power
     adapter (12 V 3 A, 2.1 mm plug, center positive, such as CUI
     SWI36-12-N-P5) replaces the USB-C supply and cable at about the same
     price; it is in no BOM.
   - Done: power sheet, `schematics/placard_main.pdf`, library symbols and
     footprints (`BarrelJack_CUI_PJ-102AH_Horizontal`,
-    `TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical`,
-    `L_Toroid_Horizontal_D21.8mm_P19.60mm_Bourns_2100`,
-    `CP_Radial_D10.0mm_P5.00mm`, `D_DO-201AD_P15.24mm_Horizontal`, and the
+    `CP_Radial_D10.0mm_P5.00mm`, `C_Disc_D7.5mm_W5.0mm_P5.00mm`, and the
     project's own `SW_Push_DPDT_E-Switch_TL2285`, drawn from E-Switch
-    drawing Q228500), BOM.
-  - Not done: the board file (Update PCB from Schematic removes J13's
-    USB-C part, F1, R1, R2, K1 and the old D7, D8 and SW2 footprints and brings in
-    the new parts; the power corner has to be laid out again, with U43,
-    D7, L1 and the four capacitors close together and short, wide
-    tracks).  The case: the back wall's USB-C opening becomes a round one
-    for the jack, and the reset button is now pressed from above, so the
-    left wall's reset hole no longer lines up.  BRINGUP.md is still the
-    rev A guide.
-  - To check before ordering: the capacitor and inductor values are
-    calculated, not taken from the LM2678 datasheet's selection tables
-    (run TI WEBENCH or try them on the bench); the ripple-current rating of
-    the EEU-FR1E471 and the PJ-102AH's 2.0 mm pin and 5 A rating are from
-    memory, not read from their datasheets; the plug size above follows
-    from the jack's pin; Mouser had only 11 LM2678T-5.0/NOPB on
-    2026-12-04.
+    drawing Q228500, and `Converter_DCDC_Murata_OKX-T5_SIP5`, drawn from
+    the recommended footprint in Murata's data sheet), BOM.
+  - Board: the power corner is laid out (old USB-C, F1, R1, R2, K1, D7,
+    D8, SW2 and C41 parts and tracks removed; SW1 on its corrected
+    footprint; jack J13 on the back edge with "12 V DC / CENTER +" on the
+    silk; U43 standing on the slot 4 side; TP3 moved to (72, 70); slot 4
+    kept).  Design rule check is clean in the corner.  The new tracks have
+    no teardrops yet.
+  - Not done: the J7 and X1 footprint fixes, placing TP4, TP5, R65 and R66,
+    and the 160-read line mode nets on the board.  The case: the back
+    wall's USB-C opening becomes a round one for the jack, and the reset
+    button is now pressed from above, so the left wall's reset hole no
+    longer lines up.  BRINGUP.md is still the rev A guide.
+  - To check before ordering: the PJ-102AH's 2.0 mm pin and 5 A rating
+    are from memory, not read from its datasheet; the plug size above
+    follows from the jack's pin.  The module's lifecycle status is not
+    confirmed (Mouser had 1,279 and Digi-Key about 2,000 on 2026-12-05).
+    The board's capacitance on +5V (about 700 uF, all electrolytic) is
+    under the module's 3000 uF limit for capacitors of 10 mohm ESR or more.
