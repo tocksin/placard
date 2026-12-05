@@ -24,7 +24,7 @@ shells, screws) are added here.
     python3 src/scripts/gen_kicad_schematic.py    # after a part change
     python3 src/scripts/gen_bom.py
 
-Date: 2026-12-04
+Date: 2026-12-05
 """
 import csv
 import glob
@@ -35,7 +35,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicad_sch_lib as K  # noqa: E402
 
-DATE = "2026-12-04"
+DATE = "2026-12-05"
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 KDIR = os.path.join(ROOT, "kicad")
 
@@ -61,7 +61,6 @@ DESC_VALUE = {
     "ESP32-C3-DevKitM-1-N4X": "WiFi board, ESP32-C3-MINI-1-N4X module, USB, 3.3 V regulator, two 1 x 15 pin headers fitted",
     "AT28C256-15PU": "EEPROM, 32K x 8, 150 ns, PDIP-28 0.6\" (programmed)",
     "MCP1700-3302E/TO": "3.3 V LDO regulator, 250 mA, TO-92",
-    "SA15A": "TVS diode, 15 V stand-off, 500 W, DO-15 axial (across the 12 V input, after the fuse)",
     "LM2678T-5.0/NOPB": "Step-down regulator, 5 V 5 A, 260 kHz, 8-40 V in, TO-220-7 with staggered leads",
     "SB540": "Schottky diode, 5 A 40 V, DO-201AD axial",
     "TL2285OA": "Reset button: push button, two poles (DPDT), momentary, vertical, through hole, 0.1 A 30 V",
@@ -94,7 +93,7 @@ NOTES = {
     "AS7C4096A-12JIN": "The card's one surface-mount part (Justin, 2026-11-16): no 512K SRAM this fast is made in a DIP",
     "MF-RG300-0": "Part number from the footprint (Fuse_Bourns_MF-RG300)",
     "LM2678T-5.0/NOPB": "The 5 V supply, from the 12 V input; bolt its heat sink on before soldering",
-    "SB540-E3/54": "D8 in series with the input (a reversed plug does nothing), D20 the regulator's catch diode",
+    "SB540-E3/54": "D8 in series with the input (a reversed plug does nothing), D7 the regulator's catch diode",
     "EEU-FR1E471": "Low-impedance type, 25 V: the regulator's ripple current runs through these, so no general-purpose part",
     "2100LL-220-H-RC": "The regulator's output inductor",
     "TL2285OA": "Only contacts 2-3 and 4-5 are used: one pole stops the regulator, the other drains +5V through R64",
@@ -138,7 +137,6 @@ PRICES = {
     "2100LL-220-H-RC": (3.24, "Mouser", "2026-12-04"),
     "SB540-E3/54": (1.33, "Mouser", "2026-12-04"),
     "EEU-FR1E471": (0.97, "Mouser", "2026-12-04"),
-    "SA15A": (0.57, "Mouser", "2026-12-04"),
     "TL2285OA": (1.13, "Mouser", "2026-12-04"),
     "FG28X7R1H103KNT06": (0.23, "Mouser", "2026-12-04"),
     "FG28X7R1H474KRT06": (0.36, "Mouser", "2026-12-04"),

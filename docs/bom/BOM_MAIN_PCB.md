@@ -1,10 +1,10 @@
 # Bill of materials: main board assembly PLC-2001
 
-Date: 2026-12-04
+Date: 2026-12-05
 
 The main board, built: the bare PCB, every part on the schematic, and the sockets, jumper shunts that are not drawn.  It is one line of the case assembly.
 
-63 lines, 186 parts on the schematic.  Cost: **$219.02** for one assembly at these quantities, **$207.50** without the optional parts (expansion slot sockets J9-J12).  31 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_MAIN_PCB.csv](BOM_MAIN_PCB.csv).  The other BOMs are listed in [BOM.md](BOM.md).
+61 lines, 184 parts on the schematic.  Cost: **$217.72** for one assembly at these quantities, **$206.20** without the optional parts (expansion slot sockets J9-J12).  31 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_MAIN_PCB.csv](BOM_MAIN_PCB.csv).  The other BOMs are listed in [BOM.md](BOM.md).
 
 | Qty | References | Part number | Manufacturer | Description | Value | Unit $ | Total $ | Price from | Notes |
 |--:|---|---|---|---|---|--:|--:|---|---|
@@ -31,10 +31,8 @@ The main board, built: the bare PCB, every part on the schematic, and the socket
 | 1 | J13 | PJ-102AH | Same Sky | DC barrel jack, 2.0 mm center pin, 5.5 mm sleeve, 5 A, right angle, through hole (12 V in, center positive) |  | 0.83 | 0.83 | Mouser: 2026-12-04 |  |
 | 1 | SW1 | ANT11TFHQE | CIT Relay and Switch | Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing |  | 4.50 | 4.50 | est.: Digi-Key; Mouser has no stock |  |
 | 1 | SW2 | TL2285OA | E-Switch | Reset button: push button, two poles (DPDT), momentary, vertical, through hole, 0.1 A 30 V |  | 1.13 | 1.13 | Mouser: 2026-12-04 | Only contacts 2-3 and 4-5 are used: one pole stops the regulator, the other drains +5V through R64 |
-| 1 | F1 | MF-RG300-0 | Bourns | Polyfuse, 3 A hold, radial | 3 A hold | 0.73 | 0.73 | Mouser | Part number from the footprint (Fuse_Bourns_MF-RG300) |
 | 10 | D1-D6, D9-D11, D19 | 1N5817-TP | Micro Commercial Co | Schottky diode, 1 A, DO-41 (black) | 1N5817 | 0.15 | 1.50 | est.: MCC 1N5817-TP | Black DO-41 Schottky, so it is not mixed up with the glass 1N4148s; any 1N5817 (MCC, onsemi, Diodes Inc.) |
-| 1 | D7 | SA15A | Littelfuse | TVS diode, 15 V stand-off, 500 W, DO-15 axial (across the 12 V input, after the fuse) |  | 0.57 | 0.57 | Mouser: 2026-12-04 |  |
-| 2 | D8, D20 | SB540-E3/54 | Vishay | Schottky diode, 5 A 40 V, DO-201AD axial | SB540 | 1.33 | 2.66 | Mouser: 2026-12-04 | D8 in series with the input (a reversed plug does nothing), D20 the regulator's catch diode |
+| 2 | D7, D8 | SB540-E3/54 | Vishay | Schottky diode, 5 A 40 V, DO-201AD axial | SB540 | 1.33 | 2.66 | Mouser: 2026-12-04 | D8 in series with the input (a reversed plug does nothing), D7 the regulator's catch diode |
 | 6 | D12-D17 | 1N4148-TAP | Vishay | Small-signal diode, DO-35 (glass) | 1N4148 | 0.26 | 1.56 | Mouser: Vishay 1N4148-TAP | Any 1N4148 (Vishay, onsemi, Diodes Inc.) |
 | 1 | D18 | WP7113ID | Kingbright | Power LED, 5 mm, red diffused, through hole (on +5V) |  | 0.21 | 0.21 | Mouser | D18 with R59 (1k, about 3 mA); any 5 mm LED fits, pick the color |
 | 10 | R3, R4, R13, R39-R41, R48, R63, R65, R66 | MFR-25FBF52-10K | Yageo | Resistor, metal film 1%, 1/4 W, axial | 10k | 0.04 | 0.40 | est.: Yageo MFR-25FBF52 series |  |

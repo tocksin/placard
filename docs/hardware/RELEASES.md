@@ -1,6 +1,6 @@
 # Board releases
 
-Date: 2026-12-04
+Date: 2026-12-05
 
 Board revisions use letters from A (skipping I, O, Q, S, X, Z). The letter is
 in each board's title block, on its silkscreen ("PLC-100x REV n"), in the
@@ -111,12 +111,15 @@ outputs; regenerate them before ordering rev B.
   its own 5 V, sensed on the board:
   - J13 is a 12 V barrel jack (Same Sky PJ-102AH, 2.0 mm center pin,
     center positive) in place of the USB-C receptacle; R1 and R2 (the CC
-    resistors) are gone.  F1 stays.  New D8 (SB540) in series blocks a
-    reversed plug.  D7 becomes an SA15A.  SW1 stays and now switches 12 V
+    resistors) are gone.  New D8 (SB540) in series blocks a reversed
+    plug.  Polyfuse F1 and TVS D7 are gone (2026-12-05): the wall adapter
+    limits its own current below the fuse's trip point, U43 limits a
+    short on +5V, and they were the lowest-voltage parts on the input
+    (16 V and 17 V; the capacitors are 25 V).  SW1 stays and now switches 12 V
     at about half the current.
   - U43, a TI LM2678T-5.0/NOPB (TO-220-7 with staggered leads, 5 A,
     260 kHz) with its heat sink (Boyd 507302B00000G), L1 (22 uH 7.5 A,
-    Bourns 2100LL-220-H-RC), catch diode D20 (SB540), C41 and C48 on the
+    Bourns 2100LL-220-H-RC), catch diode D7 (SB540), C41 and C48 on the
     input and C51 and C52 on +5V (Panasonic EEU-FR1E471, 470 uF 25 V), C49
     470 nF at the input pin, C50 10 nF boost.  C41 was the 220 uF bulk
     capacitor on +5V.
@@ -125,7 +128,7 @@ outputs; regenerate them before ordering rev B.
     U43's ON/OFF pin low, the other drains +5V through R64 (now 68 ohm) to
     under the 0.7 V the PLDs need for a clean power-up reset; C53 (1 uF)
     on ON/OFF holds the regulator off a moment after release.
-  - Cost: the main board BOM goes from $200.99 to $219.02.  The power
+  - Cost: the main board BOM goes from $200.99 to $217.72.  The power
     adapter (12 V 3 A, 2.1 mm plug, center positive, such as CUI
     SWI36-12-N-P5) replaces the USB-C supply and cable at about the same
     price; it is in no BOM.
@@ -137,9 +140,9 @@ outputs; regenerate them before ordering rev B.
     project's own `SW_Push_DPDT_E-Switch_TL2285`, drawn from E-Switch
     drawing Q228500), BOM.
   - Not done: the board file (Update PCB from Schematic removes J13's
-    USB-C part, R1, R2, K1 and the old D8 and SW2 footprints and brings in
+    USB-C part, F1, R1, R2, K1 and the old D7, D8 and SW2 footprints and brings in
     the new parts; the power corner has to be laid out again, with U43,
-    D20, L1 and the four capacitors close together and short, wide
+    D7, L1 and the four capacitors close together and short, wide
     tracks).  The case: the back wall's USB-C opening becomes a round one
     for the jack, and the reset button is now pressed from above, so the
     left wall's reset hole no longer lines up.  BRINGUP.md is still the
