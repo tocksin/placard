@@ -601,7 +601,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "placard:SW_Push_DPDT_E-Switch_TL2285"
+			(property "Footprint" "placard:SW_Push_DPDT_Angled_E-Switch_LC2255"
 				(at 0 0 0)
 				(effects
 					(font
@@ -619,7 +619,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Push button, two poles, changeover contacts, momentary (pressed: 2-3 and 4-5 closed)"
+			(property "Description" "Push button, two poles, changeover contacts, momentary (pressed: 1-2 and 4-5 closed)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -800,7 +800,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "1"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -818,7 +818,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "3"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -7268,7 +7268,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TL2285OA"
+		(property "Value" "LC2255OANP"
 			(at 124.46 101.1 0)
 			(effects
 				(font
@@ -7277,7 +7277,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "placard:SW_Push_DPDT_E-Switch_TL2285"
+		(property "Footprint" "placard:SW_Push_DPDT_Angled_E-Switch_LC2255"
 			(at 132.08 114.3 0)
 			(effects
 				(font
@@ -7295,7 +7295,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Reset: two-pole push button, momentary; pressed closes 2-3 and 4-5"
+		(property "Description" "Reset: two-pole push button, momentary, right angle; pressed closes 1-2 and 4-5"
 			(at 132.08 114.3 0)
 			(effects
 				(font
@@ -7313,7 +7313,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TL2285OA"
+		(property "MPN" "LC2255OANP"
 			(at 132.08 114.3 0)
 			(effects
 				(font

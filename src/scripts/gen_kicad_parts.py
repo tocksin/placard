@@ -236,23 +236,23 @@ def circle(x, y, r):
 
 def push_dpdt():
     # Two-pole push button with changeover contacts, drawn released.  The pin numbers are the
-    # E-Switch TL2285's terminals (drawing Q228500): pole A = 1, 2, 3 and pole B = 4, 5, 6;
-    # pressing closes 2-3 and 4-5.  The board uses only those four pins.
+    # E-Switch LC2255's terminals (drawing P020101): pole A = 1, 2, 3 and pole B = 4, 5, 6, commons
+    # 2 and 5; pressing closes 1-2 and 4-5.  The board uses only those four pins.
     g = ""
-    for y, (com, no, nc) in ((5.08, (2, 3, 1)), (-5.08, (5, 4, 6))):
+    for y, (com, no, nc) in ((5.08, (2, 1, 3)), (-5.08, (5, 4, 6))):
         g += circle(-4.572, y, 0.508) + circle(4.572, y + 2.54, 0.508) + circle(4.572, y - 2.54, 0.508)
         g += line([(-4.064, y), (4.3, y - 1.6)])                      # the lever rests on the lower contact
     g += line([(0, 8.89), (0, -5.9)], "dash")                          # the two poles move together
     g += line([(-1.905, 8.89), (1.905, 8.89)])                         # the button cap
     pins = ""
-    for y, (com, no, nc) in ((5.08, (2, 3, 1)), (-5.08, (5, 4, 6))):
+    for y, (com, no, nc) in ((5.08, (2, 1, 3)), (-5.08, (5, 4, 6))):
         pins += pin("passive", -7.62, y, 0, "COM", com, length=2.54)
         pins += pin("passive", 7.62, y + 2.54, 180, "NO", no, length=2.54)
         pins += pin("passive", 7.62, y - 2.54, 180, "NC", nc, length=2.54)
     return raw_symbol("SW_Push_DPDT", "SW", "SW_Push_DPDT",
-                      "Push button, two poles, changeover contacts, momentary (pressed: 2-3 and 4-5 closed)",
+                      "Push button, two poles, changeover contacts, momentary (pressed: 1-2 and 4-5 closed)",
                       "switch push button DPDT momentary reset Placard",
-                      "placard:SW_Push_DPDT_E-Switch_TL2285", g, pins,
+                      "placard:SW_Push_DPDT_Angled_E-Switch_LC2255", g, pins,
                       (-7.62, 12.7), (-7.62, 10.795), flags=" (pin_names (offset 0) hide)")
 
 

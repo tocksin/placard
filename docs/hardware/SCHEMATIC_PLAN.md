@@ -192,10 +192,11 @@ Choices made while drawing that a revision should not undo by accident:
   Murata asks, C41 (470 uF 25 V) bulk for the adapter's cable, C49
   (470 uF) on +5V.  U43 takes 8.3 to 13.8 V (15 V absolute max), so the
   adapter must be a regulated 12 V one.
-- Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button.  One
+- Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button
+  (E-Switch LC2255OANP, right angle, pressed: 1-2 and 4-5 closed).  One
   pole grounds U43's ON/OFF pin (positive logic: open = on, below 0.4 V =
   off), which stops the module; the other puts R64 (68 ohm; the contacts
-  are rated 0.1 A) across +5V, so the rail falls under the 0.7 V an
+  are rated 0.3 A) across +5V, so the rail falls under the 0.7 V an
   ATF22V10C needs before its power-up reset works again (within about
   0.2 s).  After release the module waits about 6 ms before its output
   rises, past the contact bounce.  The power LED is on +5V, so it goes

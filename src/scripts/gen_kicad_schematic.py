@@ -423,21 +423,21 @@ def sheet_power(b):
         s.junction(x, yr, owner="+5V")
     bulk("C49", 228.6, "+5V")
     s.power("+5V", 247.65, yr)
-    # Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button (E-Switch TL2285OA; only its
-    # normally-open contacts 2-3 and 4-5 are used).  One pole grounds U43's ON/OFF pin, which stops the
-    # module; the other puts R64 (68 ohm, the contacts are rated 0.1 A) across +5V, so the rail falls
+    # Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button (E-Switch LC2255OANP, right angle, its
+    # plunger out of the board's left edge; only the normally-open contacts 1-2 and 4-5 are used).  One pole grounds U43's ON/OFF pin, which stops the
+    # module; the other puts R64 (68 ohm, the contacts are rated 0.3 A) across +5V, so the rail falls
     # under the 0.7 V the ATF22V10C needs before its power-up reset works again.  After release the module
     # waits about 6 ms before its output rises (soft start), longer than the contacts bounce.
     sx, sy = 132.08, 114.3
     sw2 = s.part("placard_parts:SW_Push_DPDT", "SW2", sx, sy,
-                 {"2": "GND", "3": "REG_ON", "1": None, "5": "RDRAIN", "4": "GND", "6": None}, value="TL2285OA",
-                 bare=("2", "3", "4", "5"), ref_at=(sx - 7.62, sy - 13.7), value_at=(sx - 7.62, sy - 13.2),
-                 extra_props={"Manufacturer": "E-Switch", "MPN": "TL2285OA",
-                              "Description": "Reset: two-pole push button, momentary; pressed closes 2-3 and 4-5"})
+                 {"2": "GND", "1": "REG_ON", "3": None, "5": "RDRAIN", "4": "GND", "6": None}, value="LC2255OANP",
+                 bare=("1", "2", "4", "5"), ref_at=(sx - 7.62, sy - 13.7), value_at=(sx - 7.62, sy - 13.2),
+                 extra_props={"Manufacturer": "E-Switch", "MPN": "LC2255OANP",
+                              "Description": "Reset: two-pole push button, momentary, right angle; pressed closes 1-2 and 4-5"})
     xr = u43["5"][0] - 2.54
-    path(s, "REG_ON", u43["5"], (xr, u43["5"][1]), (xr, sw2["3"][1]))
-    path(s, "REG_ON", sw2["3"], (xr, sw2["3"][1]))
-    tag(s, "REG_ON", sw2["3"][0] + 1.27, sw2["3"][1])
+    path(s, "REG_ON", u43["5"], (xr, u43["5"][1]), (xr, sw2["1"][1]))
+    path(s, "REG_ON", sw2["1"], (xr, sw2["1"][1]))
+    tag(s, "REG_ON", sw2["1"][0] + 1.27, sw2["1"][1])
     path(s, "GND", sw2["2"], (119.38, sw2["2"][1]), (119.38, sw2["2"][1] + 2.54))
     s.power("GND", 119.38, sw2["2"][1] + 2.54)
     path(s, "GND", sw2["4"], (144.78, sw2["4"][1]), (144.78, sw2["4"][1] + 2.54))

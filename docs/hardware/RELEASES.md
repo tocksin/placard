@@ -131,32 +131,36 @@ outputs; regenerate them before ordering rev B.
     15 V with no load and kill the module.  C41 was the 220 uF bulk
     capacitor on +5V.
   - Reset: relay K1 and its diode are gone.  SW2 is a two-pole push button
-    (E-Switch TL2285OA, vertical, pressed from above).  One pole grounds
+    (E-Switch LC2255OANP, right angle, its plunger out of the left
+    edge).  Pressed, it closes contacts 1-2 and 4-5 (read from the
+    maker's contact diagram; check with a meter when it arrives).  One pole grounds
     U43's ON/OFF pin, the other drains +5V through R64 (now 68 ohm) to
     under the 0.7 V the PLDs need for a clean power-up reset.  After
     release the module waits about 6 ms before its output rises, past the
     contact bounce.
-  - Cost: the main board BOM goes from $200.99 to $209.16.  The power
+  - Cost: the main board BOM goes from $200.99 to $209.19.  The power
     adapter (12 V 3 A, 2.1 mm plug, center positive, such as CUI
     SWI36-12-N-P5) replaces the USB-C supply and cable at about the same
     price; it is in no BOM.
   - Done: power sheet, `schematics/placard_main.pdf`, library symbols and
     footprints (`BarrelJack_CUI_PJ-102AH_Horizontal`,
     `CP_Radial_D10.0mm_P5.00mm`, `C_Disc_D7.5mm_W5.0mm_P5.00mm`, and the
-    project's own `SW_Push_DPDT_E-Switch_TL2285`, drawn from E-Switch
-    drawing Q228500, and `Converter_DCDC_Murata_OKX-T5_SIP5`, drawn from
+    project's own `SW_Push_DPDT_Angled_E-Switch_LC2255`, drawn from
+    E-Switch drawing P020101 (frame-leg holes on both diagonals, since
+    the drawing doesn't say which one the legs use), and `Converter_DCDC_Murata_OKX-T5_SIP5`, drawn from
     the recommended footprint in Murata's data sheet), BOM.
   - Board: the power corner is laid out (old USB-C, F1, R1, R2, K1, D7,
     D8, SW2 and C41 parts and tracks removed; SW1 on its corrected
     footprint; jack J13 on the back edge with "12 V DC / CENTER +" on the
-    silk; U43 standing on the slot 4 side; TP3 moved to (72, 70); slot 4
-    kept).  Design rule check is clean in the corner.  The new tracks have
-    no teardrops yet.
+    silk; U43 standing on the slot 4 side; TP3 moved to (72, 70); SW2's
+    plunger 45 mm from the back edge, 3 mm past the case's left wall;
+    slot 4 kept).  The new pads have teardrops.  Design rule check is
+    clean in the corner.
   - Not done: the J7 and X1 footprint fixes, placing TP4, TP5, R65 and R66,
     and the 160-read line mode nets on the board.  The case: the back
-    wall's USB-C opening becomes a round one for the jack, and the reset
-    button is now pressed from above, so the left wall's reset hole no
-    longer lines up.  BRINGUP.md is still the rev A guide.
+    wall's USB-C opening becomes a round one for the jack, and the left
+    wall's reset hole moves from 37.75 to 45 mm from the back edge and
+    to the new plunger height (about 5.5 mm over the board).  BRINGUP.md is still the rev A guide.
   - To check before ordering: the PJ-102AH's 2.0 mm pin and 5 A rating
     are from memory, not read from its datasheet; the plug size above
     follows from the jack's pin.  The module's lifecycle status is not
