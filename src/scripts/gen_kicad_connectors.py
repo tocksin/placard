@@ -26,6 +26,7 @@ have no edge.
 | DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG | VGA J7 (pads from Assmann's drawing ASS 4897 CO; rows 2.54 mm apart) | 1-15, 0 the two board locks |
 | Jack_3.5mm_Tensility_54-00174_Horizontal | audio line out jack J6 | T (two legs), R1, R2, S |
 | USB_C_Receptacle_GCT_USB4125_6P_HandSolder | USB-C power J13 | A5 A9 A12 B5 B9 B12, S1 |
+| SW_Push_DPDT_E-Switch_TL2285 | rev B reset button SW2 (E-Switch TL2285OA, vertical, two poles) | 1-3 pole A, 4-6 pole B as the maker's drawing; pressed closes 2-3 and 4-5 |
 | Relay_SPDT_CIT_J107 | reset relay K1 (Omron G5LE-1 DC5 now; drawn for the CIT J107 first, same pads) | 1 COM, 2/5 coil, 3 NO, 4 NC (as the G5LE) |
 
 Copies of KiCad's own footprints, unchanged but for the 3D model path (and,
@@ -442,6 +443,17 @@ def relay():
               (-7.7, -1.3, 7.7, 17.7), pads)
 
 
+def push_dpdt():
+    # E-Switch TL2285OA (drawing Q228500, "P.C.B. layout", seen from the component side): six 0.9 mm
+    # holes at 2.5 mm, the two rows 6.0 mm apart, terminals 4 5 6 in the top row over 1 2 3.
+    # Body 8 x 8 mm, 13.5 mm tall with the plunger; pressed closes 2-3 and 4-5.
+    pads = [pad(str(n), (n - 1) * 2.5, 0, 1.6, 0.9) for n in (1, 2, 3)]
+    pads += [pad(str(n), (n - 4) * 2.5, -6.0, 1.6, 0.9) for n in (4, 5, 6)]
+    footprint("SW_Push_DPDT_E-Switch_TL2285",
+              "E-Switch TL2285 push button, DPDT momentary, vertical, 8 x 8 mm, terminals 1-3 and 4-6 at 2.5 mm, rows 6 mm apart",
+              (-1.5, -7.0, 6.5, 1.0), pads, checked=True)
+
+
 def usb_c(extend=1.5):
     # KiCad's USB4125 footprint with the SMD pads lengthened toward -y (out the
     # back of the body); each pad's inner end stays where GCT draws it
@@ -548,6 +560,7 @@ def main():
     audio_jack()
     usb_c()
     relay()
+    push_dpdt()
     wifi_module()
     # J4 (Hirose DM1AA-SF-PEJ(82); the Kyocera 5638 went obsolete 2026-10-25) sits with
     # its card opening 15.45 mm past its origin on the left board edge

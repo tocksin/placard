@@ -12,7 +12,7 @@ case parts list (CASE.md), one BOM per assembly (Justin, 2026-10-25):
                                 case parts, standoffs, screws and feet
     docs/bom/BOM.md                 the index: what each BOM covers and their costs
 
-Accessories (USB-C power supply, SD card, programmer, ...) are in no BOM.
+Accessories (12 V power adapter, SD card, programmer, ...) are in no BOM.
 
 Parts with the same part number share a line.  Parts with no part number
 chosen yet share a line when their description and value match, with the
@@ -61,9 +61,12 @@ DESC_VALUE = {
     "ESP32-C3-DevKitM-1-N4X": "WiFi board, ESP32-C3-MINI-1-N4X module, USB, 3.3 V regulator, two 1 x 15 pin headers fitted",
     "AT28C256-15PU": "EEPROM, 32K x 8, 150 ns, PDIP-28 0.6\" (programmed)",
     "MCP1700-3302E/TO": "3.3 V LDO regulator, 250 mA, TO-92",
-    "SA5.0A": "TVS diode, 5 V stand-off, 500 W, DO-15 axial (across the fused USB 5 V)",
+    "SA15A": "TVS diode, 15 V stand-off, 500 W, DO-15 axial (across the 12 V input, after the fuse)",
+    "LM2678T-5.0/NOPB": "Step-down regulator, 5 V 5 A, 260 kHz, 8-40 V in, TO-220-7 with staggered leads",
+    "SB540": "Schottky diode, 5 A 40 V, DO-201AD axial",
+    "TL2285OA": "Reset button: push button, two poles (DPDT), momentary, vertical, through hole, 0.1 A 30 V",
     "25.175 MHz": "Clock oscillator, 25.175 MHz, 5 V, full-size DIP-14 can",
-    "USB4125-GF-A": "USB-C receptacle, power only (6 pin), top mount",
+    "PJ-102AH": "DC barrel jack, 2.0 mm center pin, 5.5 mm sleeve, 5 A, right angle, through hole (12 V in, center positive)",
     "3 A hold": "Polyfuse, 3 A hold, radial",
     "Molex 87715-9106": "Cartridge slot: card edge, 64 contacts, 1.0 mm, keyed (PCIe x4 style), vertical TH",
     "VGA": "DE-15 high-density receptacle (VGA), with mounting holes",
@@ -76,11 +79,10 @@ DESC_LIB = {
     "placard_parts:Expansion_Slot": "Expansion slot: card edge, 64 contacts, 1.0 mm, keyed (PCIe x4 style), vertical TH, as the cartridge slot",
     "placard_std:Jumper_2_Open": "Pin header, 1 x 2, 2.54 mm (bring-up jumper)",
     "placard_std:SW_SPST": "Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing",
-    "placard_std:SW_Push": "Reset button: tactile, SPST momentary, right angle, through hole (drives K1's coil)",
-    "placard_std:G5LE-1": "Reset relay: SPDT, 5 V coil (63 ohm, 79 mA), 8 A 30 V DC, through hole, flux protected; NC contact carries the 5 V",
+    "placard_parts:L": "Inductor, 22 uH, 7.5 A, 12 mohm, horizontal toroid, through hole",
     "placard_std:D_Schottky": "Schottky diode, 1 A, DO-41 (black)",
     "placard_std:D": "Small-signal diode, DO-35 (glass)",
-    "placard_std:LED": "Power LED, 5 mm, red diffused, through hole (on +5V after K1)",
+    "placard_std:LED": "Power LED, 5 mm, red diffused, through hole (on +5V)",
     "placard_std:R_Network08_US": "Resistor network, 8 bussed, SIP-9",
     "placard_std:TestPoint": "Test point, multipurpose loop, through hole (bring-up test lead clip point)",
 }
@@ -91,6 +93,11 @@ NO_VALUE = {"placard_parts:Expansion_Slot",
 NOTES = {
     "AS7C4096A-12JIN": "The card's one surface-mount part (Justin, 2026-11-16): no 512K SRAM this fast is made in a DIP",
     "MF-RG300-0": "Part number from the footprint (Fuse_Bourns_MF-RG300)",
+    "LM2678T-5.0/NOPB": "The 5 V supply, from the 12 V input; bolt its heat sink on before soldering",
+    "SB540-E3/54": "D8 in series with the input (a reversed plug does nothing), D20 the regulator's catch diode",
+    "EEU-FR1E471": "Low-impedance type, 25 V: the regulator's ripple current runs through these, so no general-purpose part",
+    "2100LL-220-H-RC": "The regulator's output inductor",
+    "TL2285OA": "Only contacts 2-3 and 4-5 are used: one pole stops the regulator, the other drains +5V through R64",
     "1N5817-TP": "Black DO-41 Schottky, so it is not mixed up with the glass 1N4148s; any 1N5817 (MCC, onsemi, Diodes Inc.)",
     "WP7113ID": "D18 with R59 (1k, about 3 mA); any 5 mm LED fits, pick the color",
     "1N4148-TAP": "Any 1N4148 (Vishay, onsemi, Diodes Inc.)",
@@ -126,18 +133,23 @@ PRICES = {
     "MCP1700-3302E/TO": (0.50, "Mouser", ""),
     "AT28C256-15PU": (12.38, "Mouser", ""),
     "87715-9106": (2.88, "Mouser", ""),
-    "USB4125-GF-A-0190": (0.61, "Mouser", ""),
+    "PJ-102AH": (0.83, "Mouser", "2026-12-04"),
+    "LM2678T-5.0/NOPB": (8.32, "Mouser", "2026-12-04, only 11 in stock"),
+    "2100LL-220-H-RC": (3.24, "Mouser", "2026-12-04"),
+    "SB540-E3/54": (1.33, "Mouser", "2026-12-04"),
+    "EEU-FR1E471": (0.97, "Mouser", "2026-12-04"),
+    "SA15A": (0.57, "Mouser", "2026-12-04"),
+    "TL2285OA": (1.13, "Mouser", "2026-12-04"),
+    "FG28X7R1H103KNT06": (0.23, "Mouser", "2026-12-04"),
+    "FG28X7R1H474KRT06": (0.36, "Mouser", "2026-12-04"),
     "KMDGX-6S/6S-S4N": (3.72, "Mouser", ""),
     "MF-RG300-0": (0.73, "Mouser", ""),
     "ANT11TFHQE": (4.50, "est.", "Digi-Key; Mouser has no stock"),
-    "G5LE-1 DC5": (1.85, "Mouser", "653-G5LE-1-DC5, bought 2026-11-04"),
-    "PTS645VL58-2 LFS": (0.43, "est.", "Digi-Key; Mouser has no stock until 12/23/2026"),
     "WP7113ID": (0.21, "Mouser", ""),
     "5011": (0.45, "est.", "Digi-Key (Keystone 5011, black)"),
     "5010": (0.45, "est.", "Digi-Key (Keystone 5010, red)"),
     "5012": (0.45, "est.", "Digi-Key (Keystone 5012, white)"),
     "5014": (0.45, "est.", "Digi-Key (Keystone 5014, yellow)"),
-    "SA5.0A": (0.64, "Mouser", ""),
     "1N5817-TP": None,                              # by quantity, below
     "1N4148-TAP": None,                             # by quantity, below
     "M3AAA-2006J": (6.50, "est.", "Digi-Key (3M 20-way assemblies $6-7.50)"),
@@ -325,7 +337,10 @@ CART_SHELL_NOTE = ("45.6 x 20.85 mm outside, fills J8's opening in the case's to
 CART_SHELL_64K_NOTE = ("Same design, taller: gen_cart_shell.py --64k writes the files (not in the repository, not printed)")
 PCB_LINES = {
     "Main board": [mech(1, "PCB, main board, 290 x 215 mm, 4-layer, 1.6 mm, HASL lead-free", 16.00,
-                        "JLCPCB/PCBWay typical", mpn="PLC-1001 rev B", mfr="(custom PCB)")],
+                        "JLCPCB/PCBWay typical", mpn="PLC-1001 rev B", mfr="(custom PCB)"),
+                   mech(1, "Heat sink, TO-220, vertical, bolt-on, 24 C/W (on U43)", 0.37, "Mouser, 2026-12-04",
+                        "U43's tab is GND, so no insulator", mpn="507302B00000G", mfr="Boyd"),
+                   mech(1, "M3 x 8 pan head screw and M3 nut (heat sink to U43)", 0.10, "any M3 x 8 machine screw and nut")],
     "Cartridge, 64K": [mech(1, "PCB, 64K cartridge, 39 x 102.2 mm, 4-layer, ENIG, hard-gold bevelled fingers", 4.00,
                             "JLCPCB/PCBWay typical", mpn="PLC-1003 rev A", mfr="(custom PCB)")],
     "Cartridge, 32K": [mech(1, "PCB, 32K cartridge, 39 x 66.0 mm, 4-layer, ENIG, hard-gold bevelled fingers", 3.50,
@@ -471,7 +486,7 @@ def main():
     md = [f"# Bills of materials\n", f"Date: {DATE}\n",
           "One BOM per assembly (Justin, 2026-10-25).  The case assembly takes the built main board as one",
           "line; each cartridge assembly is complete with its shell and screw.  Accessories",
-          "(USB-C power supply and cable, SD card, programmer, controllers, keyboard and mouse) are in no BOM.\n",
+          "(12 V power adapter, SD card, programmer, controllers, keyboard and mouse) are in no BOM.\n",
           "| Assembly | BOM | Contents | Cost | Without optional parts | Lines estimated |",
           "|---|---|---|--:|--:|--:|"]
     contents = {"Main board": "Bare PCB, components, sockets", "Cartridge, 64K": "Bare PCB, components, sockets, "

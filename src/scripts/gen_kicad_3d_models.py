@@ -308,6 +308,14 @@ def relay():
     save(name, [("body", BLACK, [body]), ("pins", TIN, pins(name, 1.5, flat=True))])
 
 
+def push_dpdt():
+    # E-Switch TL2285: 8 x 8 mm body 7 mm high, the plunger's top 13.5 mm over the board
+    name = "SW_Push_DPDT_E-Switch_TL2285"
+    body = box(-1.5, -7.0, 6.5, 1.0, 0.0, 7.0).edges("|Z").fillet(0.4)
+    plunger = box(1.0, -4.5, 4.0, -1.5, 7.0, 13.5)
+    save(name, [("body", BLACK, [body]), ("plunger", GREY, [plunger]), ("pins", TIN, pins(name, 1.0))])
+
+
 def copy_stock(stock, name):
     """KiCad's own model for a footprint, copied into the project under the footprint's name."""
     shutil.copyfile(os.path.join(STOCK3D, stock + ".step"), os.path.join(OUT, name + ".step"))
@@ -325,6 +333,7 @@ def main():
     sd_socket()
     fuse()
     relay()
+    push_dpdt()
     copy_stock("Button_Switch_THT.3dshapes/SW_Tactile_SPST_Angled_PTS645Vx58-2LFS",
                "SW_Tactile_SPST_Angled_PTS645Vx58-2LFS")
     vga()

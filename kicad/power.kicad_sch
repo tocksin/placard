@@ -14,6 +14,496 @@
 		(comment 3 "PCB PLC-1001, assembly PLC-2001")
 	)
 	(lib_symbols
+		(symbol "placard_parts:Barrel_Jack_Power"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at -12.7 5.88 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+						(bold yes)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "PJ-102AH"
+				(at -12.7 -10.96 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "placard:BarrelJack_CUI_PJ-102AH_Horizontal"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "DC barrel jack, 2.0 mm pin, 5.5 mm sleeve, 5 A, through-hole: 1 center pin (positive), 2 sleeve, 3 switch"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "barrel jack DC power input 12V Placard"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Barrel_Jack_Power_0_1"
+				(rectangle
+					(start -12.7 5.08)
+					(end 12.7 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type color)
+						(color 255 248 225 1)
+					)
+				)
+			)
+			(symbol "Barrel_Jack_Power_1_1"
+				(pin passive line
+					(at 15.24 2.54 180)
+					(length 2.54)
+					(name "TIP"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 -2.54 180)
+					(length 2.54)
+					(name "SLEEVE"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 -5.08 180)
+					(length 2.54)
+					(name "SWITCH"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "placard_parts:L"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "L"
+				(at 1.905 1.27 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+						(bold yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "L"
+				(at 1.905 -1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Inductor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "inductor choke coil Placard"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "L_0_1"
+				(arc
+					(start 0 2.54)
+					(mid 0.6323 1.905)
+					(end 0 1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 1.27)
+					(mid 0.6323 0.635)
+					(end 0 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 0)
+					(mid 0.6323 -0.635)
+					(end 0 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -1.27)
+					(mid 0.6323 -1.905)
+					(end 0 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "L_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "2"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "placard_parts:LM2678T"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -12.7 8.42 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+						(bold yes)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "LM2678T-5.0/NOPB"
+				(at -12.7 -10.96 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "placard:TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "5 V 5 A 260 kHz step-down regulator, 8-40 V in, TO-220-7 staggered leads (1 SW, 2 VIN, 3 CB, 4 GND, 5 NC, 6 FB, 7 ON/OFF)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "buck step-down switching regulator 5V 5A LM2678 Placard"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "LM2678T_0_1"
+				(rectangle
+					(start -12.7 7.62)
+					(end 12.7 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type color)
+						(color 255 248 225 1)
+					)
+				)
+			)
+			(symbol "LM2678T_1_1"
+				(pin no_connect line
+					(at -15.24 5.08 0)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 0 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -5.08 0)
+					(length 2.54)
+					(name "ON/OFF"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 5.08 180)
+					(length 2.54)
+					(name "FB"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 15.24 0 180)
+					(length 2.54)
+					(name "SW"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 -5.08 180)
+					(length 2.54)
+					(name "CB"
+						(effects
+							(font
+								(size 1.8 1.8)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.5 1.5)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "placard_parts:MCP1700_TO92"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -276,30 +766,34 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "placard_parts:USB_C_Power"
+		(symbol "placard_parts:SW_Push_DPDT"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "J"
-				(at -12.7 10.96 0)
+			(property "Reference" "SW"
+				(at -7.62 12.7 0)
 				(effects
 					(font
 						(size 1.524 1.524)
 						(bold yes)
 					)
-					(justify left bottom)
+					(justify left)
 				)
 			)
-			(property "Value" "USB4125-GF-A"
-				(at -12.7 -16.04 0)
+			(property "Value" "SW_Push_DPDT"
+				(at -7.62 10.795 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left top)
+					(justify left)
 				)
 			)
-			(property "Footprint" "placard:USB_C_Receptacle_GCT_USB4125_6P_HandSolder"
+			(property "Footprint" "placard:SW_Push_DPDT_E-Switch_TL2285"
 				(at 0 0 0)
 				(effects
 					(font
@@ -317,7 +811,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "USB-C receptacle, power only (6P): VBUS, CC1, CC2, GND, shield; 5.1k from CC1 and CC2 to GND for 5 V"
+			(property "Description" "Push button, two poles, changeover contacts, momentary (pressed: 2-3 and 4-5 closed)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -326,7 +820,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "USB C type-C power receptacle Placard"
+			(property "ki_keywords" "switch push button DPDT momentary reset Placard"
 				(at 0 0 0)
 				(effects
 					(font
@@ -335,32 +829,134 @@
 					(hide yes)
 				)
 			)
-			(symbol "USB_C_Power_0_1"
-				(rectangle
-					(start -12.7 10.16)
-					(end 12.7 -10.16)
+			(symbol "SW_Push_DPDT_0_1"
+				(circle
+					(center -4.572 5.08)
+					(radius 0.508)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type color)
-						(color 255 248 225 1)
+						(type none)
+					)
+				)
+				(circle
+					(center -4.572 -5.08)
+					(radius 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -4.064 5.08) (xy 4.3 3.48)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -4.064 -5.08) (xy 4.3 -6.68)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 8.89) (xy 1.905 8.89)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 8.89) (xy 0 -5.9)
+					)
+					(stroke
+						(width 0.254)
+						(type dash)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.572 7.62)
+					(radius 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.572 2.54)
+					(radius 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.572 -2.54)
+					(radius 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.572 -7.62)
+					(radius 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 			)
-			(symbol "USB_C_Power_1_1"
+			(symbol "SW_Push_DPDT_1_1"
 				(pin passive line
-					(at 17.78 7.62 180)
-					(length 5.08)
-					(name "VBUS"
+					(at -7.62 5.08 0)
+					(length 2.54)
+					(name "COM"
 						(effects
 							(font
 								(size 1.8 1.8)
 							)
 						)
 					)
-					(number "A9"
+					(number "2"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -369,17 +965,16 @@
 					)
 				)
 				(pin passive line
-					(at 17.78 7.62 180)
-					(length 5.08)
-					(hide yes)
-					(name "VBUS"
+					(at -7.62 -5.08 0)
+					(length 2.54)
+					(name "COM"
 						(effects
 							(font
 								(size 1.8 1.8)
 							)
 						)
 					)
-					(number "B9"
+					(number "5"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -388,16 +983,16 @@
 					)
 				)
 				(pin passive line
-					(at 17.78 2.54 180)
-					(length 5.08)
-					(name "CC1"
+					(at 7.62 7.62 180)
+					(length 2.54)
+					(name "NO"
 						(effects
 							(font
 								(size 1.8 1.8)
 							)
 						)
 					)
-					(number "A5"
+					(number "3"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -406,16 +1001,16 @@
 					)
 				)
 				(pin passive line
-					(at 17.78 0 180)
-					(length 5.08)
-					(name "CC2"
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "NC"
 						(effects
 							(font
 								(size 1.8 1.8)
 							)
 						)
 					)
-					(number "B5"
+					(number "1"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -424,16 +1019,16 @@
 					)
 				)
 				(pin passive line
-					(at 17.78 -5.08 180)
-					(length 5.08)
-					(name "GND"
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name "NO"
 						(effects
 							(font
 								(size 1.8 1.8)
 							)
 						)
 					)
-					(number "A12"
+					(number "4"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -442,35 +1037,16 @@
 					)
 				)
 				(pin passive line
-					(at 17.78 -5.08 180)
-					(length 5.08)
-					(hide yes)
-					(name "GND"
+					(at 7.62 -7.62 180)
+					(length 2.54)
+					(name "NC"
 						(effects
 							(font
 								(size 1.8 1.8)
 							)
 						)
 					)
-					(number "B12"
-						(effects
-							(font
-								(size 1.5 1.5)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 17.78 -7.62 180)
-					(length 5.08)
-					(name "SHIELD"
-						(effects
-							(font
-								(size 1.8 1.8)
-							)
-						)
-					)
-					(number "S1"
+					(number "6"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -1315,338 +1891,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.5 1.5)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "placard_std:G5LE-1"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "K"
-				(at 11.43 3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "G5LE-1"
-				(at 11.43 1.27 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "placard:Relay_SPDT_CIT_J107"
-				(at 11.43 -1.27 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "http://www.omron.com/ecb/products/pdf/en-g5le.pdf"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Omron G5LE relay, Miniature Single Pole, SPDT, 10A"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "Miniature Single Pole Relay"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Relay*SPDT*Omron*G5LE?1*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "G5LE-1_0_0"
-				(polyline
-					(pts
-						(xy 7.62 5.08) (xy 7.62 2.54) (xy 6.985 3.175) (xy 7.62 3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "G5LE-1_0_1"
-				(rectangle
-					(start -10.16 5.08)
-					(end 10.16 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -8.255 1.905)
-					(end -1.905 -1.905)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -7.62 -1.905) (xy -2.54 1.905)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy -5.08 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 -5.08) (xy -5.08 -1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 0) (xy -1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.635 0) (xy 0 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.635 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.905 0) (xy 2.54 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 5.08) (xy 2.54 2.54) (xy 3.175 3.175) (xy 2.54 3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.175 0) (xy 3.81 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 -2.54) (xy 3.175 3.81)
-					)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 -2.54) (xy 5.08 -5.08)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "G5LE-1_1_1"
-				(pin passive line
-					(at -5.08 7.62 270)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.8 1.8)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.5 1.5)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 90)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.8 1.8)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.5 1.5)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 7.62 270)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.8 1.8)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.5 1.5)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -7.62 90)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.8 1.8)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.5 1.5)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 7.62 270)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.8 1.8)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.5 1.5)
@@ -2723,156 +2967,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "placard_std:SW_Push"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "SW"
-				(at 1.27 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "SW_Push"
-				(at 0 -1.524 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Push button switch, generic, two pins"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "switch normally-open pushbutton push-button"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "SW_Push_0_1"
-				(circle
-					(center -2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.27) (xy 0 3.048)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 1.27) (xy -2.54 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.8 1.8)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.5 1.5)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.8 1.8)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.5 1.5)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "placard_std:SW_SPST"
 			(pin_names
 				(offset 0)
@@ -3128,28 +3222,6 @@
 		)
 		(uuid "17dd699c-0207-5c7f-bf53-67145f949aad")
 	)
-	(text "19 PLDs draw up to about 2.5 A (130 mA each at"
-		(exclude_from_sim no)
-		(at 25 126 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "189486a9-a91e-5d64-b748-73fb64a48029")
-	)
-	(text "-7, worst case): use a 3 A supply; the polyfuse"
-		(exclude_from_sim no)
-		(at 25 130 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "283dad51-91f3-5c9f-9509-74fe5275da04")
-	)
 	(text "cartridge: STALL_IN (the Branch PLD's STALL) goes out to it."
 		(exclude_from_sim no)
 		(at 130 204 0)
@@ -3160,17 +3232,6 @@
 			(justify left bottom)
 		)
 		(uuid "2872bf25-1773-54f7-a906-612084474e22")
-	)
-	(text "5.1k on CC1 and CC2: a USB-C source gives 5 V."
-		(exclude_from_sim no)
-		(at 25 122 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "38b9eaed-43a8-57c2-9a37-afd5d5a3087f")
 	)
 	(text "AGND (audio) meets GND"
 		(exclude_from_sim no)
@@ -3183,7 +3244,7 @@
 		)
 		(uuid "38c8f619-e1bf-5808-81d8-74fe124e1288")
 	)
-	(text "USB-C 5 V in, 3.3 V for the SD card, 25.175 MHz oscillator (CLK), cartridge STALL and RUN"
+	(text "12 V DC in, 5 V regulator, 3.3 V for the SD card, 25.175 MHz oscillator (CLK), cartridge STALL and RUN"
 		(exclude_from_sim no)
 		(at 15 30 0)
 		(effects
@@ -3227,18 +3288,7 @@
 		)
 		(uuid "5745e910-5bec-50ce-b30d-fcf68138a7bd")
 	)
-	(text "one throw.  SW2 reset: holding it pulls in K1,"
-		(exclude_from_sim no)
-		(at 25 138 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "57eea07b-5a7a-537d-8f6c-a5849ddd6b68")
-	)
-	(text "TP1, TP2 GND (black Keystone 5011), TP3 +5V after K1"
+	(text "TP1, TP2 GND (black Keystone 5011), TP3 +5V"
 		(exclude_from_sim no)
 		(at 296 216 0)
 		(effects
@@ -3272,17 +3322,6 @@
 		)
 		(uuid "9b36388a-90e8-5d55-b43b-d653d0e37bee")
 	)
-	(text "+5V via R64.  C41 rides out the release bounce."
-		(exclude_from_sim no)
-		(at 25 146 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "b5c6545d-fcc3-5ac6-b0d2-a019f7bc53f7")
-	)
 	(text "Without one, fit JP1 and JP2 for bring-up"
 		(exclude_from_sim no)
 		(at 130 208 0)
@@ -3305,18 +3344,7 @@
 		)
 		(uuid "c2590e37-8b86-53a4-a282-5efe158c2a7c")
 	)
-	(text "whose NC contact opens the 5 V line; NO drains"
-		(exclude_from_sim no)
-		(at 25 142 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "ca100c19-0a8c-5bcf-be72-b82738be055f")
-	)
-	(text "after K1: dark while reset is held."
+	(text "it goes dark while reset is held."
 		(exclude_from_sim no)
 		(at 322.834 125.158 0)
 		(effects
@@ -3360,17 +3388,6 @@
 		)
 		(uuid "eb060760-7a1c-507e-8bd2-afe0b031a791")
 	)
-	(text "trips on a short.  SW1 power: toggle, common +"
-		(exclude_from_sim no)
-		(at 25 134 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "f85be69a-8de1-5b4c-a077-46fb0cdfd56f")
-	)
 	(text "(BRINGUP.md); take them out with a cartridge."
 		(exclude_from_sim no)
 		(at 130 212 0)
@@ -3389,40 +3406,16 @@
 		(uuid "0a23184c-cd62-4932-a312-f42b56a3feef")
 	)
 	(junction
-		(at 71.12 96.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "20ed0cc1-1289-5e64-8f2f-c108450ca7ce")
-	)
-	(junction
 		(at 102.87 187.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3f7e189d-315b-5ea1-b225-19c3170a02cc")
 	)
 	(junction
-		(at 162.56 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4ee8a6e2-d39b-46e3-afb9-9832df18d901")
-	)
-	(junction
-		(at 104.14 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "57a11744-f7a7-5a3a-9dd9-90ac1d34b445")
-	)
-	(junction
 		(at 307.34 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5af49af5-4b5a-4aad-a992-6927f129d27f")
-	)
-	(junction
-		(at 241.3 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5b53907f-858d-56cd-8674-a4f1618ed14c")
 	)
 	(junction
 		(at 297.18 81.28)
@@ -3449,28 +3442,10 @@
 		(uuid "ba2f3018-dc60-4799-bbb4-9bc24f2cc90e")
 	)
 	(junction
-		(at 186.69 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c14c45eb-426e-47b4-821e-72c9255514fb")
-	)
-	(junction
-		(at 143.51 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d980f48c-8b8d-4bef-98ef-b1790fdc5a33")
-	)
-	(junction
 		(at 152.4 170.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e7f5d7d5-3d6a-5e40-8329-0c221a670fd5")
-	)
-	(junction
-		(at 238.76 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "eaa47192-8e97-4430-bacb-b4978e8c70ad")
 	)
 	(wire
 		(pts
@@ -3554,46 +3529,6 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 64.77) (xy 186.69 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21ad2f8a-176c-5109-b17b-b75a249c3703")
-	)
-	(wire
-		(pts
-			(xy 254 81.28) (xy 241.3 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "228775a7-b10b-46ad-abfa-7c753a455b87")
-	)
-	(wire
-		(pts
-			(xy 238.76 81.28) (xy 241.3 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2412c1d9-e0ed-4d72-a461-c2b2c632c8ac")
-	)
-	(wire
-		(pts
-			(xy 166.37 88.9) (xy 143.51 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a272d3e-23bf-4b0b-877b-e630a8cce723")
-	)
-	(wire
-		(pts
 			(xy 289.56 81.28) (xy 297.18 81.28)
 		)
 		(stroke
@@ -3614,46 +3549,6 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 86.36) (xy 88.9 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "389612fe-d126-57b2-b96e-a821e1f05ff5")
-	)
-	(wire
-		(pts
-			(xy 153.67 93.98) (xy 153.67 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b400786-a87f-5d6c-889a-3f46ce5565ad")
-	)
-	(wire
-		(pts
-			(xy 104.14 88.9) (xy 104.14 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ccbb410-9a9d-5931-b500-fa64d399d993")
-	)
-	(wire
-		(pts
-			(xy 181.61 81.28) (xy 186.69 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "401b4d66-6502-4038-8bd1-3299eb115704")
-	)
-	(wire
-		(pts
 			(xy 144.78 170.18) (xy 152.4 170.18)
 		)
 		(stroke
@@ -3661,36 +3556,6 @@
 			(type default)
 		)
 		(uuid "431f3578-2953-5432-bf44-d6b7456e4470")
-	)
-	(wire
-		(pts
-			(xy 73.66 88.9) (xy 73.66 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c8c7713-5d67-5f00-8cd5-c096600e4d64")
-	)
-	(wire
-		(pts
-			(xy 186.69 64.77) (xy 186.69 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4f1e6143-721b-5e13-8bbf-5b72657b4799")
-	)
-	(wire
-		(pts
-			(xy 162.56 81.28) (xy 162.56 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53da10f6-4d3a-533e-8f78-adb8500a5432")
 	)
 	(wire
 		(pts
@@ -3704,26 +3569,6 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 81.28) (xy 162.56 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "576197bb-bc96-4686-81e8-940693f7574b")
-	)
-	(wire
-		(pts
-			(xy 143.51 88.9) (xy 143.51 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5c47e7d8-b19f-4412-b795-8571aa41cbf7")
-	)
-	(wire
-		(pts
 			(xy 111.76 187.96) (xy 116.84 187.96)
 		)
 		(stroke
@@ -3734,16 +3579,6 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 96.52) (xy 71.12 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6600e094-4f06-5263-bff2-3ef521273a71")
-	)
-	(wire
-		(pts
 			(xy 152.4 156.21) (xy 152.4 153.67)
 		)
 		(stroke
@@ -3751,26 +3586,6 @@
 			(type default)
 		)
 		(uuid "6b2c2727-65ab-584f-b127-e381247014d2")
-	)
-	(wire
-		(pts
-			(xy 241.3 88.9) (xy 241.3 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "713b8924-b784-5d27-a308-cdb1d9d44683")
-	)
-	(wire
-		(pts
-			(xy 129.54 81.28) (xy 143.51 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7422c5e2-0066-44af-8c27-e8bc796b17d6")
 	)
 	(wire
 		(pts
@@ -3814,16 +3629,6 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 107.95) (xy 73.66 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "80ae835e-ca9b-5802-9623-140786e4dc47")
-	)
-	(wire
-		(pts
 			(xy 304.8 190.5) (xy 304.8 195.58)
 		)
 		(stroke
@@ -3844,16 +3649,6 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 81.28) (xy 238.76 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9456ca7a-1ab2-4151-80a7-8d5af5542999")
-	)
-	(wire
-		(pts
 			(xy 246.38 170.18) (xy 236.22 170.18)
 		)
 		(stroke
@@ -3861,16 +3656,6 @@
 			(type default)
 		)
 		(uuid "9463ff75-4cf4-582d-81ff-6ab5f678c625")
-	)
-	(wire
-		(pts
-			(xy 166.37 93.98) (xy 163.83 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99a08919-4e5a-5173-be9e-df67a1f22e29")
 	)
 	(wire
 		(pts
@@ -3901,36 +3686,6 @@
 			(type default)
 		)
 		(uuid "ac17ecf7-74c2-5dc0-9163-aff13ce8aab6")
-	)
-	(wire
-		(pts
-			(xy 156.21 93.98) (xy 153.67 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "acc85a82-3ad4-5984-825a-225f6c7a2a08")
-	)
-	(wire
-		(pts
-			(xy 143.51 81.28) (xy 147.32 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b112a60c-f429-4304-8fbd-267f050bf649")
-	)
-	(wire
-		(pts
-			(xy 95.25 81.28) (xy 104.14 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b276fe53-a69e-5dfb-a092-0a92583b83f7")
 	)
 	(wire
 		(pts
@@ -3974,16 +3729,6 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 107.95) (xy 88.9 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "befc3cfe-d32b-52bb-86c4-5efcf49bcfbe")
-	)
-	(wire
-		(pts
 			(xy 236.22 170.18) (xy 226.06 170.18)
 		)
 		(stroke
@@ -4004,36 +3749,6 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 86.36) (xy 88.9 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb29c822-9210-5fc1-afd2-0f15a67f9c26")
-	)
-	(wire
-		(pts
-			(xy 104.14 81.28) (xy 119.38 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc6b6a7d-53b2-5594-940d-d219a9d918d0")
-	)
-	(wire
-		(pts
-			(xy 68.58 93.98) (xy 71.12 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cda5352e-5e7f-53fb-a446-06077c3d9116")
-	)
-	(wire
-		(pts
 			(xy 322.58 190.5) (xy 322.58 195.58)
 		)
 		(stroke
@@ -4041,46 +3756,6 @@
 			(type default)
 		)
 		(uuid "d265e5ff-7dc0-5caa-86e9-52611291a2c6")
-	)
-	(wire
-		(pts
-			(xy 68.58 88.9) (xy 73.66 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d69a135e-db5d-5b87-92af-5c1c90f487f8")
-	)
-	(wire
-		(pts
-			(xy 71.12 93.98) (xy 71.12 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da8a2ae2-8f39-5851-95a0-e875f3098a37")
-	)
-	(wire
-		(pts
-			(xy 162.56 64.77) (xy 167.64 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e07c259c-caae-5135-a559-622d3ce10ee7")
-	)
-	(wire
-		(pts
-			(xy 186.69 81.28) (xy 186.69 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0b20b1a-7ca0-437d-aa39-5afd297ccd69")
 	)
 	(wire
 		(pts
@@ -4094,16 +3769,6 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 91.44) (xy 186.69 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e39fa7ff-4963-5b04-b18d-b391376eaaf5")
-	)
-	(wire
-		(pts
 			(xy 106.68 187.96) (xy 102.87 187.96)
 		)
 		(stroke
@@ -4114,26 +3779,6 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 81.28) (xy 166.37 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ea986a2e-e9f6-4f41-ad15-ce26f53fa614")
-	)
-	(wire
-		(pts
-			(xy 68.58 96.52) (xy 71.12 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb5b3038-c5d6-59ba-b4f8-3767e237f7e1")
-	)
-	(wire
-		(pts
 			(xy 76.2 170.18) (xy 102.87 170.18)
 		)
 		(stroke
@@ -4141,36 +3786,6 @@
 			(type default)
 		)
 		(uuid "ec41f5a2-473e-5caa-bc0c-9280fd975ee8")
-	)
-	(wire
-		(pts
-			(xy 223.52 78.74) (xy 223.52 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8f824d5-7d00-4bd0-bf21-7fbe2d1322f8")
-	)
-	(wire
-		(pts
-			(xy 68.58 81.28) (xy 87.63 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fcb9091e-d6c3-5d85-ada9-438654fd2d76")
-	)
-	(label "VON"
-		(at 137.16 81.28 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "3d6ba9ed-0d93-5954-a8ff-08544514ff5f")
 	)
 	(global_label "STALL_OUT"
 		(shape passive)
@@ -4279,94 +3894,6 @@
 				)
 				(justify left)
 				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:SW_SPST")
-		(at 124.46 81.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "00b4c9c9-cba7-574a-b5c3-86b4bae4d70c")
-		(property "Reference" "SW1"
-			(at 119.8 76.68 0)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "ANT11TFHQE"
-			(at 118.5 83.88 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:SW_Toggle_CIT_ANT11TFHQE"
-			(at 124.46 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 124.46 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing"
-			(at 124.46 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "CIT Relay and Switch"
-			(at 124.46 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "ANT11TFHQE"
-			(at 124.46 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d00bee56-0bd8-5dbf-bdd7-e1af53b85c8f")
-		)
-		(pin "2"
-			(uuid "24e8c8c1-9c95-584a-aede-6d1080401214")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "SW1")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -4494,191 +4021,6 @@
 			(project "placard"
 				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
 					(reference "#FLG0220")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:G5LE-1")
-		(at 173.99 86.36 90)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "1710de23-9bb4-5550-b69c-5af8fa8603c0")
-		(property "Reference" "K1"
-			(at 176.53 75.946 90)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "G5LE-1 DC5"
-			(at 194.31 97.536 90)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:Relay_SPDT_CIT_J107"
-			(at 173.99 86.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.omron.com/ecb/products/pdf/en-g5le.pdf"
-			(at 173.99 86.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 173.99 86.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Omron Electronic Components"
-			(at 173.99 86.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "G5LE-1 DC5"
-			(at 173.99 86.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "cf0b2c31-9f23-5f9c-bd8a-1960dfa4e33e")
-		)
-		(pin "2"
-			(uuid "12f80b59-3f91-5599-a877-a7801f3f7fd0")
-		)
-		(pin "3"
-			(uuid "9f1bf925-7bf9-5d1c-9c20-c32f328d6b0a")
-		)
-		(pin "4"
-			(uuid "a2cba47a-de45-5f22-82c9-5227aba52283")
-		)
-		(pin "5"
-			(uuid "5bee6874-14a9-5e35-86f5-6b5008b95fc2")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "K1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:R_US")
-		(at 160.02 93.98 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "231782f5-dbbe-53f1-a55a-1a92bad086aa")
-		(property "Reference" "R64"
-			(at 165.87 99.48 90)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify right top)
-			)
-		)
-		(property "Value" "22"
-			(at 161.798 90.424 90)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify right bottom)
-			)
-		)
-		(property "Footprint" "placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value"
-			(at 160.02 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 160.02 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 160.02 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 160.02 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "MFR-25FBF52-22R"
-			(at 160.02 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "00859ba4-1b91-5e89-ae06-d60988259df1")
-		)
-		(pin "2"
-			(uuid "ec7fdaef-acf1-563f-a257-58375adba28e")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "R64")
 					(unit 1)
 				)
 			)
@@ -4962,93 +4304,6 @@
 			(project "placard"
 				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
 					(reference "X1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:C_Polarized")
-		(at 241.3 85.09 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4977b62f-60ca-532f-b3f4-b925a2e7b580")
-		(property "Reference" "C41"
-			(at 243.78 84.58 0)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "220u"
-			(at 243.78 87.68 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:CP_Radial_D6.3mm_P2.50mm"
-			(at 241.3 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 241.3 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 241.3 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Rubycon"
-			(at 241.3 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "25YXJ220M6.3X11"
-			(at 241.3 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a440338d-3134-5662-b99e-db4620bd40dd")
-		)
-		(pin "2"
-			(uuid "4303b84f-331e-512d-b1f2-5bcd3c36d534")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "C41")
 					(unit 1)
 				)
 			)
@@ -5768,223 +5023,6 @@
 		)
 	)
 	(symbol
-		(lib_id "placard_std:GND")
-		(at 71.12 101.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "773dbd98-9f1b-560f-ba96-d6e6c4a7a186")
-		(property "Reference" "#PWR0201"
-			(at 71.12 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 71.12 107.95 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "aef50b36-9799-52dc-a5ae-956f1c95735a")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:GND")
-		(at 104.14 91.44 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "79035acc-b0a0-594d-884d-a272921c071b")
-		(property "Reference" "#PWR0202"
-			(at 104.14 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 104.14 97.79 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "025bc791-6238-518b-b382-d0bc1e9703d2")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0202")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:SW_Push")
-		(at 152.4 81.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7d94b744-4b54-5da7-943d-cf5177d6098b")
-		(property "Reference" "SW2"
-			(at 147.066 77.216 0)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "PTS645VL58-2 LFS"
-			(at 151.13 72.898 90)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS"
-			(at 152.4 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 152.4 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "C&K"
-			(at 152.4 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "PTS645VL58-2 LFS"
-			(at 152.4 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "18c008b3-9280-56a9-a77b-ffcd4b7ca7d0")
-		)
-		(pin "2"
-			(uuid "292a5da3-00f5-591f-a4c3-54a1d9ab4480")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "placard_std:TestPoint")
 		(at 358.14 177.8 0)
 		(unit 1)
@@ -6595,71 +5633,6 @@
 	)
 	(symbol
 		(lib_id "placard_std:GND")
-		(at 73.66 110.49 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "8238d3c6-f928-5ec2-badb-1bb6e7571770")
-		(property "Reference" "#PWR0207"
-			(at 73.66 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 73.66 116.84 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 73.66 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 73.66 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 73.66 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "97158817-855e-500f-89c6-c6e8962f341f")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0207")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:GND")
 		(at 254 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6718,93 +5691,6 @@
 			(project "placard"
 				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
 					(reference "#PWR0210")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:D_Zener")
-		(at 104.14 85.09 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "91417dab-2dc7-5705-9d24-218da3f9795b")
-		(property "Reference" "D7"
-			(at 106.2 84.58 90)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "SA5.0A"
-			(at 106.2 87.68 90)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:D_DO-15_P10.16mm_Horizontal"
-			(at 104.14 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 104.14 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Littelfuse"
-			(at 104.14 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SA5.0A"
-			(at 104.14 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6238dc60-511d-5eee-a511-471cbf23cb7f")
-		)
-		(pin "2"
-			(uuid "3275dac2-efa7-5e9f-97a4-8948d95e7961")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "D7")
 					(unit 1)
 				)
 			)
@@ -6895,136 +5781,6 @@
 			(project "placard"
 				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
 					(reference "U40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:+5V")
-		(at 186.69 91.44 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "96f32a12-aea7-53b8-9f04-6183e982b181")
-		(property "Reference" "#PWR0204"
-			(at 186.69 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 195.04 91.44 90)
-			(effects
-				(font
-					(size 2 2)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 186.69 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 186.69 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 186.69 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2fa1372b-05bb-5beb-b40b-02f585f5e500")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0204")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:GND")
-		(at 186.69 83.82 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "98b6a7aa-bafa-5c08-af5b-88b9f52744aa")
-		(property "Reference" "#PWR0203"
-			(at 186.69 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 186.69 90.17 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 186.69 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 186.69 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 186.69 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "28ab23c9-337e-5e60-9a85-36923e10fcf2")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0203")
 					(unit 1)
 				)
 			)
@@ -7155,136 +5911,6 @@
 			(project "placard"
 				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
 					(reference "#PWR0209")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:GND")
-		(at 241.3 91.44 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a487130e-e9b6-58eb-af29-dd388f9c4ded")
-		(property "Reference" "#PWR0206"
-			(at 241.3 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 241.3 97.79 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 241.3 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 241.3 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 241.3 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8bb4ee6f-3bfa-5ed5-82cb-dcff49994aed")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0206")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:GND")
-		(at 88.9 110.49 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a67c7011-c619-5c89-a01e-b2c40e8aca9e")
-		(property "Reference" "#PWR0208"
-			(at 88.9 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 88.9 116.84 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 88.9 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "73688d6c-3ac3-53e9-9e21-4a3e1af81361")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0208")
 					(unit 1)
 				)
 			)
@@ -7484,108 +6110,6 @@
 			(project "placard"
 				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
 					(reference "#PWR0217")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_parts:USB_C_Power")
-		(at 50.8 88.9 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c84875c7-c66d-51ae-9170-05fd7aa67ef3")
-		(property "Reference" "J13"
-			(at 36 75 0)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "USB4125-GF-A"
-			(at 36 104 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:USB_C_Receptacle_GCT_USB4125_6P_HandSolder"
-			(at 50.8 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 50.8 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 50.8 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "GCT"
-			(at 50.8 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "USB4125-GF-A-0190"
-			(at 50.8 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "A9"
-			(uuid "5d129f9a-f7d2-5b24-89f6-8f05671d4d3a")
-		)
-		(pin "B9"
-			(uuid "7ebed166-401b-504d-8099-b30bf32c0e15")
-		)
-		(pin "A5"
-			(uuid "18e5313c-4783-5959-bb4f-067e3e711edf")
-		)
-		(pin "B5"
-			(uuid "73e6d9a6-85a6-534c-a460-f707f1e8e003")
-		)
-		(pin "A12"
-			(uuid "9d821f7d-c96f-5fc4-8e4b-222202a151dc")
-		)
-		(pin "B12"
-			(uuid "99103564-7890-527f-9b14-7f72cf14cd5c")
-		)
-		(pin "S1"
-			(uuid "f49ecde6-0cb4-5c51-9c07-a6194cb6c688")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "J13")
 					(unit 1)
 				)
 			)
@@ -7937,157 +6461,6 @@
 		)
 	)
 	(symbol
-		(lib_id "placard_std:R_US")
-		(at 88.9 104.14 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d8e1f3ff-e4f4-5e3d-a7f2-62ae62a28d62")
-		(property "Reference" "R1"
-			(at 90.9 103.6 0)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "5.1k"
-			(at 90.9 106.7 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value"
-			(at 88.9 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 88.9 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 88.9 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "MFR-25FBF52-5K1"
-			(at 88.9 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5d607447-3578-5116-ab78-3d09565e624e")
-		)
-		(pin "2"
-			(uuid "69e3bf1c-bdd7-5787-a74f-ac64fe3684b3")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:+5V")
-		(at 238.76 81.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d9086e1e-01ea-5173-8b50-2147dd0f34d0")
-		(property "Reference" "#PWR0212"
-			(at 238.76 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 238.76 74.93 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 238.76 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 238.76 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "21c58e3c-5215-5214-abfb-a82cc649ac10")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0212")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "placard_std:PWR_FLAG")
 		(at 198.12 243.84 0)
 		(unit 1)
@@ -8210,267 +6583,6 @@
 			(project "placard"
 				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
 					(reference "#PWR0228")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:D_Schottky")
-		(at 171.45 64.77 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dbed8c05-8a67-5614-868c-b53c9e28ae46")
-		(property "Reference" "D8"
-			(at 164.45 61.57 0)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "1N5817"
-			(at 172.45 61.57 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:D_DO-41_SOD81_P7.62mm_Horizontal_Pad1.6"
-			(at 171.45 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 171.45 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 171.45 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Micro Commercial Co"
-			(at 171.45 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1N5817-TP"
-			(at 171.45 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "864cf0ce-9184-55c2-87f9-eaee112bf072")
-		)
-		(pin "2"
-			(uuid "3c29d5d5-f71a-50f4-8bf8-93b3dafc409b")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "D8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:R_US")
-		(at 73.66 104.14 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "de3e3a59-f073-5e38-8238-6c49938bde92")
-		(property "Reference" "R2"
-			(at 75.66 103.6 0)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "5.1k"
-			(at 75.66 106.7 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify left top)
-			)
-		)
-		(property "Footprint" "placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value"
-			(at 73.66 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 73.66 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 73.66 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 73.66 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "MFR-25FBF52-5K1"
-			(at 73.66 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "c4fa1fba-7f4e-5930-91d2-164a99dc8fdd")
-		)
-		(pin "2"
-			(uuid "492292a0-e48d-5875-bcd8-4c396ff9dd77")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:Polyfuse")
-		(at 91.44 81.28 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e75723f0-8a3b-5047-a604-32eca0002479")
-		(property "Reference" "F1"
-			(at 86.4 79.28 90)
-			(effects
-				(font
-					(size 2.54 2.54)
-					(bold yes)
-				)
-				(justify right top)
-			)
-		)
-		(property "Value" "3 A hold"
-			(at 86.4 83.28 90)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(justify right bottom)
-			)
-		)
-		(property "Footprint" "placard:Fuse_Bourns_MF-RG300"
-			(at 91.44 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 91.44 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 91.44 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Bourns"
-			(at 91.44 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "MF-RG300-0"
-			(at 91.44 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5d9d2c41-290c-5478-88e1-ec413b011e16")
-		)
-		(pin "2"
-			(uuid "b611a858-deab-5d04-86d8-406392c0ed6e")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "F1")
 					(unit 1)
 				)
 			)
@@ -8606,72 +6718,6 @@
 		)
 	)
 	(symbol
-		(lib_id "placard_std:GND")
-		(at 153.67 96.52 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "ec93cbcd-05a4-5893-b86e-51b233cac6ea")
-		(property "Reference" "#PWR0205"
-			(at 153.67 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 153.67 102.87 0)
-			(effects
-				(font
-					(size 2 2)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 153.67 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 153.67 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 153.67 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "74d9e0eb-635f-5a88-b4dd-285f36a6d44c")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#PWR0205")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "placard_std:TestPoint")
 		(at 322.58 190.5 0)
 		(unit 1)
@@ -8751,70 +6797,6 @@
 			(project "placard"
 				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
 					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "placard_std:PWR_FLAG")
-		(at 223.52 78.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f183a259-5c54-58a3-a0d6-8e5da53c66ce")
-		(property "Reference" "#FLG0211"
-			(at 223.52 76.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 223.52 74.74 0)
-			(effects
-				(font
-					(size 1.5 1.5)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 223.52 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 223.52 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 223.52 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f170c5c2-1310-5cb3-9492-8147359c9c0f")
-		)
-		(instances
-			(project "placard"
-				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
-					(reference "#FLG0211")
 					(unit 1)
 				)
 			)
@@ -9062,6 +7044,3280 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "placard_parts:Barrel_Jack_Power")
+		(at 30.48 83.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c84875c7-c66d-51ae-9170-05fd7aa67ef3")
+		(property "Reference" "J13"
+			(at 17.78 75.42 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "PJ-102AH"
+			(at 17.78 92.72 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:BarrelJack_CUI_PJ-102AH_Horizontal"
+			(at 30.48 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 30.48 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "12 V DC in: barrel jack, 2.0 mm center pin (positive), 5.5 mm sleeve, 5 A"
+			(at 30.48 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Same Sky"
+			(at 30.48 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "PJ-102AH"
+			(at 30.48 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "86e5105e-ea97-5a80-900d-f86b38cb095c")
+		)
+		(pin "2"
+			(uuid "aad7d5b2-8e02-5401-bffb-592a0a37ce9e")
+		)
+		(pin "3"
+			(uuid "6a7a267a-2276-5bbb-b7f9-0a25f96e00a4")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 86.36) (xy 48.26 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4df925b2-084c-5d93-a34b-aeb66dcfe7d9")
+	)
+	(wire
+		(pts
+			(xy 48.26 86.36) (xy 48.26 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91eabcea-2bb7-5233-b2f9-444d54af8788")
+	)
+	(wire
+		(pts
+			(xy 48.26 88.9) (xy 48.26 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6475e567-b1ca-5c5b-9221-1706fa9aee89")
+	)
+	(wire
+		(pts
+			(xy 45.72 88.9) (xy 48.26 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13dea101-16b9-57f1-a857-40efb724d5aa")
+	)
+	(junction
+		(at 48.26 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "976b3c2a-c6ec-5ab9-baaa-2edcd5d60b68")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 48.26 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1dbb6420-f489-55ab-abbe-974091de6692")
+		(property "Reference" "#PWR0201"
+			(at 48.26 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 48.26 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 48.26 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 48.26 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d22a934e-da6a-509d-8571-935195a99e8f")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 81.28) (xy 52.07 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6bbd51f-d0d4-5be7-aff1-c1fe5cc17b3c")
+	)
+	(symbol
+		(lib_id "placard_std:Polyfuse")
+		(at 55.88 81.28 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e75723f0-8a3b-5047-a604-32eca0002479")
+		(property "Reference" "F1"
+			(at 50.84 79.28 90)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify right top)
+			)
+		)
+		(property "Value" "3 A hold"
+			(at 50.84 83.28 90)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "placard:Fuse_Bourns_MF-RG300"
+			(at 55.88 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 55.88 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 55.88 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 55.88 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MF-RG300-0"
+			(at 55.88 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "80299cef-1f18-5d0b-b9f2-03a038dbe29f")
+		)
+		(pin "2"
+			(uuid "58acbca9-76fa-5722-89a4-29b7e47ccff2")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 59.69 81.28) (xy 64.77 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffd24085-4fa1-5fa6-9094-8e18995cab79")
+	)
+	(symbol
+		(lib_id "placard_std:D_Schottky")
+		(at 68.58 81.28 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dbed8c05-8a67-5614-868c-b53c9e28ae46")
+		(property "Reference" "D8"
+			(at 61.58 78.08 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify right top)
+			)
+		)
+		(property "Value" "SB540"
+			(at 69.58 77.88 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "placard:D_DO-201AD_P15.24mm_Horizontal"
+			(at 68.58 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 68.58 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 68.58 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 68.58 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SB540-E3/54"
+			(at 68.58 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bd659afd-1a85-5d3c-a549-9f0c85c55f84")
+		)
+		(pin "2"
+			(uuid "a91c2158-584e-5319-a3a7-ab4636ecf9e7")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "D8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 72.39 81.28) (xy 78.74 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7d23b25-212d-5fc1-b71d-6517b05bd8d1")
+	)
+	(wire
+		(pts
+			(xy 78.74 81.28) (xy 88.9 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9db457e8-4f7b-53db-b66e-f01690373145")
+	)
+	(junction
+		(at 78.74 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6b124838-b81f-5d6d-a973-90a64fab387a")
+	)
+	(symbol
+		(lib_id "placard_std:D_Zener")
+		(at 78.74 85.09 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "91417dab-2dc7-5705-9d24-218da3f9795b")
+		(property "Reference" "D7"
+			(at 80.8 84.58 90)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "SA15A"
+			(at 80.8 87.68 90)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:D_DO-15_P10.16mm_Horizontal"
+			(at 78.74 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 78.74 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 78.74 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 78.74 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SA15A"
+			(at 78.74 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d528c515-1500-59ca-8e23-d0ba19c7d6f5")
+		)
+		(pin "2"
+			(uuid "4131914b-aade-5d30-909d-76fa71a90233")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 78.74 88.9) (xy 78.74 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a4ef8c5-9c5e-54b4-81e6-7132aaeda332")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 78.74 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dfb8d84f-1c8a-5a99-907a-0b9bc791cd54")
+		(property "Reference" "#PWR0202"
+			(at 78.74 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 78.74 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 78.74 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78.74 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 78.74 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c63938ac-e952-531c-8fff-76a1cce8442b")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0202")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_std:SW_SPST")
+		(at 93.98 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "00b4c9c9-cba7-574a-b5c3-86b4bae4d70c")
+		(property "Reference" "SW1"
+			(at 89.32 76.68 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "ANT11TFHQE"
+			(at 86.68 83.88 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:SW_Toggle_CIT_ANT11TFHQE"
+			(at 93.98 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 93.98 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing"
+			(at 93.98 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "CIT Relay and Switch"
+			(at 93.98 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "ANT11TFHQE"
+			(at 93.98 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0bf2aca8-1186-522f-b9cb-3ec3830a621d")
+		)
+		(pin "2"
+			(uuid "c120ac9c-bbec-5614-8c1c-59f11280d3a8")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 99.06 81.28) (xy 109.22 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f4dfcce-2245-5f16-b76a-03211f773925")
+	)
+	(wire
+		(pts
+			(xy 109.22 81.28) (xy 115.57 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32492cff-6421-56b9-aabc-fc44a1adc583")
+	)
+	(wire
+		(pts
+			(xy 115.57 81.28) (xy 121.92 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4b64f10-2214-5b14-9fa0-47f5cce50f99")
+	)
+	(wire
+		(pts
+			(xy 121.92 81.28) (xy 134.62 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c08b6fd7-c9fd-53e0-8a45-d86d02dab3eb")
+	)
+	(wire
+		(pts
+			(xy 134.62 81.28) (xy 149.86 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b3906b6-19fb-56bd-9ba3-7d53ee77e780")
+	)
+	(label "VON"
+		(at 100.33 81.28 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "ace9b9cb-f6e4-508d-8d65-ca2514821ea3")
+	)
+	(junction
+		(at 109.22 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "65c001ef-6744-5fb0-92bf-970bcb43d80f")
+	)
+	(junction
+		(at 115.57 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4243177b-7ea1-504a-94e5-4d1fc741c1d5")
+	)
+	(junction
+		(at 121.92 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7a2eba47-50f1-59ed-82e6-7219efff4bba")
+	)
+	(junction
+		(at 134.62 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c80a6173-adbd-5193-ab26-db1b1c93a8c5")
+	)
+	(symbol
+		(lib_id "placard_std:C_Polarized")
+		(at 109.22 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4977b62f-60ca-532f-b3f4-b925a2e7b580")
+		(property "Reference" "C41"
+			(at 111.7 84.58 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "470u"
+			(at 111.7 87.68 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:CP_Radial_D10.0mm_P5.00mm"
+			(at 109.22 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 109.22 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 109.22 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "EEU-FR1E471"
+			(at 109.22 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "004cc101-ebd3-57cd-8bef-9b433def61cb")
+		)
+		(pin "2"
+			(uuid "1d5e5edf-6202-5328-8571-498581dd9b03")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "C41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 109.22 88.9) (xy 109.22 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f47b74bb-882a-55df-a66a-129180c1def6")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 109.22 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "36d2f7ac-c8a7-591b-8dbe-24188ada43fe")
+		(property "Reference" "#PWR0203"
+			(at 109.22 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 109.22 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b8c8eb4d-b390-5173-8d6a-8ee84dc6370e")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 115.57 78.74) (xy 115.57 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2f2a03b-d7be-5912-abc3-4348c4de1c7c")
+	)
+	(symbol
+		(lib_id "placard_std:PWR_FLAG")
+		(at 115.57 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "81c199b2-b781-5862-8dac-22c2e5b6b1bd")
+		(property "Reference" "#FLG0211"
+			(at 115.57 76.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 115.57 74.74 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 115.57 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 115.57 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 115.57 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "92726de8-f320-5c04-afe1-0d2e7de7c7a8")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#FLG0211")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_std:C_Polarized")
+		(at 121.92 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d2efce33-47b0-5d55-88d3-937ad6f941e2")
+		(property "Reference" "C48"
+			(at 124.4 84.58 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "470u"
+			(at 124.4 87.68 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:CP_Radial_D10.0mm_P5.00mm"
+			(at 121.92 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 121.92 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 121.92 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "EEU-FR1E471"
+			(at 121.92 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d0af15ea-ed73-54dd-b202-ebc3c5f65ec7")
+		)
+		(pin "2"
+			(uuid "51de0bec-bca8-576d-92da-9043dfa1e2fa")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "C48")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 121.92 88.9) (xy 121.92 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7aaa6b7a-af25-5172-9123-43e8c7d189a6")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 121.92 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b0c64c9b-7187-5fa9-9c5b-65f11b83205a")
+		(property "Reference" "#PWR0204"
+			(at 121.92 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 121.92 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f7207aaf-973f-541c-b16c-dd3254d80363")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0204")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_std:C")
+		(at 134.62 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "abcc5a25-a7ad-5090-9488-8902072f74cf")
+		(property "Reference" "C49"
+			(at 137.1 84.58 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "470n"
+			(at 137.1 87.68 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 134.62 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 134.62 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TDK"
+			(at 134.62 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "FG28X7R1H474KRT06"
+			(at 134.62 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "461a440f-abcd-5040-a28f-0bee385e440c")
+		)
+		(pin "2"
+			(uuid "cabcaf19-2589-5745-9d50-e579918680b6")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "C49")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 134.62 88.9) (xy 134.62 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96615fe6-8260-5616-8c8b-874216a0ba39")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 134.62 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "436747e6-f57e-508a-b5d0-6b81f71fc4e9")
+		(property "Reference" "#PWR0205"
+			(at 134.62 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 134.62 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bf1d69af-9cc9-56a3-93d7-e024758b4d79")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0205")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_parts:LM2678T")
+		(at 165.1 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eaef380b-e86e-553f-883b-8633a55005cb")
+		(property "Reference" "U43"
+			(at 152.4 68.28 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "LM2678T-5.0/NOPB"
+			(at 152.4 69.78 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical"
+			(at 165.1 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 165.1 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "5 V 5 A 260 kHz step-down regulator, 8-40 V in; heat sink Boyd 507302B00000G"
+			(at 165.1 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 165.1 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "LM2678T-5.0/NOPB"
+			(at 165.1 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d296e355-c918-508b-8e30-2dd90b390486")
+		)
+		(pin "2"
+			(uuid "658f98da-c951-5442-9b3a-a89c608870d0")
+		)
+		(pin "3"
+			(uuid "8d8aa6c6-e3bd-5b2c-962d-d64d27652bad")
+		)
+		(pin "4"
+			(uuid "50387159-3987-5c78-b5a0-3829eb205e3f")
+		)
+		(pin "5"
+			(uuid "b725f73a-31ff-5715-ae69-6808bcb56517")
+		)
+		(pin "6"
+			(uuid "62516d97-7608-57bb-8cb1-22da7e6ec184")
+		)
+		(pin "7"
+			(uuid "fd750984-5e90-5d56-999c-fc7194b2005c")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "U43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 165.1 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "495536d1-7e53-5104-b546-cfd878bdbbb0")
+		(property "Reference" "#PWR0206"
+			(at 165.1 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.1 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 165.1 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "74299dcf-1dbd-5e60-ac67-bed676bb03c6")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0206")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_std:C")
+		(at 187.96 86.36 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a732c324-1cfe-5325-b638-abb96f4dea18")
+		(property "Reference" "C50"
+			(at 184.5 88.2 90)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "10n"
+			(at 192.96 88.56 90)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "placard:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 187.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 187.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 187.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TDK"
+			(at 187.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "FG28X7R1H103KNT06"
+			(at 187.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ebc75acb-d6c8-569b-9b58-e6e395f841cc")
+		)
+		(pin "2"
+			(uuid "875ce877-ad65-5a78-b83e-4f069202306e")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "C50")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 180.34 86.36) (xy 184.15 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f12c6ed3-59ac-5f7f-98e3-759beb5ab376")
+	)
+	(wire
+		(pts
+			(xy 191.77 86.36) (xy 194.31 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50cf8c5a-60ba-5950-9ea4-020b04accd8b")
+	)
+	(wire
+		(pts
+			(xy 194.31 86.36) (xy 194.31 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f4b7077-2579-572c-8f6f-7bbfce9d9a75")
+	)
+	(wire
+		(pts
+			(xy 180.34 81.28) (xy 194.31 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4fdd3c6-17a6-595c-be6c-d4aa1d19652d")
+	)
+	(wire
+		(pts
+			(xy 194.31 81.28) (xy 200.66 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d5dfbc7-6c26-5c5f-aa0d-9b365c67be9d")
+	)
+	(wire
+		(pts
+			(xy 200.66 81.28) (xy 212.09 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "399ee7f1-7761-5095-a863-fd0bde681ac8")
+	)
+	(junction
+		(at 194.31 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6c3ee034-1318-5d0d-b719-b91c88186e0a")
+	)
+	(junction
+		(at 200.66 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b918cf47-fc06-5c86-a50b-9625b2a118c4")
+	)
+	(symbol
+		(lib_id "placard_std:D_Schottky")
+		(at 200.66 85.09 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cce7c7b8-3cc3-533d-955e-f99ef3edb862")
+		(property "Reference" "D20"
+			(at 202.72 84.58 90)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "SB540"
+			(at 202.72 87.68 90)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:D_DO-201AD_P15.24mm_Horizontal"
+			(at 200.66 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 200.66 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 200.66 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SB540-E3/54"
+			(at 200.66 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cebad1f3-bba3-5f00-a3b8-edb5980ed1e0")
+		)
+		(pin "2"
+			(uuid "6af0383a-cd75-52bf-a1bd-d71d00fbb425")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "D20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 200.66 88.9) (xy 200.66 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1889dd64-ab9b-5f0e-b4e5-632e77b5c404")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 200.66 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "98ca6877-0522-5eb5-8570-c81af83a5895")
+		(property "Reference" "#PWR0207"
+			(at 200.66 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 200.66 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 200.66 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "56d58002-8af6-5092-bec1-01e92ee63a1b")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0207")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_parts:L")
+		(at 215.9 81.28 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f5704e45-b360-5c46-aa9c-b41741c3d4b8")
+		(property "Reference" "L1"
+			(at 212.6 82.38 90)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "22u"
+			(at 213.2 86.18 90)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "placard:L_Toroid_Horizontal_D21.8mm_P19.60mm_Bourns_2100"
+			(at 215.9 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 215.9 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 215.9 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 215.9 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "2100LL-220-H-RC"
+			(at 215.9 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2fb86dee-b799-58fc-b007-3d30a16fe635")
+		)
+		(pin "2"
+			(uuid "8691df8d-8018-5f0b-97a1-45e6af152c55")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 219.71 81.28) (xy 223.52 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "126906b4-481f-54b6-a805-ef1916eb2ab8")
+	)
+	(wire
+		(pts
+			(xy 223.52 81.28) (xy 228.6 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8237d95-e613-5bee-8775-a6c17b5643e4")
+	)
+	(wire
+		(pts
+			(xy 228.6 81.28) (xy 234.95 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcef6904-99dd-565c-aa13-af1802028aed")
+	)
+	(wire
+		(pts
+			(xy 234.95 81.28) (xy 241.3 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c205a6b4-c7d5-5caa-9403-b98338aeb8cd")
+	)
+	(wire
+		(pts
+			(xy 241.3 81.28) (xy 247.65 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4181a3c4-c7ab-543f-9a8f-6e5dfc880870")
+	)
+	(wire
+		(pts
+			(xy 247.65 81.28) (xy 254 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab7634c8-779d-5a56-8fd0-641b025c7eef")
+	)
+	(wire
+		(pts
+			(xy 180.34 76.2) (xy 223.52 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1108a80b-9188-5081-8e5f-1185039dde86")
+	)
+	(wire
+		(pts
+			(xy 223.52 76.2) (xy 223.52 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ee3afdd-701f-58d3-bc7a-6656b248d99f")
+	)
+	(junction
+		(at 223.52 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c581ea5c-3223-56c4-8f99-afc64102233c")
+	)
+	(junction
+		(at 228.6 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "11a4f51e-7dd9-5d8f-a8ab-82e6b0f1e9bb")
+	)
+	(junction
+		(at 234.95 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "13ecc4f1-95c7-59f1-a007-5d52afc17c05")
+	)
+	(junction
+		(at 241.3 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "57938a73-b8fb-572b-960a-80ff629171cd")
+	)
+	(junction
+		(at 247.65 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "873a6708-5b05-52c6-b392-a4a8cd7c00cd")
+	)
+	(symbol
+		(lib_id "placard_std:C_Polarized")
+		(at 228.6 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e5f16f76-1a55-5004-9151-35e936d21789")
+		(property "Reference" "C51"
+			(at 231.08 84.58 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "470u"
+			(at 231.08 87.68 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:CP_Radial_D10.0mm_P5.00mm"
+			(at 228.6 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 228.6 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 228.6 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 228.6 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "EEU-FR1E471"
+			(at 228.6 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c71c6317-1e77-58d1-abb5-4460c8bc4625")
+		)
+		(pin "2"
+			(uuid "009a72bf-496a-5309-93b8-d512d67e20e2")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "C51")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 228.6 88.9) (xy 228.6 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5f44741-ba76-5651-a7dd-fac80f77123d")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 228.6 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "35893d26-6f7c-5c62-b896-1c8ab8cddbca")
+		(property "Reference" "#PWR0208"
+			(at 228.6 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 228.6 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 228.6 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 228.6 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fc64cd27-0353-535f-b0dd-f6c22f2e5464")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0208")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 234.95 78.74) (xy 234.95 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33fc44c5-80f4-53ba-bde3-efdf44ecc334")
+	)
+	(symbol
+		(lib_id "placard_std:PWR_FLAG")
+		(at 234.95 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "16844e0a-b4a1-592c-b47e-af06f733d5f6")
+		(property "Reference" "#FLG0218"
+			(at 234.95 76.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 234.95 74.74 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 234.95 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 234.95 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 234.95 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8add6a8e-e9cd-5082-91ce-226734bc6991")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#FLG0218")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_std:C_Polarized")
+		(at 241.3 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c31b2586-57dd-5104-a6f2-072ad9884914")
+		(property "Reference" "C52"
+			(at 243.78 84.58 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "470u"
+			(at 243.78 87.68 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:CP_Radial_D10.0mm_P5.00mm"
+			(at 241.3 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 241.3 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 241.3 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 241.3 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "EEU-FR1E471"
+			(at 241.3 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0cb0bbb7-ad60-563c-9c25-d1173c8f7c1b")
+		)
+		(pin "2"
+			(uuid "b3ba9b49-5b69-5d98-be1b-4ed7785b0e0b")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "C52")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 241.3 88.9) (xy 241.3 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e66192f5-38dc-5e4c-999c-4669ea2bfacc")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 241.3 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d3ce1e9c-f862-58da-a4c2-7ec9124a5a59")
+		(property "Reference" "#PWR0212"
+			(at 241.3 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 241.3 97.79 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 241.3 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 241.3 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 241.3 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "531cb4b4-d27c-530d-ac4d-a1dee0ac853c")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0212")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_std:+5V")
+		(at 247.65 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "45d72ea0-9240-5f0e-b3bc-bf97fa47a3b4")
+		(property "Reference" "#PWR0239"
+			(at 247.65 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 247.65 74.93 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 247.65 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 247.65 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 247.65 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c03e0545-c209-5ca4-b78b-7a1e50774f6c")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0239")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 86.36) (xy 147.32 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a10b6cde-e552-56d0-85f1-483cec503cfc")
+	)
+	(wire
+		(pts
+			(xy 147.32 86.36) (xy 147.32 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8aa085e7-ea02-5174-90e7-97c96de32a0d")
+	)
+	(symbol
+		(lib_id "placard_parts:SW_Push_DPDT")
+		(at 132.08 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "889cdf79-b4d3-5298-a2ef-ed02211639b5")
+		(property "Reference" "SW2"
+			(at 124.46 100.6 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "TL2285OA"
+			(at 124.46 101.1 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:SW_Push_DPDT_E-Switch_TL2285"
+			(at 132.08 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 132.08 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Reset: two-pole push button, momentary; pressed closes 2-3 and 4-5"
+			(at 132.08 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "E-Switch"
+			(at 132.08 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TL2285OA"
+			(at 132.08 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1afb26d9-f300-5308-b15a-37f539f03374")
+		)
+		(pin "2"
+			(uuid "bef3dfd0-b777-5710-8ba2-80a3d53e279c")
+		)
+		(pin "3"
+			(uuid "65577012-6a87-5cc8-b145-eff95655d36c")
+		)
+		(pin "4"
+			(uuid "daf2d212-e759-5e82-bf73-1782f38dc8f5")
+		)
+		(pin "5"
+			(uuid "bbd9e4ee-f849-524f-8593-3fa3461069af")
+		)
+		(pin "6"
+			(uuid "da1feaf9-dd98-5971-984c-077d5f2a0afc")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 139.7 106.68) (xy 147.32 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffefa193-69b4-58ef-bc55-6796aeefbcbc")
+	)
+	(wire
+		(pts
+			(xy 147.32 106.68) (xy 157.48 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e944233a-ef5d-5560-9283-f6370f76dbc8")
+	)
+	(junction
+		(at 147.32 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c79ab35c-e1da-5976-947c-e716f09d987b")
+	)
+	(label "REG_ON"
+		(at 148.59 106.68 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "b7ae7916-24d8-5c4c-ba1d-a100d437d1d4")
+	)
+	(symbol
+		(lib_id "placard_std:C")
+		(at 157.48 110.49 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6bf0ca0a-6075-57ad-b6c6-e497d5e28c46")
+		(property "Reference" "C53"
+			(at 159.96 109.98 0)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "1u"
+			(at 159.96 113.08 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "placard:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 157.48 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 157.48 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 157.48 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "C330C105K5R5TA"
+			(at 157.48 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6c69bcce-3990-51b6-92c8-6d900cf20567")
+		)
+		(pin "2"
+			(uuid "05986591-77e9-5158-8aeb-997ee599a01b")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "C53")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 157.48 114.3) (xy 157.48 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b02e6bb-27f8-5e88-b8ae-96ab300dc603")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 157.48 116.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "47039555-7e07-52be-ad6d-46faa9e20ab4")
+		(property "Reference" "#PWR0240"
+			(at 157.48 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 157.48 123.19 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 157.48 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "06783bc2-7258-533b-8cb0-1094bbeead44")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0240")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 139.7 111.76)
+		(uuid "0c6cb40d-b9d8-5302-9866-cb34a477cb36")
+	)
+	(no_connect
+		(at 139.7 121.92)
+		(uuid "1cb00670-3109-5bbf-8e78-7010b11e844b")
+	)
+	(wire
+		(pts
+			(xy 124.46 109.22) (xy 119.38 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc1c0825-196c-5124-8442-98951ab93543")
+	)
+	(wire
+		(pts
+			(xy 119.38 109.22) (xy 119.38 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e248ad0-0473-55dd-98f3-93d7eae4e687")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 119.38 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8e8314ad-e8a7-554d-85d4-4c3c9c759760")
+		(property "Reference" "#PWR0241"
+			(at 119.38 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 119.38 118.11 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b8b73377-a613-5fe6-a609-53b9c8599b17")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0241")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 139.7 116.84) (xy 144.78 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a40ed3a8-d039-5a80-9708-370a7cc5f43d")
+	)
+	(wire
+		(pts
+			(xy 144.78 116.84) (xy 144.78 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ec2f794-8126-5824-9db5-550532255516")
+	)
+	(symbol
+		(lib_id "placard_std:GND")
+		(at 144.78 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1b1b538c-ae58-52b9-962b-608018d6fc31")
+		(property "Reference" "#PWR0242"
+			(at 144.78 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 144.78 125.73 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f28c93c1-6394-571d-8838-6b853771489c")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0242")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "placard_std:R_US")
+		(at 114.3 119.38 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "231782f5-dbbe-53f1-a55a-1a92bad086aa")
+		(property "Reference" "R64"
+			(at 120.15 124.88 90)
+			(effects
+				(font
+					(size 2.54 2.54)
+					(bold yes)
+				)
+				(justify right top)
+			)
+		)
+		(property "Value" "68"
+			(at 116.08 115.82 90)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "placard:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Value"
+			(at 114.3 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 114.3 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 114.3 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 114.3 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MFR-25FBF52-68R"
+			(at 114.3 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4142e748-7391-559d-98f2-60b7918fa729")
+		)
+		(pin "2"
+			(uuid "f2290e30-da2c-5835-8aa4-8e66c8e1e362")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "R64")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 118.11 119.38) (xy 124.46 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90dc2faa-7350-5d31-b461-8d448b1bcaa6")
+	)
+	(wire
+		(pts
+			(xy 110.49 119.38) (xy 105.41 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f24ada9-65ed-50ba-8a79-7c2efbf708d6")
+	)
+	(wire
+		(pts
+			(xy 105.41 119.38) (xy 105.41 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34aaf074-eb4f-568f-b39e-f113fcd99d01")
+	)
+	(symbol
+		(lib_id "placard_std:+5V")
+		(at 105.41 116.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a4d7ca0a-acf5-531e-92a8-f388de27540e")
+		(property "Reference" "#PWR0243"
+			(at 105.41 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 105.41 110.49 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 105.41 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1a48c3a8-3093-5d08-abab-d56276989deb")
+		)
+		(instances
+			(project "placard"
+				(path "/e3450542-4ffc-59d4-a4a7-45636233928a/f2696644-57a6-5352-a354-a3e1bf43cc65"
+					(reference "#PWR0243")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "12 V DC in, center positive (3 A"
+		(exclude_from_sim no)
+		(at 25 102 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "7aff745d-2b1a-50bf-91d2-2b0169b3384d")
+	)
+	(text "adapter).  F1 trips on a short, D8"
+		(exclude_from_sim no)
+		(at 25 106 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "c93db5f0-bbb3-5ffc-ae73-ac52054f6b11")
+	)
+	(text "blocks a reversed plug, D7 clamps"
+		(exclude_from_sim no)
+		(at 25 110 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "d521b9d5-4777-553f-ba81-bf9acc2fb29c")
+	)
+	(text "spikes.  SW1 power.  U43 makes +5V"
+		(exclude_from_sim no)
+		(at 25 114 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "96ccf2b1-20c4-5938-ba01-3ddeab095d64")
+	)
+	(text "(a 5 A part; the PLDs draw up to"
+		(exclude_from_sim no)
+		(at 25 118 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "071906f1-07de-5b96-ad0d-b28081a9a928")
+	)
+	(text "about 2.5 A worst case) and wears"
+		(exclude_from_sim no)
+		(at 25 122 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "7a139756-b134-5279-a747-6580977a410d")
+	)
+	(text "a heat sink.  SW2 reset has two"
+		(exclude_from_sim no)
+		(at 25 126 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "80cbce71-7309-5976-aa08-f144ece4a85f")
+	)
+	(text "poles: one pulls ON/OFF low so U43"
+		(exclude_from_sim no)
+		(at 25 130 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "c0eab2c4-17b4-575c-b3d2-e5cc92b795b7")
+	)
+	(text "stops, the other drains +5V via"
+		(exclude_from_sim no)
+		(at 25 134 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "cafc1ee8-ba2e-57e0-8c7c-0d168b86db68")
+	)
+	(text "R64 to under 0.7 V, so every PLD"
+		(exclude_from_sim no)
+		(at 25 138 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "69926541-3d67-5a1b-a6ae-794cda0b3c5a")
+	)
+	(text "sees a fresh power-up.  C53 holds"
+		(exclude_from_sim no)
+		(at 25 142 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "dee187e6-b5ce-527f-ad99-f2fd3e5d72af")
+	)
+	(text "U43 off a moment after release."
+		(exclude_from_sim no)
+		(at 25 146 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "0d718131-5dd5-57e6-9068-1f6e675578c5")
 	)
 	(symbol
 		(lib_id "placard_std:C")

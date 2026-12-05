@@ -1,6 +1,6 @@
 # Schematic rules
 
-Date: 2026-11-10
+Date: 2026-12-04
 
 The KiCad schematic (`kicad/`) is drawn by
 `src/scripts/gen_kicad_schematic.py` (with `kicad_sch_lib.py` and the router
@@ -20,7 +20,7 @@ KiCad project has one PCB).  All three share the libraries in `kicad/lib/`.
 | Sheet | File | Title | What goes on it |
 |--:|---|---|---|
 | 1 | `placard.kicad_sch` | Root: block diagram | sheet boxes only, laid out like `reference/placard_block_diagram.png` |
-| 2 | `power.kicad_sch` | Power and clock | U40 regulator, oscillator X1, USB-C input, F1, D7, SW1, K1/SW2/D8/R64, C41, STALL_OUT pull-up, RUN pull-down, JP1/JP2, power LED |
+| 2 | `power.kicad_sch` | Power and clock | 12 V input J13, F1, D8, D7, SW1, 5 V regulator U43 with L1, D20 and C41/C48-C52, reset button SW2 with R64 and C53, 3.3 V regulator U40, oscillator X1, STALL_OUT pull-up, RUN pull-down, JP1/JP2, power LED |
 | 3 | `control.kicad_sch` | Control | U1 State, U2 Branch, U17 instruction register |
 | 4 | `pc_mux.kicad_sch` | Program counter and address mux | U3, U4 PC, U7-U10 address mux |
 | 5 | `alu_regs.kicad_sch` | ALU and registers | U5, U6 ALU, U19 AC, U20 X, U21 Y |
@@ -59,7 +59,7 @@ part goes on the sheet of the block it belongs to.
   numbers stay right.  The cartridges number their own chips from U1
   (64K U1-U5, 32K U1-U3).
 - **Connectors:** as [IO.md](../architecture/IO.md) and [SOUND.md](../sound/SOUND.md) use them: J2-J6,
-  then J7 VGA, J8 cartridge slot, J9-J12 expansion slots 1-4, J13 USB-C.
+  then J7 VGA, J8 cartridge slot, J9-J12 expansion slots 1-4, J13 12 V power jack.
   The cartridge fingers are J1 on each cartridge.
 - **Decoupling capacitors:** Cn goes with Un (C1 with U1), set by hand and
   kept by the annotation; a missing Un leaves Cn unused.  C41 is the bulk
@@ -173,16 +173,29 @@ Choices made while drawing that a revision should not undo by accident:
   (active low).
 - U36 (audio DAC register) is on the audio rail: VCC on DAC_5V, GND on
   GNDA, where its ladder returns.
-- Polyfuse F1 holds 3 A (Bourns MF-R300 size); the PLDs can draw about
-  2.5 A.  SW1 and K1's contact carry the whole board's current, so each is
-  rated 5 A DC or more.
-- K1's COM contact carries +5V and its NC contact VON (Justin,
-  2026-10-30): holding reset swings COM onto the NO contact, where R64
-  (22 ohm) drains the board rail in a few ms.  C41 (bulk) sits on +5V after
-  K1 so it rides out the NC contact's bounce on release.  The power LED
-  hangs from +5V after K1, so it goes dark while reset is held.
-- D7, the TVS on VBUS, sits after F1 so a lasting overvoltage trips the
-  fuse.  No snubbers across SW1 or K1 (a 5 V contact cannot hold an arc).
+- Rev B power input (Justin, 2026-12-04): 12 V DC on barrel jack J13
+  (center positive), polyfuse F1 (3 A hold, 16 V), D8 (SB540 in series, so
+  a reversed plug does nothing), D7 (SA15A TVS, after F1 so a lasting
+  overvoltage trips the fuse), SW1, then U43, an LM2678T-5.0 step-down
+  regulator, makes +5V.  The PLDs can draw about 2.5 A at 5 V, which is
+  about 1.3 A from the 12 V input.  Rev A took 5 V from USB-C and lost
+  0.9 V at 1 A in the cable and the input path
+  ([RELEASES.md](RELEASES.md)).
+- U43's parts: C41 and C48 (470 uF 25 V low-impedance) and C49 (470 nF
+  ceramic, at the pin) on the input, C50 (10 nF) boost, D20 (SB540) catch
+  diode, L1 (22 uH 7.5 A), C51 and C52 (470 uF) on +5V.  The values are
+  calculated (about 0.5 A of inductor ripple at 12 V in), not yet checked
+  against the datasheet's selection tables or on the bench.  The regulator
+  wears a small heat sink (BOM).
+- Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button.  One
+  pole pulls U43's ON/OFF pin to GND, which stops the regulator; the other
+  puts R64 (68 ohm; the contacts are rated 0.1 A) across +5V, so the rail
+  falls under the 0.7 V an ATF22V10C needs before its power-up reset works
+  again (within about 0.2 s).  ON/OFF has its own pull-up of about 20 uA and must
+  never be driven above 6 V, so nothing else connects to it; C53 (1 uF)
+  holds the regulator off for some tens of milliseconds after release,
+  past the contact bounce.  The power LED is on +5V, so it goes dark while
+  reset is held.
 - **No ESD clamps on the external connectors** (Justin, 2026-10-23).
 - /HSYNC and /VSYNC reach J7 through 47 ohm R61 and R62 next to the PLD;
   the nets after them are /VGA_HSYNC and /VGA_VSYNC.
