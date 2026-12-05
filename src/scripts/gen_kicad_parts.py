@@ -4,9 +4,10 @@ gen_kicad_parts.py - make kicad/lib/placard_parts.kicad_sym, the project's
 symbols for the parts KiCad's own libraries do not have: the AS7C256C SRAM,
 the memory card's AS7C4096A SRAM, the WiFi card's ESP32-C3-DevKitM-1 board,
 the expansion slot, the ROM cartridge slot, the SNES pad socket, the
-stacked dual PS/2 socket and the USB-C power input.  They are drawn like the PLD
-symbols (gen_kicad_symbols.py): pins grouped by bus and function, not by
-number.
+stacked dual PS/2 socket, the USB-C power input (rev A) and the rev B power
+input's parts (12 V barrel jack, LM2678T regulator, inductor, two-pole reset
+button).  They are drawn like the PLD symbols (gen_kicad_symbols.py): pins
+grouped by bus and function, not by number.
 
     python3 gen_kicad_parts.py               writes kicad/lib/placard_parts.kicad_sym
     python3 gen_kicad_parts.py out.kicad_sym
@@ -15,13 +16,13 @@ The other parts come from KiCad's libraries (kicad/README.md lists which).
 Rerunning this overwrites the library, so make changes here, not in KiCad's
 symbol editor.  The pinouts are from CHIPS.md, EXPANSION.md and IO.md.
 
-Date: 2026-11-21
+Date: 2026-12-04
 """
 
 import os
 import sys
 
-from gen_kicad_symbols import ROOT, SEP, symbol, write_lib
+from gen_kicad_symbols import ROOT, SEP, fmt, pin, prop, symbol, write_lib
 
 OUT = os.path.join(ROOT, "kicad", "lib", "placard_parts.kicad_sym")
 
@@ -181,6 +182,89 @@ def usb_c_power():
                   datasheet="~", vcc=None, gnd=None, ref="J", min_w=4 * 2.54, pin_len=2 * 2.54)
 
 
+def barrel_jack():
+    # Same Sky (CUI) PJ-102AH, 2.0 mm center pin, 5.5 mm sleeve, 5 A: the rev B 12 V input.
+    # Pin 1 is the center pin (positive), 2 the sleeve, 3 the sleeve's switch contact.
+    p = "passive"
+    right = [(1, "TIP", p), None, (2, "SLEEVE", p), (3, "SWITCH", p)]
+    return symbol("Barrel_Jack_Power", [([], right)], "PJ-102AH",
+                  "DC barrel jack, 2.0 mm pin, 5.5 mm sleeve, 5 A, through-hole: 1 center pin (positive), 2 sleeve, 3 switch",
+                  "barrel jack DC power input 12V Placard",
+                  footprint="placard:BarrelJack_CUI_PJ-102AH_Horizontal",
+                  datasheet="~", vcc=None, gnd=None, ref="J", min_w=6 * 2.54)
+
+
+def lm2678():
+    # TI LM2678T-5.0/NOPB, 5 V 5 A 260 kHz step-down regulator, TO-220-7 with staggered leads (NDZ0007B):
+    # 1 switch output, 2 input, 3 boost capacitor, 4 ground, 5 not connected, 6 feedback, 7 ON/OFF
+    # (off below 0.8 V, has its own pull-up, never above 6 V).  Power flows left to right.
+    left = [(5, "NC", "no_connect"), None, (2, "VIN", "power_in"), None, (7, "ON/OFF", "passive")]
+    right = [(6, "FB", "input"), None, (1, "SW", "power_out"), None, (3, "CB", "passive")]
+    return symbol("LM2678T", [(left, right)], "LM2678T-5.0/NOPB",
+                  "5 V 5 A 260 kHz step-down regulator, 8-40 V in, TO-220-7 staggered leads "
+                  "(1 SW, 2 VIN, 3 CB, 4 GND, 5 NC, 6 FB, 7 ON/OFF)",
+                  "buck step-down switching regulator 5V 5A LM2678 Placard",
+                  footprint="placard:TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical", datasheet="~",
+                  vcc=None, gnd=(4, "GND"), min_w=10 * 2.54)
+
+
+def raw_symbol(sym, ref, value, desc, keywords, footprint, graphics, pins, ref_at, value_at, flags=""):
+    """A symbol drawn by hand: graphics and pins are ready-made text."""
+    s = ['  (symbol "%s"%s (in_bom yes) (on_board yes)\n' % (sym, flags)]
+    s.append(prop("Reference", ref, ref_at[0], ref_at[1], "(font (size 1.524 1.524) bold) (justify left)"))
+    s.append(prop("Value", value, value_at[0], value_at[1], "(font (size 1.27 1.27)) (justify left)"))
+    s.append(prop("Footprint", footprint, 0, 0, "(font (size 1.27 1.27)) hide"))
+    s.append(prop("Datasheet", "~", 0, 0, "(font (size 1.27 1.27)) hide"))
+    s.append(prop("ki_keywords", keywords, 0, 0, "(font (size 1.27 1.27)) hide"))
+    s.append(prop("ki_description", desc, 0, 0, "(font (size 1.27 1.27)) hide"))
+    s.append('    (symbol "%s_0_1"\n%s    )\n' % (sym, graphics))
+    s.append('    (symbol "%s_1_1"\n%s    )\n  )\n' % (sym, pins))
+    return "".join(s)
+
+
+STROKE = "(stroke (width 0.254) (type default))\n        (fill (type none))"
+
+
+def line(pts, kind="default"):
+    return ('      (polyline\n        (pts %s)\n        (stroke (width 0.254) (type %s))\n        (fill (type none))\n      )\n'
+            % (" ".join("(xy %s %s)" % (fmt(x), fmt(y)) for x, y in pts), kind))
+
+
+def circle(x, y, r):
+    return '      (circle (center %s %s) (radius %s)\n        %s\n      )\n' % (fmt(x), fmt(y), fmt(r), STROKE)
+
+
+def inductor():
+    # drawn as KiCad's Device:L: four half turns between pin 1 (top) and pin 2 (bottom)
+    g = "".join('      (arc (start 0 %s) (mid 0.635 %s) (end 0 %s)\n        %s\n      )\n'
+                % (fmt(y), fmt(y + 0.635), fmt(y + 1.27), STROKE) for y in (-2.54, -1.27, 0, 1.27))
+    pins = pin("passive", 0, 3.81, 270, "1", 1, length=1.27) + pin("passive", 0, -3.81, 90, "2", 2, length=1.27)
+    return raw_symbol("L", "L", "L", "Inductor", "inductor choke coil Placard", "", g, pins,
+                      (1.905, 1.27), (1.905, -1.27), flags=" (pin_numbers hide) (pin_names (offset 0) hide)")
+
+
+def push_dpdt():
+    # Two-pole push button with changeover contacts, drawn released.  The pin numbers are the
+    # E-Switch TL2285's terminals (drawing Q228500): pole A = 1, 2, 3 and pole B = 4, 5, 6;
+    # pressing closes 2-3 and 4-5.  The board uses only those four pins.
+    g = ""
+    for y, (com, no, nc) in ((5.08, (2, 3, 1)), (-5.08, (5, 4, 6))):
+        g += circle(-4.572, y, 0.508) + circle(4.572, y + 2.54, 0.508) + circle(4.572, y - 2.54, 0.508)
+        g += line([(-4.064, y), (4.3, y - 1.6)])                      # the lever rests on the lower contact
+    g += line([(0, 8.89), (0, -5.9)], "dash")                          # the two poles move together
+    g += line([(-1.905, 8.89), (1.905, 8.89)])                         # the button cap
+    pins = ""
+    for y, (com, no, nc) in ((5.08, (2, 3, 1)), (-5.08, (5, 4, 6))):
+        pins += pin("passive", -7.62, y, 0, "COM", com, length=2.54)
+        pins += pin("passive", 7.62, y + 2.54, 180, "NO", no, length=2.54)
+        pins += pin("passive", 7.62, y - 2.54, 180, "NC", nc, length=2.54)
+    return raw_symbol("SW_Push_DPDT", "SW", "SW_Push_DPDT",
+                      "Push button, two poles, changeover contacts, momentary (pressed: 2-3 and 4-5 closed)",
+                      "switch push button DPDT momentary reset Placard",
+                      "placard:SW_Push_DPDT_E-Switch_TL2285", g, pins,
+                      (-7.62, 12.7), (-7.62, 10.795), flags=" (pin_names (offset 0) hide)")
+
+
 def mcp1700():
     # MCP1700-3302E/TO, 3.3 V LDO, TO-92: drawn with the input on the left, the
     # output on the right and GND at the bottom, so the power flows left to right
@@ -204,7 +288,7 @@ def oscillator():
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else OUT
     write_lib(out, [sram(), sram_512k(), wifi_module(), expansion_slot(), cartridge_slot(), snes_socket(), ps2_dual(), mcp1700(),
-                    oscillator(), usb_c_power()])
+                    oscillator(), usb_c_power(), barrel_jack(), lm2678(), inductor(), push_dpdt()])
 
 
 if __name__ == "__main__":

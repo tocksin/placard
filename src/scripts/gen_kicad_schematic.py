@@ -107,7 +107,7 @@ MPN_LIB = {
 # Rubycon YXJ electrolytic for C41 and C44 (25 V, 6.3 x 11 mm, 2.5 mm pitch; Justin, 2026-10-28)
 R_CODE = {"5.1k": "5K1", "10k": "10K", "47": "47R", "3.3k": "3K3", "1.6k": "1K6", "820": "820R",
           "1.43k": "1K43", "715": "715R", "2.2": "2R2", "2k": "2K", "1k": "1K", "1.8k": "1K8",
-          "4.7k": "4K7", "910": "910R", "22k": "22K", "22": "22R", "470": "470R"}
+          "4.7k": "4K7", "910": "910R", "22k": "22K", "22": "22R", "470": "470R", "68": "68R"}
 MPN_PASSIVE = {
     ("placard_std:R_Network08_US", "10k"): ("Bourns", "4609X-101-103LF"),
     ("placard_std:C", "100n"): ("TDK", "FG28X7R1H104KNT00"),
@@ -352,116 +352,154 @@ def name(s, net, x, y, angle=0):
 # ---------------------------------------------------------------- sheets
 def sheet_power(b):
     s = b.sheet("power.kicad_sch", "Power and clock", 2)
-    heading(s, "Power and clock", "USB-C 5 V in, 3.3 V for the SD card, 25.175 MHz oscillator (CLK), cartridge STALL and RUN")
-    yr = 81.28      # the +5V rail, then +3V3, left to right
-    # USB-C input: VBUS through the polyfuse onto the rail; 5.1k from CC1 and CC2 to GND
-    j13 = s.part("placard_parts:USB_C_Power", "J13", 50.8, 88.9,
-                 {"A9": "VBUS", "A5": "CC1", "B5": "CC2", "A12": "GND", "S1": "GND"}, stub=5.08,
-                 ref_at=(36, 75), value_at=(36, 104), bare=("A9", "A5", "B5", "A12", "S1"))
-    # GND and SHIELD join just right of the connector, clear of the CC wires
-    xg = j13["A12"][0] + 2.54
-    path(s, "GND", j13["A12"], (xg, j13["A12"][1]), (xg, j13["S1"][1]))
-    path(s, "GND", j13["S1"], (xg, j13["S1"][1]), (xg, j13["S1"][1] + 5.08))
-    s.junction(xg, j13["S1"][1], owner="GND")
-    s.power("GND", xg, j13["S1"][1] + 5.08)
-    f201 = s.part("placard_std:Polyfuse", "F1", 91.44, yr, {"1": "VBUS", "2": "VFUSE"}, value="3 A hold",
+    heading(s, "Power and clock", "12 V DC in, 5 V regulator, 3.3 V for the SD card, 25.175 MHz oscillator (CLK), cartridge STALL and RUN")
+    yr = 81.28      # the 12 V input, the regulator, then +5V and +3V3, left to right
+    # Rev B power input (Justin, 2026-12-04): the first build lost 0.9 V of a 5 V USB supply in the
+    # cable and the board's input path at 1 A, so the board takes 12 V and makes its own 5 V.
+    # 12 V barrel jack (center positive) -> polyfuse F1 -> D8 (reverse-polarity Schottky) -> D7 (TVS)
+    # -> SW1 -> VON -> U43, an LM2678T-5.0 step-down regulator (5 A, 260 kHz) -> L1 -> +5V.
+    FP_CP_L, FP_DL = "placard:CP_Radial_D10.0mm_P5.00mm", "placard:D_DO-201AD_P15.24mm_Horizontal"
+    pana = {"Manufacturer": "Panasonic", "MPN": "EEU-FR1E471"}
+    sb540 = {"Manufacturer": "Vishay", "MPN": "SB540-E3/54"}
+    j13 = s.part("placard_parts:Barrel_Jack_Power", "J13", 30.48, 83.82, {"1": "VJACK", "2": "GND", "3": "GND"},
+                 value="PJ-102AH", ref_at=(17.78, 75.42), value_at=(17.78, 92.72), bare=("1", "2", "3"),
+                 extra_props={"Manufacturer": "Same Sky", "MPN": "PJ-102AH",
+                              "Description": "12 V DC in: barrel jack, 2.0 mm center pin (positive), 5.5 mm sleeve, 5 A"})
+    xg = j13["2"][0] + 2.54
+    path(s, "GND", j13["2"], (xg, j13["2"][1]), (xg, j13["3"][1]))
+    path(s, "GND", j13["3"], (xg, j13["3"][1]), (xg, j13["3"][1] + 2.54))
+    s.junction(xg, j13["3"][1], owner="GND")
+    s.power("GND", xg, j13["3"][1] + 2.54)
+    f201 = s.part("placard_std:Polyfuse", "F1", 55.88, yr, {"1": "VJACK", "2": "VFUSE"}, value="3 A hold",
                   footprint="placard:Fuse_Bourns_MF-RG300", angle=90, bare=("1", "2"),
-                  ref_at=(86.4, yr - 2.0), value_at=(86.4, yr + 2.0))
-    path(s, "VBUS", j13["A9"], f201["1"])
-    # after the fuse: the on/off toggle, then the reset button (push to open), both in series
-    sw1 = s.part("placard_std:SW_SPST", "SW1", 124.46, yr, {"1": "VFUSE", "2": "VON"}, value="ANT11TFHQE",
-                 footprint="placard:SW_Toggle_CIT_ANT11TFHQE", bare=("1", "2"), ref_at=(119.8, yr - 4.6), value_at=(118.5, yr + 2.6),
+                  ref_at=(50.84, yr - 2.0), value_at=(50.84, yr + 2.0))
+    path(s, "VJACK", j13["1"], f201["1"])
+    # D8: a reversed plug puts nothing on the board (pin 1, the cathode, on the load side)
+    d8 = s.part("placard_std:D_Schottky", "D8", 68.58, yr, {"2": "VFUSE", "1": "VIN12"}, value="SB540", footprint=FP_DL,
+                angle=180, bare=("1", "2"), ref_at=(61.58, yr - 3.2), value_at=(69.58, yr - 3.4), extra_props=sb540)
+    path(s, "VFUSE", f201["2"], d8["2"])
+    # D7: 15 V TVS, clamps the spike the adapter lead's inductance throws when SW1 opens under load
+    tvs = s.part("placard_std:D_Zener", "D7", 78.74, yr + 3.81, {"1": "VIN12", "2": "GND"}, value="SA15A",
+                 footprint="placard:D_DO-15_P10.16mm_Horizontal", angle=270, bare=("1",), ref_at=(80.8, yr + 3.3), value_at=(80.8, yr + 6.4),
+                 extra_props={"Manufacturer": "Littelfuse", "MPN": "SA15A"})
+    sw1 = s.part("placard_std:SW_SPST", "SW1", 93.98, yr, {"1": "VIN12", "2": "VON"}, value="ANT11TFHQE",
+                 footprint="placard:SW_Toggle_CIT_ANT11TFHQE", bare=("1", "2"), ref_at=(89.32, yr - 4.6), value_at=(86.68, yr + 2.6),
                  extra_props={"Manufacturer": "CIT Relay and Switch", "MPN": "ANT11TFHQE",
                               "Description": "Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing"})
-    # TVS from the fused VBUS to GND: clamps the spike the cable's inductance throws when SW1 or K1
-    # opens under load (and plug-in ringing, ESD); after the fuse, so a lasting overvoltage trips F1
-    tvs = s.part("placard_std:D_Zener", "D7", 104.14, yr + 3.81, {"1": "VFUSE", "2": "GND"}, value="SA5.0A",
-                 footprint="placard:D_DO-15_P10.16mm_Horizontal", angle=270, bare=("1",), ref_at=(106.2, yr + 3.3), value_at=(106.2, yr + 6.4))
-    path(s, "VFUSE", f201["2"], tvs["1"])
-    path(s, "VFUSE", tvs["1"], sw1["1"])
-    s.junction(tvs["1"][0], yr, owner="VFUSE")
-    # reset (Justin, 2026-10-22): relay K1's NC contact carries the power; the small button SW2 drives
-    # its coil from VON, so holding it opens the contact.  D8 takes the coil's kick when SW2 lets go.
-    # (Justin, 2026-10-30) the board rail is on K1's COM and VON on its NC contact, so holding reset
-    # swings COM onto the NO contact, where R64 (22 ohm) empties +5V in a few ms however short the
-    # press; C41, the bulk cap, sits on +5V after K1 so it carries the board through the NC
-    # contact's bounce when reset lets go (and SW1's at power-on).
-    # K1 is an Omron G5LE-1 DC5 (bought 2026-11-04; the CIT J1071CS5VDC.36 before it has the same pins).  The
-    # footprint placard:Relay_SPDT_CIT_J107 (gen_kicad_connectors.py) has the G5LE's pads; the G5LE body is
-    # 16.5 x 22.5 mm, larger than the J107 outline drawn there, and clears every courtyard on the board.
-    xk = 170.18
-    k1 = s.part("placard_std:G5LE-1", "K1", xk, yr + 2.54, {"1": "+5V", "4": "VON", "3": "KDISCH", "2": "KCOIL", "5": "GND"},
-                value="G5LE-1 DC5", footprint="placard:Relay_SPDT_CIT_J107", angle=270, bare=("1", "4", "3", "2", "5"),
-                ref_at=(150.0, yr + 15.5), value_at=(150.0, yr + 18.0))
-    xt = 152.4
-    sw2 = s.part("placard_std:SW_Push", "SW2", xt + 5.08, yr - 2.54, {"1": "VON", "2": "KCOIL"}, value="PTS645VL58-2 LFS",
-                 footprint="placard:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS", bare=("1", "2"),
-                 ref_at=(xt + 2.5, yr - 7.5), value_at=(xt - 8.0, yr - 21.4))
-    yd = yr - 12.7
-    d8 = s.part("placard_std:D_Schottky", "D8", xk, yd, {"1": "KCOIL", "2": "GND"}, value="1N5817", footprint=FP_DS,
-                 bare=("1", "2"), ref_at=(xk - 7.0, yd - 3.2), value_at=(xk + 1.0, yd - 3.2))
-    path(s, "VON", sw1["2"], (xt, yr), (xt, sw2["1"][1]), sw2["1"])
-    tag(s, "VON", 137.16, yr)
-    path(s, "KCOIL", sw2["2"], k1["2"])
-    path(s, "KCOIL", k1["2"], (k1["2"][0], yd), d8["1"])
-    s.junction(k1["2"][0], k1["2"][1], owner="KCOIL")
-    xg = k1["5"][0] + 5.08
-    path(s, "GND", d8["2"], (k1["5"][0], yd), k1["5"])
-    path(s, "GND", (k1["5"][0], yd), (xg, yd), (xg, yd + 2.54))
-    s.junction(k1["5"][0], yd, owner="GND")
-    s.power("GND", xg, yd + 2.54)
-    # COM: the board rail; NC: VON (named, so it needs no wire round the relay)
-    xc = k1["1"][0] - 5.08
-    path(s, "+5V", k1["1"], (xc, k1["1"][1]))
-    s.power("+5V", xc, k1["1"][1], toward=(-1, 0))
-    xn = k1["4"][0] + 5.08
-    path(s, "VON", k1["4"], (xn, k1["4"][1]))
-    tag(s, "VON", xn, k1["4"][1])
-    # NO: R64 empties the board rail while reset is held (220u + C44 behind R22: about 5 ms)
-    yn = k1["3"][1]
-    r64 = res(s, "R64", k1["3"][0] + 6.35, yn, "KDISCH", "GND", "22", angle=90, bare=("1", "2"),
-              ref_at=(k1["3"][0] + 0.5, yn + 5.5), value_at=(k1["3"][0] + 0.5, yn + 8.0))
-    path(s, "KDISCH", k1["3"], r64["1"])
-    path(s, "GND", r64["2"], (r64["2"][0] + 2.54, yn), (r64["2"][0] + 2.54, yn + 2.54))
-    s.power("GND", r64["2"][0] + 2.54, yn + 2.54)
-    c201 = s.part("placard_std:C_Polarized", "C41", 198.12, yr + 3.81, {"1": "+5V", "2": "GND"},
-                  value="220u", footprint=FP_CP_S, bare=("1",), ref_at=(200.6, yr + 3.3), value_at=(200.6, yr + 6.4))
-    for net, pin, x in (("CC2", "B5", 73.66), ("CC1", "A5", 88.9)):
-        r = s.part("placard_std:R_US", "R1" if net == "CC1" else "R2", x, 104.14, R2(net, "GND"), value="5.1k",
-                   footprint=FP_R, bare=("1",), ref_at=(x + 2.0, 103.6), value_at=(x + 2.0, 106.7))
-        path(s, net, j13[pin], (x, j13[pin][1]), r["1"])
-    # 3.3 V regulator on the same line
-    u40 = s.part("placard_parts:MCP1700_TO92", "U40", 233.68, yr, {"1": "GND", "2": "+5V", "3": "+3V3"},
-                 value="MCP1700-3302E/TO", bare=("2", "3"), ref_at=(223.5, yr - 10.5), value_at=(223.5, yr - 9.0))
-    c40 = s.part("placard_std:C", "C40", 210.82, yr + 3.81, {"1": "+5V", "2": "GND"}, value="1u", footprint=FP_C,
-                 bare=("1",), ref_at=(213.3, yr + 3.3), value_at=(213.3, yr + 6.4))
-    xp, xf = 195.58, 187.96
-    for pts in ([(xf, yr), (xp, yr)], [(xp, yr), (c201["1"][0], yr)],
-                [(c201["1"][0], yr), (c40["1"][0], yr)], [(c40["1"][0], yr), u40["2"]]):
+    path(s, "VIN12", d8["1"], tvs["1"])
+    path(s, "VIN12", tvs["1"], sw1["1"])
+    s.junction(tvs["1"][0], yr, owner="VIN12")
+    # U43 (TO-220-7, staggered leads; heat sink Boyd 507302B00000G is on the BOM): the input capacitors carry
+    # the ripple current (half the load current, RMS), C49 is the ceramic the datasheet asks for at the pin
+    u43 = s.part("placard_parts:LM2678T", "U43", 165.1, yr,
+                 {"2": "VON", "1": "REG_SW", "3": "REG_CB", "4": "GND", "6": "+5V", "7": "REG_ON", "5": None},
+                 value="LM2678T-5.0/NOPB", bare=("1", "2", "3", "4", "6", "7"), ref_at=(152.4, yr - 13.0), value_at=(152.4, yr - 11.5),
+                 extra_props={"Manufacturer": "Texas Instruments", "MPN": "LM2678T-5.0/NOPB",
+                              "Description": "5 V 5 A 260 kHz step-down regulator, 8-40 V in; heat sink Boyd 507302B00000G"})
+    s.power("GND", *u43["4"])
+    xin = (109.22, 115.57, 121.92, 134.62)
+    for pts in zip((sw1["2"],) + tuple((x, yr) for x in xin), tuple((x, yr) for x in xin) + (u43["2"],)):
+        path(s, "VON", *pts)
+    tag(s, "VON", 100.33, yr)
+    for x in xin:
+        s.junction(x, yr, owner="VON")
+    path(s, "VON", (115.57, yr - 2.54), (115.57, yr))
+    s.pwr_flag(115.57, yr - 2.54)
+
+    def bulk(ref, x, net, value="470u", lib="C_Polarized", fp=FP_CP_L, props=pana, y=yr + 3.81):
+        c = s.part("placard_std:" + lib, ref, x, y, {"1": net, "2": "GND"}, value=value, footprint=fp,
+                   bare=("1", "2"), ref_at=(x + 2.48, y - 0.51), value_at=(x + 2.48, y + 2.59), extra_props=props)
+        path(s, "GND", c["2"], (x, y + 6.35))
+        s.power("GND", x, y + 6.35)
+        return c
+    bulk("C41", 109.22, "VON")
+    bulk("C48", 121.92, "VON")
+    bulk("C49", 134.62, "VON", "470n", "C", FP_C, {"Manufacturer": "TDK", "MPN": "FG28X7R1H474KRT06"})
+    # output: boost capacitor C50, catch diode D20, L1 (22 uH: about 0.5 A of ripple at 12 V in), C51 + C52
+    c50 = s.part("placard_std:C", "C50", 187.96, yr + 5.08, {"1": "REG_CB", "2": "REG_SW"}, value="10n", footprint=FP_C,
+                 angle=90, bare=("1", "2"), ref_at=(184.5, yr + 6.92), value_at=(192.96, yr + 7.28),
+                 extra_props={"Manufacturer": "TDK", "MPN": "FG28X7R1H103KNT06"})
+    path(s, "REG_CB", u43["3"], c50["1"])
+    xs, xd = 194.31, 200.66
+    path(s, "REG_SW", c50["2"], (xs, yr + 5.08), (xs, yr))
+    d20 = s.part("placard_std:D_Schottky", "D20", xd, yr + 3.81, {"1": "REG_SW", "2": "GND"}, value="SB540", footprint=FP_DL,
+                 angle=270, bare=("1", "2"), ref_at=(xd + 2.06, yr + 3.3), value_at=(xd + 2.06, yr + 6.4), extra_props=sb540)
+    path(s, "GND", d20["2"], (xd, yr + 10.16))
+    s.power("GND", xd, yr + 10.16)
+    l1 = s.part("placard_parts:L", "L1", 215.9, yr, {"1": "REG_SW", "2": "+5V"}, value="22u", angle=90, bare=("1", "2"),
+                footprint="placard:L_Toroid_Horizontal_D21.8mm_P19.60mm_Bourns_2100", ref_at=(212.6, yr + 1.1), value_at=(213.2, yr + 4.9),
+                extra_props={"Manufacturer": "Bourns", "MPN": "2100LL-220-H-RC"})
+    for pts in ((u43["1"], (xs, yr)), ((xs, yr), (xd, yr)), ((xd, yr), l1["1"])):
+        path(s, "REG_SW", *pts)
+    s.junction(xs, yr, owner="REG_SW")
+    s.junction(xd, yr, owner="REG_SW")
+    # +5V: the feedback pin senses it past the inductor; then the 3.3 V regulator on the same line
+    u40 = s.part("placard_parts:MCP1700_TO92", "U40", 276.86, yr, {"1": "GND", "2": "+5V", "3": "+3V3"},
+                 value="MCP1700-3302E/TO", bare=("2", "3"), ref_at=(266.68, yr - 10.5), value_at=(266.68, yr - 9.0))
+    c40 = s.part("placard_std:C", "C40", 254.0, yr + 3.81, {"1": "+5V", "2": "GND"}, value="1u", footprint=FP_C,
+                 bare=("1",), ref_at=(256.48, yr + 3.3), value_at=(256.48, yr + 6.4))
+    xo = (223.52, 228.6, 234.95, 241.3, 247.65, 254.0)
+    for pts in zip((l1["2"],) + tuple((x, yr) for x in xo), tuple((x, yr) for x in xo) + (u40["2"],)):
         path(s, "+5V", *pts)
-    s.junction(c201["1"][0], yr, owner="+5V")
-    s.junction(c40["1"][0], yr, owner="+5V")
-    s.pwr_flag(xf, yr)
-    s.power("+5V", xp, yr)
-    c202 = s.part("placard_std:C", "C47", 254.0, yr + 3.81, {"1": "+3V3", "2": "GND"}, value="1u", footprint=FP_C,
-                  bare=("1",), ref_at=(256.5, yr + 3.3), value_at=(256.5, yr + 6.4))
-    x3, xf3 = 264.16, 274.32
+    for x in xo:
+        s.junction(x, yr, owner="+5V")
+    path(s, "+5V", u43["6"], (xo[0], u43["6"][1]), (xo[0], yr))
+    bulk("C51", 228.6, "+5V")
+    bulk("C52", 241.3, "+5V")
+    path(s, "+5V", (234.95, yr - 2.54), (234.95, yr))
+    s.pwr_flag(234.95, yr - 2.54)
+    s.power("+5V", 247.65, yr)
+    # Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button (E-Switch TL2285OA; only its
+    # normally-open contacts 2-3 and 4-5 are used).  One pole pulls U43's ON/OFF pin low, which stops the
+    # regulator; the other puts R64 (68 ohm, the contacts are rated 0.1 A) across +5V, so the rail falls
+    # under the 0.7 V the ATF22V10C needs before its power-up reset works again.  ON/OFF has its own
+    # pull-up (about 20 uA): C53 holds the regulator off for some tens of ms after release (contact bounce).
+    sx, sy = 132.08, 114.3
+    sw2 = s.part("placard_parts:SW_Push_DPDT", "SW2", sx, sy,
+                 {"2": "GND", "3": "REG_ON", "1": None, "5": "RDRAIN", "4": "GND", "6": None}, value="TL2285OA",
+                 bare=("2", "3", "4", "5"), ref_at=(sx - 7.62, sy - 13.7), value_at=(sx - 7.62, sy - 13.2),
+                 extra_props={"Manufacturer": "E-Switch", "MPN": "TL2285OA",
+                              "Description": "Reset: two-pole push button, momentary; pressed closes 2-3 and 4-5"})
+    xr = u43["7"][0] - 2.54
+    path(s, "REG_ON", u43["7"], (xr, u43["7"][1]), (xr, sw2["3"][1]))
+    path(s, "REG_ON", sw2["3"], (xr, sw2["3"][1]))
+    s.junction(xr, sw2["3"][1], owner="REG_ON")
+    tag(s, "REG_ON", xr + 1.27, sw2["3"][1])
+    c53 = bulk("C53", 157.48, "REG_ON", "1u", "C", FP_C, {"Manufacturer": "KEMET", "MPN": "C330C105K5R5TA"}, y=sy - 3.81)
+    path(s, "REG_ON", (xr, sw2["3"][1]), c53["1"])
+    path(s, "GND", sw2["2"], (119.38, sw2["2"][1]), (119.38, sw2["2"][1] + 2.54))
+    s.power("GND", 119.38, sw2["2"][1] + 2.54)
+    path(s, "GND", sw2["4"], (144.78, sw2["4"][1]), (144.78, sw2["4"][1] + 2.54))
+    s.power("GND", 144.78, sw2["4"][1] + 2.54)
+    r64 = res(s, "R64", 114.3, sw2["5"][1], "RDRAIN", "+5V", "68", angle=270, bare=("1", "2"),
+              ref_at=(120.15, sw2["5"][1] + 5.5), value_at=(116.08, sw2["5"][1] - 3.56))
+    path(s, "RDRAIN", r64["1"], sw2["5"])
+    path(s, "+5V", r64["2"], (105.41, sw2["5"][1]), (105.41, sw2["5"][1] - 2.54))
+    s.power("+5V", 105.41, sw2["5"][1] - 2.54)
+    c202 = s.part("placard_std:C", "C47", 297.18, yr + 3.81, {"1": "+3V3", "2": "GND"}, value="1u", footprint=FP_C,
+                  bare=("1",), ref_at=(299.66, yr + 3.3), value_at=(299.66, yr + 6.4))
+    x3, xf3 = 307.34, 317.5
     path(s, "+3V3", u40["3"], (c202["1"][0], yr))
     path(s, "+3V3", (c202["1"][0], yr), (x3, yr))
     path(s, "+3V3", (x3, yr), (xf3, yr))
     s.junction(c202["1"][0], yr, owner="+3V3")
     s.power("+3V3", x3, yr)
     s.pwr_flag(xf3, yr)
-    note(s, 25, 122, ["5.1k on CC1 and CC2: a USB-C source gives 5 V.",
-                      "19 PLDs draw up to about 2.5 A (130 mA each at",
-                      "-7, worst case): use a 3 A supply; the polyfuse",
-                      "trips on a short.  SW1 power: toggle, common +",
-                      "one throw.  SW2 reset: holding it pulls in K1,",
-                      "whose NC contact opens the 5 V line; NO drains",
-                      "+5V via R64.  C41 rides out the release bounce."])
-    note(s, 200, 112, ["U40: 3.3 V for the SD card only (sheet 10).", "C40 input, C47 output (1 uF ceramic)."])
-    # power LED (Justin, 2026-10-24): on +5V after K1's contact, so it goes dark while reset holds K1 in
-    xl = 304.8
+    note(s, 25, 102, ["12 V DC in, center positive (3 A",
+                      "adapter).  F1 trips on a short, D8",
+                      "blocks a reversed plug, D7 clamps",
+                      "spikes.  SW1 power.  U43 makes +5V",
+                      "(a 5 A part; the PLDs draw up to",
+                      "about 2.5 A worst case) and wears",
+                      "a heat sink.  SW2 reset has two",
+                      "poles: one pulls ON/OFF low so U43",
+                      "stops, the other drains +5V via",
+                      "R64 to under 0.7 V, so every PLD",
+                      "sees a fresh power-up.  C53 holds",
+                      "U43 off a moment after release."])
+    note(s, 230.886, 102.362, ["U40: 3.3 V for the SD card only (sheet 10).", "C40 input, C47 output (1 uF ceramic)."])
+    # power LED (Justin, 2026-10-24): on +5V, so it goes dark while reset is held
+    xl = 356.87
     s.power("+5V", xl, yr - 2.54)
     r59 = res(s, "R59", xl, yr + 7.62, "+5V", "PWR_LED", "1k", bare=("1", "2"))
     d18 = s.part("placard_std:LED", "D18", xl, yr + 22.86, {"1": "GND", "2": "PWR_LED"}, value="WP7113ID",
@@ -470,7 +508,7 @@ def sheet_power(b):
     path(s, "PWR_LED", r59["2"], d18["2"])
     path(s, "GND", d18["1"], (xl, d18["1"][1] + 2.54))
     s.power("GND", xl, d18["1"][1] + 2.54)
-    note(s, 282, 124, ["D18 power LED (red, 5 mm) on +5V,", "after K1: dark while reset is held.", "R59 1k: about 3 mA."])
+    note(s, 322.834, 121.158, ["D18 power LED (red, 5 mm) on +5V,", "it goes dark while reset is held.", "R59 1k: about 3 mA."])
     # analog ground joins logic ground at the power input
     # (each side has its power flag on the pin end and its ground symbol below)
     nt = s.part("placard_std:NetTie_2", "NT1", 165.1, 114.3, {"1": "GND", "2": "GNDA"}, value="AGND tie",
@@ -523,7 +561,7 @@ def sheet_power(b):
                        "Without one, fit JP1 and JP2 for bring-up",
                        "(BRINGUP.md); take them out with a cartridge."])
     # bring-up test points (Justin, 2026-10-29): Keystone loops to clip a test lead on; on the board
-    # they drop straight into the In1 GND and In2 +5V planes (+5V after K1, dark while reset is held)
+    # they drop straight into the In1 GND and In2 +5V planes
     tp_props = {"Manufacturer": "Keystone Electronics", "Description": "PC test point, multipurpose loop, through-hole"}
     yt = 190.5
     for ref, x, net, mpn in (("TP1", 304.8, "GND", "5011"), ("TP2", 322.58, "GND", "5011"), ("TP3", 340.36, "+5V", "5010")):
@@ -538,7 +576,7 @@ def sheet_power(b):
                         ref_at=(x + 2.0, yt + 9.0), value_at=(x + 2.0, yt + 11.5), extra_props=props)
             path(s, "+5V", (x, yt), tp["1"])
             s.power("+5V", x, yt)
-    note(s, 296, 216, ["TP1, TP2 GND (black Keystone 5011), TP3 +5V after K1", "(red 5010): clip points for the bring-up test leads."], size=2.2)
+    note(s, 296, 216, ["TP1, TP2 GND (black Keystone 5011), TP3 +5V", "(red 5010): clip points for the bring-up test leads."], size=2.2)
     # clip points for the bring-up test leads that set a pin (Justin, 2026-12-04, rev B): each loop
     # is behind its own 10k, so the lead needs no strap to clip on and a slipped probe does no harm
     xd, xu = 358.14, 383.54
@@ -1243,7 +1281,7 @@ def root_sheet(b, sheets):
             f"(property \"Sheetfile\" {K.q(sh.filename)} (at {x} {y + h + 0.8} 0) (effects (font (size 2 2)) (justify left top))) "
             f"(instances (project {K.q(b.project)} (path \"/{b.root_uuid}\" (page {K.q(str(page))})))))")
     contents = {
-        2: ["J13 USB-C, F1, U40 3.3 V", "X1 25.175 MHz clock", "STALL / RUN jumpers"],
+        2: ["J13 12 V in, U43 5 V, U40 3.3 V", "X1 25.175 MHz clock", "STALL / RUN jumpers"],
         3: ["U1 State, U2 Branch", "U17 instruction register PLD"],
         4: ["U3, U4 program counter", "U7-U10 address mux"],
         7: ["U31, U32 RAM, J8 cartridge", "U11 memory control", "U12 I/O decode, U25 map"],
@@ -1257,7 +1295,7 @@ def root_sheet(b, sheets):
     for page, x, y, w, h in ROOT_BOXES:
         for i, ln in enumerate(contents[page]):
             s.text(ln, x + 3, y + 10 + i * 7, size=2.5)
-    note(s, 20, 220, ["34 chips + U40 regulator (docs/architecture/CHIPS.md numbers; U24, U28, U30, U33, U34 are not used).",
+    note(s, 20, 220, ["34 chips + U40 and U43 regulators (docs/architecture/CHIPS.md numbers; U24, U28, U30, U33, U34 are not used).",
                       "Decoupling: every chip's 100 nF Cn sits beside Un on its own sheet.",
                       "Power: +5V, GND, +3V3 (SD card), GNDA (audio, joined to GND on sheet 2).",
                       "The ROM cartridges are their own projects: kicad/cartridge_64k/, kicad/cartridge_32k/."], size=3)

@@ -4,18 +4,18 @@ Date: 2026-12-04
 
 One BOM per assembly (Justin, 2026-10-25).  The case assembly takes the built main board as one
 line; each cartridge assembly is complete with its shell and screw.  Accessories
-(USB-C power supply and cable, SD card, programmer, controllers, keyboard and mouse) are in no BOM.
+(12 V power adapter, SD card, programmer, controllers, keyboard and mouse) are in no BOM.
 
 | Assembly | BOM | Contents | Cost | Without optional parts | Lines estimated |
 |---|---|---|--:|--:|--:|
-| Main board assembly PLC-2001 | [BOM_MAIN_PCB.md](BOM_MAIN_PCB.md), [.csv](BOM_MAIN_PCB.csv) | Bare PCB, components, sockets | $200.99 | $189.47 | 31 |
+| Main board assembly PLC-2001 | [BOM_MAIN_PCB.md](BOM_MAIN_PCB.md), [.csv](BOM_MAIN_PCB.csv) | Bare PCB, components, sockets | $219.02 | $207.50 | 31 |
 | 64K cartridge assembly PLC-2003 | [BOM_CART_64K.md](BOM_CART_64K.md), [.csv](BOM_CART_64K.csv) | Bare PCB, components, sockets, shell, screw | $69.67 | $69.67 | 7 |
 | 32K cartridge assembly PLC-2002 | [BOM_CART_32K.md](BOM_CART_32K.md), [.csv](BOM_CART_32K.csv) | Same, 32K board | $39.72 | $39.72 | 7 |
 | 512K memory card assembly PLC-2004 | [BOM_MEMORY_CARD.md](BOM_MEMORY_CARD.md), [.csv](BOM_MEMORY_CARD.csv) | Bare PCB, components, sockets, shell, screws (optional card) | $30.21 | $30.21 | 6 |
 | WiFi card assembly PLC-2005 | [BOM_WIFI_CARD.md](BOM_WIFI_CARD.md), [.csv](BOM_WIFI_CARD.csv) | Bare PCB, PLD and socket, WiFi board, passives (optional card) | $16.87 | $16.87 | 8 |
-| Case assembly | [BOM_CASE.md](BOM_CASE.md), [.csv](BOM_CASE.csv) | Main board assembly, tray and plates, acrylic, printed covers, standoffs, screws, feet | $334.77 | $334.77 | 14 |
+| Case assembly | [BOM_CASE.md](BOM_CASE.md), [.csv](BOM_CASE.csv) | Main board assembly, tray and plates, acrylic, printed covers, standoffs, screws, feet | $352.80 | $352.80 | 14 |
 
-A complete machine is the case assembly plus the 32K cartridge: **$374.49** (the 64K cartridge is not released; the case total already holds the main board without its optional slot
+A complete machine is the case assembly plus the 32K cartridge: **$392.52** (the 64K cartridge is not released; the case total already holds the main board without its optional slot
 sockets).  Prices are single-unit Mouser (Digi-Key where Mouser has none) for components and
 rough single-unit estimates for PCBs, shells and case parts; shipping, tax and tariffs are not
 included.  Stock moves, so recheck before ordering.
