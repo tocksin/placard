@@ -356,10 +356,12 @@ def sheet_power(b):
     yr = 81.28      # the 12 V input, the regulator, then +5V and +3V3, left to right
     # Rev B power input (Justin, 2026-12-04): the first build lost 0.9 V of a 5 V USB supply in the
     # cable and the board's input path at 1 A, so the board takes 12 V and makes its own 5 V.
-    # 12 V barrel jack (center positive) -> D8 (reverse-polarity Schottky) -> SW1 -> VON -> U43, an LM2678T-5.0 step-down regulator (5 A, 260 kHz) -> L1 -> +5V.
+    # 12 V barrel jack (center positive) -> SW1 -> VON -> U43, an LM2678T-5.0 step-down regulator (5 A, 260 kHz) -> L1 -> +5V.
     # No fuse and no TVS (Justin, 2026-12-05): a 12 V 3 A wall adapter limits its own current below what a
     # 3 A-hold polyfuse needs to trip, the regulator limits a short on +5V, and without them the input stands
     # a mistaken adapter up to the capacitors' 25 V (the polyfuse was a 16 V part, the TVS conducted at 17 V).
+    # No reverse-polarity diode either (Justin, 2026-12-05): a center-negative adapter would damage U43 and
+    # the input capacitors, so the jack is marked center positive.
     FP_CP_L, FP_DL = "placard:CP_Radial_D10.0mm_P5.00mm", "placard:D_DO-201AD_P15.24mm_Horizontal"
     pana = {"Manufacturer": "Panasonic", "MPN": "EEU-FR1E471"}
     sb540 = {"Manufacturer": "Vishay", "MPN": "SB540-E3/54"}
@@ -372,15 +374,11 @@ def sheet_power(b):
     path(s, "GND", j13["3"], (xg, j13["3"][1]), (xg, j13["3"][1] + 2.54))
     s.junction(xg, j13["3"][1], owner="GND")
     s.power("GND", xg, j13["3"][1] + 2.54)
-    # D8: a reversed plug puts nothing on the board (pin 1, the cathode, on the load side)
-    d8 = s.part("placard_std:D_Schottky", "D8", 68.58, yr, {"2": "VJACK", "1": "VIN12"}, value="SB540", footprint=FP_DL,
-                angle=180, bare=("1", "2"), ref_at=(61.58, yr - 3.2), value_at=(69.58, yr - 3.4), extra_props=sb540)
-    path(s, "VJACK", j13["1"], d8["2"])
-    sw1 = s.part("placard_std:SW_SPST", "SW1", 93.98, yr, {"1": "VIN12", "2": "VON"}, value="ANT11TFHQE",
+    sw1 = s.part("placard_std:SW_SPST", "SW1", 93.98, yr, {"1": "VJACK", "2": "VON"}, value="ANT11TFHQE",
                  footprint="placard:SW_Toggle_CIT_ANT11TFHQE", bare=("1", "2"), ref_at=(89.32, yr - 4.6), value_at=(86.68, yr + 2.6),
                  extra_props={"Manufacturer": "CIT Relay and Switch", "MPN": "ANT11TFHQE",
                               "Description": "Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing"})
-    path(s, "VIN12", d8["1"], sw1["1"])
+    path(s, "VJACK", j13["1"], sw1["1"])
     # U43 (TO-220-7, staggered leads; heat sink Boyd 507302B00000G is on the BOM): the input capacitors carry
     # the ripple current (half the load current, RMS), C49 is the ceramic the datasheet asks for at the pin
     u43 = s.part("placard_parts:LM2678T", "U43", 165.1, yr,
@@ -479,8 +477,8 @@ def sheet_power(b):
     s.pwr_flag(xf3, yr)
     note(s, 25, 102, ["12 V DC in, center positive (3 A",
                       "adapter, which limits its own",
-                      "current).  D8 blocks a reversed",
-                      "plug.  SW1 power.  U43 makes +5V",
+                      "current).  A center-negative plug",
+                      "does damage.  SW1.  U43 makes +5V",
                       "(a 5 A part; the PLDs draw up to",
                       "about 2.5 A worst case) and wears",
                       "a heat sink.  SW2 reset has two",
