@@ -35,7 +35,7 @@ clearances in KiCad's 3D viewer and the case; replace one with the maker's
 STEP file of the same name if it is wanted exact.  KiCad's models are CC-BY-SA
 4.0 with the KiCad libraries' exception (designs using them are unaffected).
 
-Date: 2026-12-04
+Date: 2026-12-05
 """
 
 import math
@@ -309,11 +309,23 @@ def relay():
 
 
 def push_dpdt():
-    # E-Switch TL2285: 8 x 8 mm body 7 mm high, the plunger's top 13.5 mm over the board
-    name = "SW_Push_DPDT_E-Switch_TL2285"
-    body = box(-1.5, -7.0, 6.5, 1.0, 0.0, 7.0).edges("|Z").fillet(0.4)
-    plunger = box(1.0, -4.5, 4.0, -1.5, 7.0, 13.5)
-    save(name, [("body", BLACK, [body]), ("plunger", GREY, [plunger]), ("pins", TIN, pins(name, 1.0))])
+    # E-Switch LC2255OANP (drawing P020101): body 12.0 x 7.2 mm, 9.6 mm tall, front face at x 0; the
+    # 3.3 mm square plunger on an axis 5.5 mm over the board reaches 13.0 mm out (-x), with a 6.5 mm
+    # flange 6 to 7 mm out
+    name = "SW_Push_DPDT_Angled_E-Switch_LC2255"
+    body = box(0.0, -3.6, 12.0, 3.6, 0.0, 9.6).edges("|Z").fillet(0.4)
+    stem = box(-13.0, -1.65, 0.0, 1.65, 3.85, 7.15)
+    flange = cq.Workplane("YZ").workplane(offset=-7.0).center(0, 5.5).circle(3.25).extrude(1.0)
+    save(name, [("body", BLACK, [body]), ("plunger", GREY, [stem, flange]), ("pins", TIN, pins(name, 2.8))])
+
+
+def okx_t5():
+    # Murata OKX-T/5-D12: a small board standing on edge, 22.9 mm long and 10.2 mm tall, its parts on the
+    # side away from the pins (7.1 mm thick overall, the pin row 1.3 mm from the back face)
+    name = "Converter_DCDC_Murata_OKX-T5_SIP5"
+    board = box(-21.6, -0.3, 1.3, 1.3, 1.5, 10.2)
+    parts = box(-20.5, -5.8, 0.3, -0.3, 2.5, 9.5)
+    save(name, [("board", GREEN, [board]), ("parts", BLACK, [parts]), ("pins", TIN, pins(name, 1.5))])
 
 
 def copy_stock(stock, name):
@@ -334,6 +346,7 @@ def main():
     fuse()
     relay()
     push_dpdt()
+    okx_t5()
     copy_stock("Button_Switch_THT.3dshapes/SW_Tactile_SPST_Angled_PTS645Vx58-2LFS",
                "SW_Tactile_SPST_Angled_PTS645Vx58-2LFS")
     vga()

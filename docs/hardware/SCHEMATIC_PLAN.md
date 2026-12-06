@@ -20,7 +20,7 @@ KiCad project has one PCB).  All three share the libraries in `kicad/lib/`.
 | Sheet | File | Title | What goes on it |
 |--:|---|---|---|
 | 1 | `placard.kicad_sch` | Root: block diagram | sheet boxes only, laid out like `reference/placard_block_diagram.png` |
-| 2 | `power.kicad_sch` | Power and clock | 12 V input J13, SW1, 5 V regulator U43 with L1, D7 and C41/C48-C52, reset button SW2 with R64 and C53, 3.3 V regulator U40, oscillator X1, STALL_OUT pull-up, RUN pull-down, JP1/JP2, power LED |
+| 2 | `power.kicad_sch` | Power and clock | 12 V input J13, SW1, 5 V regulator module U43 with R1 and C41/C48/C49, reset button SW2 with R64, 3.3 V regulator U40, oscillator X1, STALL_OUT pull-up, RUN pull-down, JP1/JP2, power LED |
 | 3 | `control.kicad_sch` | Control | U1 State, U2 Branch, U17 instruction register |
 | 4 | `pc_mux.kicad_sch` | Program counter and address mux | U3, U4 PC, U7-U10 address mux |
 | 5 | `alu_regs.kicad_sch` | ALU and registers | U5, U6 ALU, U19 AC, U20 X, U21 Y |
@@ -174,8 +174,8 @@ Choices made while drawing that a revision should not undo by accident:
 - U36 (audio DAC register) is on the audio rail: VCC on DAC_5V, GND on
   GNDA, where its ladder returns.
 - Rev B power input (Justin, 2026-12-04): 12 V DC on barrel jack J13
-  (center positive), SW1, then U43, an LM2678T-5.0 step-down
-  regulator, makes +5V.  The PLDs can draw about 2.5 A at 5 V, which is
+  (center positive), SW1, then U43, a Murata OKX-T/5-D12P-C step-down
+  module (2026-12-05, in place of an LM2678T-5.0 that did not fit), makes +5V.  The PLDs can draw about 2.5 A at 5 V, which is
   about 1.3 A from the 12 V input.  Rev A took 5 V from USB-C and lost
   0.9 V at 1 A in the cable and the input path
   ([RELEASES.md](RELEASES.md)).
@@ -186,21 +186,21 @@ Choices made while drawing that a revision should not undo by accident:
   diode either (Justin, 2026-12-05): a center-negative adapter would
   damage U43 and the input capacitors, so the board and the case say
   center positive at the jack.  There is no D8.
-- U43's parts: C41 and C48 (470 uF 25 V low-impedance) and C49 (470 nF
-  ceramic, at the pin) on the input, C50 (10 nF) boost, D7 (SB540) catch
-  diode, L1 (22 uH 7.5 A), C51 and C52 (470 uF) on +5V.  The values are
-  calculated (about 0.5 A of inductor ripple at 12 V in), not yet checked
-  against the datasheet's selection tables or on the bench.  The regulator
-  wears a small heat sink (BOM).
-- Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button.  One
-  pole pulls U43's ON/OFF pin to GND, which stops the regulator; the other
-  puts R64 (68 ohm; the contacts are rated 0.1 A) across +5V, so the rail
-  falls under the 0.7 V an ATF22V10C needs before its power-up reset works
-  again (within about 0.2 s).  ON/OFF has its own pull-up of about 20 uA and must
-  never be driven above 6 V, so nothing else connects to it; C53 (1 uF)
-  holds the regulator off for some tens of milliseconds after release,
-  past the contact bounce.  The power LED is on +5V, so it goes dark while
-  reset is held.
+- U43's parts: R1 (1.47k 1 %) from TRIM to GND sets 5.0 V (Murata:
+  Rtrim = 10500 / (Vout - 0.7525) - 1000 ohm, 1472 for 5.0 V; never a
+  capacitor on TRIM).  C48 (10 uF 50 V ceramic) at the input pins as
+  Murata asks, C41 (470 uF 25 V) bulk for the adapter's cable, C49
+  (470 uF) on +5V.  U43 takes 8.3 to 13.8 V (15 V absolute max), so the
+  adapter must be a regulated 12 V one.
+- Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button
+  (E-Switch LC2255OANP, right angle, pressed: 1-2 and 4-5 closed).  One
+  pole grounds U43's ON/OFF pin (positive logic: open = on, below 0.4 V =
+  off), which stops the module; the other puts R64 (68 ohm; the contacts
+  are rated 0.3 A) across +5V, so the rail falls under the 0.7 V an
+  ATF22V10C needs before its power-up reset works again (within about
+  0.2 s).  After release the module waits about 6 ms before its output
+  rises, past the contact bounce.  The power LED is on +5V, so it goes
+  dark while reset is held.
 - **No ESD clamps on the external connectors** (Justin, 2026-10-23).
 - /HSYNC and /VSYNC reach J7 through 47 ohm R61 and R62 next to the PLD;
   the nets after them are /VGA_HSYNC and /VGA_VSYNC.

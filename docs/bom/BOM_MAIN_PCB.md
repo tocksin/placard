@@ -4,13 +4,11 @@ Date: 2026-12-05
 
 The main board, built: the bare PCB, every part on the schematic, and the sockets, jumper shunts that are not drawn.  It is one line of the case assembly.
 
-61 lines, 183 parts on the schematic.  Cost: **$216.39** for one assembly at these quantities, **$204.87** without the optional parts (expansion slot sockets J9-J12).  31 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_MAIN_PCB.csv](BOM_MAIN_PCB.csv).  The other BOMs are listed in [BOM.md](BOM.md).
+57 lines, 178 parts on the schematic.  Cost: **$209.19** for one assembly at these quantities, **$197.67** without the optional parts (expansion slot sockets J9-J12).  30 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_MAIN_PCB.csv](BOM_MAIN_PCB.csv).  The other BOMs are listed in [BOM.md](BOM.md).
 
 | Qty | References | Part number | Manufacturer | Description | Value | Unit $ | Total $ | Price from | Notes |
 |--:|---|---|---|---|---|--:|--:|---|---|
 | 1 |  | PLC-1001 rev B | (custom PCB) | PCB, main board, 290 x 215 mm, 4-layer, 1.6 mm, HASL lead-free |  | 16.00 | 16.00 | est.: JLCPCB/PCBWay typical | Not on the schematic. |
-| 1 |  | 507302B00000G | Boyd | Heat sink, TO-220, vertical, bolt-on, 24 C/W (on U43) |  | 0.37 | 0.37 | est.: Mouser, 2026-12-04 | Not on the schematic.  U43's tab is GND, so no insulator |
-| 1 |  |  |  | M3 x 8 pan head screw and M3 nut (heat sink to U43) |  | 0.10 | 0.10 | est.: any M3 x 8 machine screw and nut | Not on the schematic. |
 | 20 | U1-U17, U35, U38, U42 | ATF22V10C-7PX | Microchip | PLD, 22V10, 7.5 ns, PDIP-24 0.3" (programmed) |  | 2.99 | 59.80 | Mouser | State U1; Branch U2; PC U3, U4; ALU U5, U6; Address mux U7-U10; Memory control U11; I/O decode U12; H counter U13; V counter U14; Sync U15; Color decoder U16; Instruction register U17; Audio slot U35; Shared port U38; PS/2 receiver U42 |
 | 5 | U18-U22 | SN74F377AN | Texas Instruments | Octal D flip-flop with enable, 74F, DIP-20 |  | 1.54 | 7.70 | Mouser |  |
 | 1 | U23 | CD74HCT377E | Texas Instruments | Octal D flip-flop with enable, 74HCT, DIP-20 (line code: drives the row tint) |  | 1.29 | 1.29 | Mouser |  |
@@ -19,7 +17,7 @@ The main board, built: the bare PCB, every part on the schematic, and the socket
 | 2 | U31, U32 | AS7C256C-15PCN | Alliance Memory | SRAM, 32K x 8, 15 ns, PDIP-28 0.3" |  | 15.21 | 30.42 | Mouser |  |
 | 1 | U36 | SN74HCT574N | Texas Instruments | Octal D flip-flop, 3-state, 74HCT, DIP-20 |  | 1.46 | 1.46 | Mouser |  |
 | 1 | U40 | MCP1700-3302E/TO | Microchip | 3.3 V LDO regulator, 250 mA, TO-92 |  | 0.50 | 0.50 | Mouser |  |
-| 1 | U43 | LM2678T-5.0/NOPB | Texas Instruments | Step-down regulator, 5 V 5 A, 260 kHz, 8-40 V in, TO-220-7 with staggered leads |  | 8.32 | 8.32 | Mouser: 2026-12-04, only 11 in stock | The 5 V supply, from the 12 V input; bolt its heat sink on before soldering |
+| 1 | U43 | OKX-T/5-D12P-C | Murata Power Solutions | Step-down module, 5 V (set by R1) 5 A, 8.3-13.8 V in, On/Off positive logic, SIP-5 through hole |  | 7.80 | 7.80 | Mouser: 2026-12-05, 1,279 in stock; Digi-Key about 2,000 | The 5 V supply, from the 12 V input.  Needs a regulated 12 V adapter: 15 V absolute max |
 | 1 | X1 | ECS-100A-251.7 | ECS Inc. | Clock oscillator, 25.175 MHz, 5 V, full-size DIP-14 can | 25.175 MHz | 4.06 | 4.06 | Digi-Key: Mouser has no stock (Justin, 2026-10-22) |  |
 | 2 | J2, J3 |  |  | SNES controller socket, 7 pin | SNES pad | 4.00 | 8.00 | est.: ZedLabz right-angle SNES port (Amazon/eBay) |  |
 | 1 | J4 | DM1AA-SF-PEJ(82) | Hirose | SD card socket | SD (SPI) | 4.56 | 4.56 | Mouser: SMD, push-push (no horizontal through-hole SD socket exists) |  |
@@ -30,11 +28,11 @@ The main board, built: the bare PCB, every part on the schematic, and the socket
 | 4 | J9-J12 | 87715-9106 | Molex | Expansion slot: card edge, 64 contacts, 1.0 mm, keyed (PCIe x4 style), vertical TH, as the cartridge slot |  | 2.88 | 11.52 | Mouser | Optional (Justin, 2026-10-22): fit only the slots a card will go in; the computer runs with none.  The same connector as the cartridge slot (EXPANSION.md) |
 | 1 | J13 | PJ-102AH | Same Sky | DC barrel jack, 2.0 mm center pin, 5.5 mm sleeve, 5 A, right angle, through hole (12 V in, center positive) |  | 0.83 | 0.83 | Mouser: 2026-12-04 |  |
 | 1 | SW1 | ANT11TFHQE | CIT Relay and Switch | Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing |  | 4.50 | 4.50 | est.: Digi-Key; Mouser has no stock |  |
-| 1 | SW2 | TL2285OA | E-Switch | Reset button: push button, two poles (DPDT), momentary, vertical, through hole, 0.1 A 30 V |  | 1.13 | 1.13 | Mouser: 2026-12-04 | Only contacts 2-3 and 4-5 are used: one pole stops the regulator, the other drains +5V through R64 |
+| 1 | SW2 | LC2255OANP | E-Switch | Reset button: push button, two poles (DPDT), momentary, right angle, through hole, 0.3 A 30 V |  | 1.16 | 1.16 | Mouser: 2026-12-05, 554 in stock | Plunger out of the board's left edge. Only contacts 1-2 and 4-5 are used: one pole stops U43, the other drains +5V through R64 |
 | 10 | D1-D6, D9-D11, D19 | 1N5817-TP | Micro Commercial Co | Schottky diode, 1 A, DO-41 (black) | 1N5817 | 0.15 | 1.50 | est.: MCC 1N5817-TP | Black DO-41 Schottky, so it is not mixed up with the glass 1N4148s; any 1N5817 (MCC, onsemi, Diodes Inc.) |
-| 1 | D7 | SB540-E3/54 | Vishay | Schottky diode, 5 A 40 V, DO-201AD axial | SB540 | 1.33 | 1.33 | Mouser: 2026-12-04 | The regulator's catch diode |
 | 6 | D12-D17 | 1N4148-TAP | Vishay | Small-signal diode, DO-35 (glass) | 1N4148 | 0.26 | 1.56 | Mouser: Vishay 1N4148-TAP | Any 1N4148 (Vishay, onsemi, Diodes Inc.) |
 | 1 | D18 | WP7113ID | Kingbright | Power LED, 5 mm, red diffused, through hole (on +5V) |  | 0.21 | 0.21 | Mouser | D18 with R59 (1k, about 3 mA); any 5 mm LED fits, pick the color |
+| 1 | R1 | MFR-25FBF52-1K47 | Yageo | Resistor, metal film 1%, 1/4 W, axial | 1.47k | 0.10 | 0.10 | est.: Yageo MFR-25FBF52 series | Sets U43's output to 5.0 V |
 | 10 | R3, R4, R13, R39-R41, R48, R63, R65, R66 | MFR-25FBF52-10K | Yageo | Resistor, metal film 1%, 1/4 W, axial | 10k | 0.04 | 0.40 | est.: Yageo MFR-25FBF52 series |  |
 | 10 | R5-R12, R61, R62 | MFR-25FBF52-47R | Yageo | Resistor, metal film 1%, 1/4 W, axial | 47 | 0.04 | 0.40 | est.: Yageo MFR-25FBF52 series |  |
 | 5 | R14, R17, R45-R47 | MFR-25FBF52-3K3 | Yageo | Resistor, metal film 1%, 1/4 W, axial | 3.3k | 0.10 | 0.50 | est.: Yageo MFR-25FBF52 series |  |
@@ -52,15 +50,13 @@ The main board, built: the bare PCB, every part on the schematic, and the socket
 | 1 | R64 | MFR-25FBF52-68R | Yageo | Resistor, metal film 1%, 1/4 W, axial | 68 | 0.10 | 0.10 | est.: Yageo MFR-25FBF52 series |  |
 | 1 | RN1 | 4609X-101-103LF | Bourns | Resistor network, 8 bussed, SIP-9 | 10k | 0.39 | 0.39 | Mouser: Bourns 4609X-101-103LF |  |
 | 34 | C1-C23, C25-C27, C29, C31, C32, C35, C36, C38, C42, C43 | FG28X7R1H104KNT00 | TDK | Ceramic capacitor, 5 mm pitch | 100n | 0.10 | 3.40 | Mouser: TDK FG28X7R1H104KNT00 (KEMET C320C104K5R5TA is $0.66 at Mouser) |  |
-| 3 | C40, C47, C53 | C330C105K5R5TA | KEMET | Ceramic capacitor, 5 mm pitch | 1u | 0.57 | 1.71 | Mouser: KEMET C330C105K5R5TA |  |
-| 4 | C41, C48, C51, C52 | EEU-FR1E471 | Panasonic | Electrolytic capacitor, radial 10.0 mm, 5.00 mm pitch | 470u | 0.97 | 3.88 | Mouser: 2026-12-04 | Low-impedance type, 25 V: the regulator's ripple current runs through these, so no general-purpose part |
+| 2 | C40, C47 | C330C105K5R5TA | KEMET | Ceramic capacitor, 5 mm pitch | 1u | 0.57 | 1.14 | Mouser: KEMET C330C105K5R5TA |  |
+| 2 | C41, C49 | EEU-FR1E471 | Panasonic | Electrolytic capacitor, radial 10.0 mm, 5.00 mm pitch | 470u | 0.97 | 1.94 | Mouser: 2026-12-04 | Low-impedance type, 25 V |
 | 1 | C44 | 25YXJ220M6.3X11 | Rubycon | Electrolytic capacitor, radial 6.3 mm, 2.50 mm pitch | 220u | 0.35 | 0.35 | est.: Rubycon YXJ series (Digi-Key; Panasonic EEU-FR1C221 out of stock) |  |
 | 1 | C45 | FG24C0G1H153JNT06 | TDK | Ceramic capacitor, 5 mm pitch | 15n C0G | 0.58 | 0.58 | Mouser: TDK FG24C0G1H153JNT06 (KEMET C320C153K1G5TA non-stocked) |  |
 | 1 | C46 | FG22X7R1E226MRT06 | TDK | Ceramic capacitor, 5 mm pitch | 22u | 1.73 | 1.73 | Mouser: TDK FG22X7R1E226MRT06, 25 V X7R (FG24X5R1A226MRT06 does not exist, FG24X5R1E226MRT06 is obsolete) |  |
-| 1 | C49 | FG28X7R1H474KRT06 | TDK | Ceramic capacitor, 5 mm pitch | 470n | 0.36 | 0.36 | Mouser: 2026-12-04 |  |
-| 1 | C50 | FG28X7R1H103KNT06 | TDK | Ceramic capacitor, 5 mm pitch | 10n | 0.23 | 0.23 | Mouser: 2026-12-04 |  |
+| 1 | C48 | FG26X5R1H106KRT06 | TDK | Ceramic capacitor, 5 mm pitch | 10u | 1.33 | 1.33 | Mouser: 2026-12-05 | U43's input capacitor: low-ESR ceramic, rated twice the input as Murata asks |
 | 2 | JP1, JP2 | PREC002SAAN-RC | Sullins | Pin header, 1 x 2, 2.54 mm (bring-up jumper) |  | 0.15 | 0.30 | est.: Sullins PREC002SAAN-RC |  |
-| 1 | L1 | 2100LL-220-H-RC | Bourns | Inductor, 22 uH, 7.5 A, 12 mohm, horizontal toroid, through hole | 22u | 3.24 | 3.24 | Mouser: 2026-12-04 | The regulator's output inductor |
 | 2 | TP1, TP2 | 5011 | Keystone Electronics | Test point, multipurpose loop, through hole (bring-up test lead clip point) | GND | 0.45 | 0.90 | est.: Digi-Key (Keystone 5011, black) |  |
 | 1 | TP3 | 5010 | Keystone Electronics | Test point, multipurpose loop, through hole (bring-up test lead clip point) | +5V | 0.45 | 0.45 | est.: Digi-Key (Keystone 5010, red) |  |
 | 1 | TP4 | 5012 | Keystone Electronics | Test point, multipurpose loop, through hole (bring-up test lead clip point) | 10k to GND | 0.45 | 0.45 | est.: Digi-Key (Keystone 5012, white) |  |

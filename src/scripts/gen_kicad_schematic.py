@@ -356,15 +356,13 @@ def sheet_power(b):
     yr = 81.28      # the 12 V input, the regulator, then +5V and +3V3, left to right
     # Rev B power input (Justin, 2026-12-04): the first build lost 0.9 V of a 5 V USB supply in the
     # cable and the board's input path at 1 A, so the board takes 12 V and makes its own 5 V.
-    # 12 V barrel jack (center positive) -> SW1 -> VON -> U43, an LM2678T-5.0 step-down regulator (5 A, 260 kHz) -> L1 -> +5V.
+    # 12 V barrel jack (center positive) -> SW1 -> VON -> U43, a Murata OKX-T/5-D12P-C step-down module (5 A) -> +5V.
     # No fuse and no TVS (Justin, 2026-12-05): a 12 V 3 A wall adapter limits its own current below what a
-    # 3 A-hold polyfuse needs to trip, the regulator limits a short on +5V, and without them the input stands
-    # a mistaken adapter up to the capacitors' 25 V (the polyfuse was a 16 V part, the TVS conducted at 17 V).
+    # 3 A-hold polyfuse needs to trip, and U43 limits a short on +5V.
     # No reverse-polarity diode either (Justin, 2026-12-05): a center-negative adapter would damage U43 and
     # the input capacitors, so the jack is marked center positive.
-    FP_CP_L, FP_DL = "placard:CP_Radial_D10.0mm_P5.00mm", "placard:D_DO-201AD_P15.24mm_Horizontal"
+    FP_CP_L = "placard:CP_Radial_D10.0mm_P5.00mm"
     pana = {"Manufacturer": "Panasonic", "MPN": "EEU-FR1E471"}
-    sb540 = {"Manufacturer": "Vishay", "MPN": "SB540-E3/54"}
     j13 = s.part("placard_parts:Barrel_Jack_Power", "J13", 30.48, 83.82, {"1": "VJACK", "2": "GND", "3": "GND"},
                  value="PJ-102AH", ref_at=(17.78, 75.42), value_at=(17.78, 92.72), bare=("1", "2", "3"),
                  extra_props={"Manufacturer": "Same Sky", "MPN": "PJ-102AH",
@@ -379,16 +377,18 @@ def sheet_power(b):
                  extra_props={"Manufacturer": "CIT Relay and Switch", "MPN": "ANT11TFHQE",
                               "Description": "Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing"})
     path(s, "VJACK", j13["1"], sw1["1"])
-    # U43 (TO-220-7, staggered leads; heat sink Boyd 507302B00000G is on the BOM): the input capacitors carry
-    # the ripple current (half the load current, RMS), C49 is the ceramic the datasheet asks for at the pin
-    u43 = s.part("placard_parts:LM2678T", "U43", 165.1, yr,
-                 {"2": "VON", "1": "REG_SW", "3": "REG_CB", "4": "GND", "6": "+5V", "7": "REG_ON", "5": None},
-                 value="LM2678T-5.0/NOPB", bare=("1", "2", "3", "4", "6", "7"), ref_at=(152.4, yr - 13.0), value_at=(152.4, yr - 11.5),
-                 extra_props={"Manufacturer": "Texas Instruments", "MPN": "LM2678T-5.0/NOPB",
-                              "Description": "5 V 5 A 260 kHz step-down regulator, 8-40 V in; heat sink Boyd 507302B00000G"})
-    s.power("GND", *u43["4"])
-    xin = (109.22, 115.57, 121.92, 134.62)
-    for pts in zip((sw1["2"],) + tuple((x, yr) for x in xin), tuple((x, yr) for x in xin) + (u43["2"],)):
+    # U43 (Justin, 2026-12-05): a ready-made step-down module, Murata OKX-T/5-D12P-C (5 A, 8.3-13.8 V in,
+    # 15 V absolute max, so the adapter must be a regulated 12 V one).  The LM2678T and its inductor, diode,
+    # boost capacitor and heat sink did not fit the power corner.  C48 is the low-ESR ceramic Murata asks
+    # for at the input pins (10-22 uF, rated twice the input); C41 is bulk for the adapter's cable.
+    u43 = s.part("placard_parts:OKX-T5_SIP5", "U43", 165.1, yr + 2.54,
+                 {"4": "VON", "5": "REG_ON", "1": "+5V", "2": "REG_TRIM", "3": "GND"},
+                 value="OKX-T/5-D12P-C", bare=("1", "2", "3", "4", "5"), ref_at=(152.4, yr - 7.96), value_at=(152.4, yr - 6.46),
+                 extra_props={"Manufacturer": "Murata Power Solutions", "MPN": "OKX-T/5-D12P-C",
+                              "Description": "5 V 5 A step-down module, 8.3-13.8 V in (15 V absolute max), On/Off positive logic: open = on"})
+    s.power("GND", *u43["3"])
+    xin = (109.22, 115.57, 121.92)
+    for pts in zip((sw1["2"],) + tuple((x, yr) for x in xin), tuple((x, yr) for x in xin) + (u43["4"],)):
         path(s, "VON", *pts)
     tag(s, "VON", 100.33, yr)
     for x in xin:
@@ -403,60 +403,41 @@ def sheet_power(b):
         s.power("GND", x, y + 6.35)
         return c
     bulk("C41", 109.22, "VON")
-    bulk("C48", 121.92, "VON")
-    bulk("C49", 134.62, "VON", "470n", "C", FP_C, {"Manufacturer": "TDK", "MPN": "FG28X7R1H474KRT06"})
-    # output: boost capacitor C50, catch diode D7, L1 (22 uH: about 0.5 A of ripple at 12 V in), C51 + C52
-    c50 = s.part("placard_std:C", "C50", 187.96, yr + 5.08, {"1": "REG_CB", "2": "REG_SW"}, value="10n", footprint=FP_C,
-                 angle=90, bare=("1", "2"), ref_at=(184.5, yr + 6.92), value_at=(192.96, yr + 7.28),
-                 extra_props={"Manufacturer": "TDK", "MPN": "FG28X7R1H103KNT06"})
-    path(s, "REG_CB", u43["3"], c50["1"])
-    xs, xd = 194.31, 200.66
-    path(s, "REG_SW", c50["2"], (xs, yr + 5.08), (xs, yr))
-    d20 = s.part("placard_std:D_Schottky", "D7", xd, yr + 3.81, {"1": "REG_SW", "2": "GND"}, value="SB540", footprint=FP_DL,
-                 angle=270, bare=("1", "2"), ref_at=(xd + 2.06, yr + 3.3), value_at=(xd + 2.06, yr + 6.4), extra_props=sb540)
-    path(s, "GND", d20["2"], (xd, yr + 10.16))
-    s.power("GND", xd, yr + 10.16)
-    l1 = s.part("placard_parts:L", "L1", 215.9, yr, {"1": "REG_SW", "2": "+5V"}, value="22u", angle=90, bare=("1", "2"),
-                footprint="placard:L_Toroid_Horizontal_D21.8mm_P19.60mm_Bourns_2100", ref_at=(212.6, yr + 1.1), value_at=(213.2, yr + 4.9),
-                extra_props={"Manufacturer": "Bourns", "MPN": "2100LL-220-H-RC"})
-    for pts in ((u43["1"], (xs, yr)), ((xs, yr), (xd, yr)), ((xd, yr), l1["1"])):
-        path(s, "REG_SW", *pts)
-    s.junction(xs, yr, owner="REG_SW")
-    s.junction(xd, yr, owner="REG_SW")
-    # +5V: the feedback pin senses it past the inductor; then the 3.3 V regulator on the same line
+    bulk("C48", 121.92, "VON", "10u", "C", "placard:C_Disc_D7.5mm_W5.0mm_P5.00mm", {"Manufacturer": "TDK", "MPN": "FG26X5R1H106KRT06"})
+    # R1 from TRIM to GND sets the output: Rtrim = 10500 / (Vout - 0.7525) - 1000 = 1472 ohm for 5.0 V
+    xt = 185.42
+    path(s, "REG_TRIM", u43["2"], (xt, u43["2"][1]))
+    r1 = res(s, "R1", xt, yr + 8.89, "REG_TRIM", "GND", "1.47k", bare=("1", "2"))
+    path(s, "GND", r1["2"], (xt, yr + 15.24))
+    s.power("GND", xt, yr + 15.24)
+    # +5V: one 470 uF on the rail (the module needs none; Murata allows 3000 uF of electrolytic), then the
+    # 3.3 V regulator on the same line
     u40 = s.part("placard_parts:MCP1700_TO92", "U40", 276.86, yr, {"1": "GND", "2": "+5V", "3": "+3V3"},
                  value="MCP1700-3302E/TO", bare=("2", "3"), ref_at=(266.68, yr - 10.5), value_at=(266.68, yr - 9.0))
     c40 = s.part("placard_std:C", "C40", 254.0, yr + 3.81, {"1": "+5V", "2": "GND"}, value="1u", footprint=FP_C,
                  bare=("1",), ref_at=(256.48, yr + 3.3), value_at=(256.48, yr + 6.4))
-    xo = (223.52, 228.6, 234.95, 241.3, 247.65, 254.0)
-    for pts in zip((l1["2"],) + tuple((x, yr) for x in xo), tuple((x, yr) for x in xo) + (u40["2"],)):
+    xo = (228.6, 247.65, 254.0)
+    for pts in zip((u43["1"],) + tuple((x, yr) for x in xo), tuple((x, yr) for x in xo) + (u40["2"],)):
         path(s, "+5V", *pts)
     for x in xo:
         s.junction(x, yr, owner="+5V")
-    path(s, "+5V", u43["6"], (xo[0], u43["6"][1]), (xo[0], yr))
-    bulk("C51", 228.6, "+5V")
-    bulk("C52", 241.3, "+5V")
-    path(s, "+5V", (234.95, yr - 2.54), (234.95, yr))
-    s.pwr_flag(234.95, yr - 2.54)
+    bulk("C49", 228.6, "+5V")
     s.power("+5V", 247.65, yr)
-    # Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button (E-Switch TL2285OA; only its
-    # normally-open contacts 2-3 and 4-5 are used).  One pole pulls U43's ON/OFF pin low, which stops the
-    # regulator; the other puts R64 (68 ohm, the contacts are rated 0.1 A) across +5V, so the rail falls
-    # under the 0.7 V the ATF22V10C needs before its power-up reset works again.  ON/OFF has its own
-    # pull-up (about 20 uA): C53 holds the regulator off for some tens of ms after release (contact bounce).
+    # Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button (E-Switch LC2255OANP, right angle, its
+    # plunger out of the board's left edge; only the normally-open contacts 1-2 and 4-5 are used).  One pole grounds U43's ON/OFF pin, which stops the
+    # module; the other puts R64 (68 ohm, the contacts are rated 0.3 A) across +5V, so the rail falls
+    # under the 0.7 V the ATF22V10C needs before its power-up reset works again.  After release the module
+    # waits about 6 ms before its output rises (soft start), longer than the contacts bounce.
     sx, sy = 132.08, 114.3
     sw2 = s.part("placard_parts:SW_Push_DPDT", "SW2", sx, sy,
-                 {"2": "GND", "3": "REG_ON", "1": None, "5": "RDRAIN", "4": "GND", "6": None}, value="TL2285OA",
-                 bare=("2", "3", "4", "5"), ref_at=(sx - 7.62, sy - 13.7), value_at=(sx - 7.62, sy - 13.2),
-                 extra_props={"Manufacturer": "E-Switch", "MPN": "TL2285OA",
-                              "Description": "Reset: two-pole push button, momentary; pressed closes 2-3 and 4-5"})
-    xr = u43["7"][0] - 2.54
-    path(s, "REG_ON", u43["7"], (xr, u43["7"][1]), (xr, sw2["3"][1]))
-    path(s, "REG_ON", sw2["3"], (xr, sw2["3"][1]))
-    s.junction(xr, sw2["3"][1], owner="REG_ON")
-    tag(s, "REG_ON", xr + 1.27, sw2["3"][1])
-    c53 = bulk("C53", 157.48, "REG_ON", "1u", "C", FP_C, {"Manufacturer": "KEMET", "MPN": "C330C105K5R5TA"}, y=sy - 3.81)
-    path(s, "REG_ON", (xr, sw2["3"][1]), c53["1"])
+                 {"2": "GND", "1": "REG_ON", "3": None, "5": "RDRAIN", "4": "GND", "6": None}, value="LC2255OANP",
+                 bare=("1", "2", "4", "5"), ref_at=(sx - 7.62, sy - 13.7), value_at=(sx - 7.62, sy - 13.2),
+                 extra_props={"Manufacturer": "E-Switch", "MPN": "LC2255OANP",
+                              "Description": "Reset: two-pole push button, momentary, right angle; pressed closes 1-2 and 4-5"})
+    xr = u43["5"][0] - 2.54
+    path(s, "REG_ON", u43["5"], (xr, u43["5"][1]), (xr, sw2["1"][1]))
+    path(s, "REG_ON", sw2["1"], (xr, sw2["1"][1]))
+    tag(s, "REG_ON", sw2["1"][0] + 1.27, sw2["1"][1])
     path(s, "GND", sw2["2"], (119.38, sw2["2"][1]), (119.38, sw2["2"][1] + 2.54))
     s.power("GND", 119.38, sw2["2"][1] + 2.54)
     path(s, "GND", sw2["4"], (144.78, sw2["4"][1]), (144.78, sw2["4"][1] + 2.54))
@@ -475,18 +456,16 @@ def sheet_power(b):
     s.junction(c202["1"][0], yr, owner="+3V3")
     s.power("+3V3", x3, yr)
     s.pwr_flag(xf3, yr)
-    note(s, 25, 102, ["12 V DC in, center positive (3 A",
-                      "adapter, which limits its own",
-                      "current).  A center-negative plug",
-                      "does damage.  SW1.  U43 makes +5V",
-                      "(a 5 A part; the PLDs draw up to",
-                      "about 2.5 A worst case) and wears",
-                      "a heat sink.  SW2 reset has two",
-                      "poles: one pulls ON/OFF low so U43",
-                      "stops, the other drains +5V via",
-                      "R64 to under 0.7 V, so every PLD",
-                      "sees a fresh power-up.  C53 holds",
-                      "U43 off a moment after release."])
+    note(s, 25, 102, ["12 V DC in, center positive, from a",
+                      "regulated adapter (U43 takes 8.3 to",
+                      "13.8 V, 15 V absolute max).  A",
+                      "center-negative plug does damage.",
+                      "SW1.  U43, a 5 A module, makes +5V;",
+                      "R1 sets 5.0 V.  SW2 reset has two",
+                      "poles: one grounds ON/OFF so U43",
+                      "stops, the other drains +5V via R64",
+                      "to under 0.7 V, so every PLD sees a",
+                      "fresh power-up."])
     note(s, 230.886, 102.362, ["U40: 3.3 V for the SD card only (sheet 10).", "C40 input, C47 output (1 uF ceramic)."])
     # power LED (Justin, 2026-10-24): on +5V, so it goes dark while reset is held
     xl = 356.87

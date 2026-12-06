@@ -26,7 +26,7 @@ have no edge.
 | DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG | VGA J7 (pads from Assmann's drawing ASS 4897 CO; rows 2.54 mm apart) | 1-15, 0 the two board locks |
 | Jack_3.5mm_Tensility_54-00174_Horizontal | audio line out jack J6 | T (two legs), R1, R2, S |
 | USB_C_Receptacle_GCT_USB4125_6P_HandSolder | USB-C power J13 | A5 A9 A12 B5 B9 B12, S1 |
-| SW_Push_DPDT_E-Switch_TL2285 | rev B reset button SW2 (E-Switch TL2285OA, vertical, two poles) | 1-3 pole A, 4-6 pole B as the maker's drawing; pressed closes 2-3 and 4-5 |
+| SW_Push_DPDT_Angled_E-Switch_LC2255 | rev B reset button SW2 (E-Switch LC2255OANP, right angle, two poles; plunger out the board's left edge) | 1-3 pole A, 4-6 pole B as the maker's drawing (P020101); pressed closes 1-2 and 4-5; MP frame legs (both diagonals) |
 | Relay_SPDT_CIT_J107 | reset relay K1 (Omron G5LE-1 DC5 now; drawn for the CIT J107 first, same pads) | 1 COM, 2/5 coil, 3 NO, 4 NC (as the G5LE) |
 
 Copies of KiCad's own footprints, unchanged but for the 3D model path (and,
@@ -54,7 +54,7 @@ Silkscreen: the body outline in silk is cut back around the pads and holes
 (SILK_PAD_GAP) and stops SILK_EDGE_GAP inside the board edge on an edge
 connector, so DRC's silk-over-mask and silk-to-edge checks pass.
 
-Date: 2026-12-04
+Date: 2026-12-05
 """
 
 import os
@@ -444,14 +444,34 @@ def relay():
 
 
 def push_dpdt():
-    # E-Switch TL2285OA (drawing Q228500, "P.C.B. layout", seen from the component side): six 0.9 mm
-    # holes at 2.5 mm, the two rows 6.0 mm apart, terminals 4 5 6 in the top row over 1 2 3.
-    # Body 8 x 8 mm, 13.5 mm tall with the plunger; pressed closes 2-3 and 4-5.
-    pads = [pad(str(n), (n - 1) * 2.5, 0, 1.6, 0.9) for n in (1, 2, 3)]
-    pads += [pad(str(n), (n - 4) * 2.5, -6.0, 1.6, 0.9) for n in (4, 5, 6)]
-    footprint("SW_Push_DPDT_E-Switch_TL2285",
-              "E-Switch TL2285 push button, DPDT momentary, vertical, 8 x 8 mm, terminals 1-3 and 4-6 at 2.5 mm, rows 6 mm apart",
-              (-1.5, -7.0, 6.5, 1.0), pads, checked=True)
+    # E-Switch LC2255OANP (drawing P020101 rev C), right-angle push button, DPDT momentary.  Drawn with
+    # the plunger pointing -x and the body's front face at x 0.  "Recommend P.C.B. holes": eight 1.2 mm
+    # holes; the six contacts in two rows 3.0 mm apart at 3.2 mm pitch, the first 2.5 mm behind the
+    # front frame leg, and the frame legs 6.0 mm apart across and 11.4 mm apart along.  The legs sit on
+    # one diagonal, which the drawing does not tie to the plunger, so both diagonals get a hole.
+    # Terminals 3 and 6 are next to the plunger (front view), 3 on the +y side; released, the
+    # contacts close 2-3 and 5-6, pressed 1-2 and 4-5.  Body 12.0 x 7.2 mm, 9.6 mm tall; the
+    # plunger (3.3 mm square, a 6.5 mm flange 6 to 7 mm out) reaches 13.0 mm past the front face.
+    xs = {3: 2.5, 2: 5.7, 1: 8.9}
+    pads = [pad(str(n), x, 1.5, 2.0, 1.2) for n, x in xs.items()]
+    pads += [pad(str(n + 3), x, -1.5, 2.0, 1.2) for n, x in xs.items()]
+    pads += [pad("MP", x, y, 2.0, 1.2) for x in (0.0, 11.4) for y in (-3.0, 3.0)]
+    plunger = rect(-13.0, -1.65, 0.0, 1.65, "F.Fab", 0.1) + rect(-7.0, -3.25, -6.0, 3.25, "F.Fab", 0.1)
+    footprint("SW_Push_DPDT_Angled_E-Switch_LC2255",
+              "E-Switch LC2255 push button, DPDT momentary, right angle, body 12.0 x 7.2 mm, plunger 13.0 mm past the front face (x 0)",
+              (0.0, -3.6, 12.0, 3.6), pads, extra=plunger, crtyd=(-13.25, -4.25, 12.65, 4.25), checked=True)
+
+
+def okx_t5():
+    # Murata OKX-T/5-D12 step-down module (data sheet MDC_OKX-T/5-D12 Series.A02, "Recommended footprint
+    # (viewed from top)"): five 0.64 mm square pins in one row, pin 1 at the right, 2 and 3 at 2.54 and
+    # 5.08 mm, 4 and 5 at 17.78 and 20.32 mm; holes 0.94 mm (1.0 here); outline 23.37 x 7.62 mm with the
+    # pin row 1.52 mm from its edge and from the pin 1 end.  The module stands 10.2 mm tall.
+    xs = {1: 0.0, 2: -2.54, 3: -5.08, 4: -17.78, 5: -20.32}
+    pads = [pad(str(n), x, 0, 1.6, 1.0) for n, x in xs.items()]
+    footprint("Converter_DCDC_Murata_OKX-T5_SIP5",
+              "Murata OKX-T/5-D12 5 A step-down module, SIP-5 (1 VOUT, 2 TRIM, 3 GND, 4 VIN, 5 ON/OFF), 23.4 x 7.6 mm, 10.2 mm tall",
+              (-21.85, -6.1, 1.52, 1.52), pads, checked=True)
 
 
 def usb_c(extend=1.5):
@@ -561,6 +581,7 @@ def main():
     usb_c()
     relay()
     push_dpdt()
+    okx_t5()
     wifi_module()
     # J4 (Hirose DM1AA-SF-PEJ(82); the Kyocera 5638 went obsolete 2026-10-25) sits with
     # its card opening 15.45 mm past its origin on the left board edge

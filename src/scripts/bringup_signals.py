@@ -272,8 +272,7 @@ def run_video(step, bus=0xFF):
     """steps 3-5, 11 and 12: the video chips (steps 11 and 12 with LC7 low,
     no blank lines; random mode bytes may blank some).  Step 12: the memory
     control PLD's /RAM_OE (low in the low half of each video read, the map
-    clear so no CPU read is of RAM) and /WE with RUN high and RW grounded
-    (low in the low half of every other clock)"""
+    clear so no CPU read is of RAM)"""
     vid = Video(blank_rd=step >= 11, lc_from_bus=False, bus=bus)
     m = Meter()
     for clk in range(2 * FRAME):
@@ -304,7 +303,6 @@ def run_video(step, bus=0xFF):
             if step == 12:
                 m.add('Sync PIXEL_ENABLE (pin 19)', vid.pe)
                 m.add_pulse_low('Mem ctrl /RAM_OE (pin 18)', vid.pe)
-                m.add_pulse_low('Mem ctrl /WE (pin 16), RUN high, RW low', 1 - vid.pe)
         vid.clock(c)
     return m.rows()
 
