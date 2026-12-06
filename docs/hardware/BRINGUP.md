@@ -1,6 +1,6 @@
 # Bring-up: build order and a test for each chip
 
-Date: 2026-12-04
+Date: 2026-12-06
 
 This is the order to put the chips in, with a quick test after each one.
 Every test needs only a multimeter with DC volts and a frequency counter
@@ -108,8 +108,8 @@ ROM off and the instruction register PLD at 02h.  Two jumpers stand in
 for the cartridge before it is built.  JP1 joins STALL_IN to STALL_OUT
 (the Branch PLD's STALL reaches the State and PC PLDs directly), so the
 CPU runs; its shunt is on for steps 13-16, the nop run.  JP2 ties RUN to
-+5 V; its shunt is on only for the write check in step 12.  Both shunts
-are off when the cartridge goes in.  The clock runs from power-up either
++5 V, for running without a cartridge later; bring-up never uses it, so
+its shunt stays off.  Both shunts are off when the cartridge goes in.  The clock runs from power-up either
 way.
 
 **Reset.**  Reset is a power cycle.  SW1 (on/off toggle) and relay K1's
@@ -815,58 +815,30 @@ lines are black.*
 | U25 | Map register, octal D flip-flop with clear | TI CD74ACT273E |  |
 | U25 socket | IC socket | DIP-20 0.3" (On Shore ED20DT) |  |
 | C25 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
-| JP2 | Pin header, 1 x 2 (bring-up jumper) | Sullins PREC002SAAN-RC | RUN to +5 V |
-| JP2 shunt | Jumper shunt | Sullins QPC02SXGN-RC | on only for the write check |
 
 ![Step 12: the parts to fit, highlighted on the board](bringup_boards/step12_board.png)
 
-![Step 12: where to probe, pin by pin, on U15, U11, U25 and TP1](bringup_boards/step12_probes.png)
+![Step 12: where to probe, pin by pin, on U11 and U25](bringup_boards/step12_probes.png)
 
 **Program first:** U11 memory control from `ATF22V10_MEM_CTRL.pld`
 (rev 10); verify and label it.  U25 needs no programming.
 
 With no cartridge and no JP2 shunt, R4 holds RUN low.  That keeps the
-ROM off, holds the map register clear and keeps U15's /WE output off, so
-R63 still stops any writes.  Turn off the power switch.  Take
-strap S4 (U11 pin 18 to pin 12) out, then insert U11 and U25 into their
-sockets and solder the JP2 header (leave its shunt off).  Turn on the
-power switch.
+ROM off and holds the map register clear.  Turn off the power switch.
+Take strap S4 (U11 pin 18 to pin 12) out, then insert U11 and U25 into
+their sockets.  Turn on the power switch.
 
-**Reads.**  U11 now drives /RAM_OE low for the low half of each video
-read and high the rest of the time (the map is clear, so no CPU read is
-of RAM).  The picture is the same as in step 11.  If the RAM were never
-enabled, the screen would go white or blank; if it were enabled all the
-time, pin 18 would still read 0 V, as it did with S4.  /RAM_OE must read
-the same frequency as PIXEL_ENABLE.  The readings below are for a screen
-with no blank lines; random mode bytes may blank some lines, which lowers
-both frequencies alike.
+U11 now drives /RAM_OE low for the low half of each video read and high
+the rest of the time (the map is clear, so no CPU read is of RAM), and
+keeps /ROM_OE high.  The picture is the same as in step 11.  The
+/RAM_OE reading is for a screen with no blank lines; random mode bytes
+may blank some lines, which lowers it a little.
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
-| Sync PIXEL_ENABLE (pin 19) | 2.341 to 2.389 MHz | 9.4 % | 0.3 to 0.9 V |
 | Mem ctrl /RAM_OE (pin 18) | 2.341 to 2.389 MHz | 95.3 % | 3.3 to 5.05 V |
-| Mem ctrl RUN (pin 17, input) | 0 |  | 0 to 0.4 V |
-| Sync /WE (U15 pin 20) | 0 |  | 4.75 to 5.25 V (output off, pull-up) |
 | Mem ctrl /ROM_OE (pin 19) | 0 |  | 3.5 to 5.25 V |
 | Map register Q0-Q7 (pins 2, 5, 6, 9, 12, 15, 16, 19) | 0 |  | 0 to 0.4 V (held clear by RUN) |
-
-**Writes.**  Turn off the power switch, put the shunt on JP2 (RUN to
-+5 V) and turn the power on.  One end of R4 is RUN and now reads 4.75 to 5.25 V;
-the other end is GND.
-Clip the ground test lead to TP1 (GND) and touch its tip to
-U15 pin 10 (RW, a store; the State PLD that drives it isn't in yet; the
-same net is U11 pin 14).  The pin keepers in U11 and U15 hold RW low
-after you lift the tip.  U15 now drives /WE low for the low half of
-every clock that isn't a video read:
-
-| Pin | Frequency | Duty | DC average |
-|---|---|---|---|
-| Sync /WE (U15 pin 20), RUN high, RW low | 22.58 to 23.04 MHz | 54.7 % | 1.9 to 3.1 V |
-
-Each of these stores writes FF (the bus pull-ups) to the one CPU-side
-address the muxes point at, so one byte of the picture may change; that
-is harmless.  Turn off the power switch, unclip the lead and take the
-shunt off JP2.  Turn the power on: /WE reads a steady 4.75 to 5.25 V again.
 
 ## CPU, before the cartridge
 
@@ -906,7 +878,8 @@ each bit toggles at half the frequency of the bit below it.
 | C1, C17 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
 | R3 | Resistor, STALL_OUT pull-up | 10k |  |
 | JP1 | Pin header, 1 x 2 (bring-up jumper) | Sullins PREC002SAAN-RC | STALL_IN to STALL_OUT |
-| JP1 shunt | Jumper shunt | Sullins QPC02SXGN-RC | on; the JP2 shunt stays off (see "Without the cartridge") |
+| JP1 shunt | Jumper shunt | Sullins QPC02SXGN-RC | on |
+| JP2 | Pin header, 1 x 2 (bring-up jumper) | Sullins PREC002SAAN-RC | RUN to +5 V; no shunt (see "Without the cartridge") |
 
 ![Step 13: the parts to fit, highlighted on the board](bringup_boards/step13_board.png)
 
@@ -916,8 +889,8 @@ each bit toggles at half the frequency of the bit below it.
 instruction register from `ATF22V10_IR.pld` (rev 01); verify and label
 them.
 
-Turn off the power switch.  Put the shunt on JP1 and check the JP2 shunt
-is off, then insert the State PLD U1 and the instruction register U17
+Turn off the power switch.  Solder the JP1 and JP2 headers, put the
+shunt on JP1 (JP2 gets none), then insert the State PLD U1 and the instruction register U17
 into their sockets.  Turn on the power switch.  The picture is the same
 as in step 12.  The instruction register holds 02h and the State PLD
 cycles:

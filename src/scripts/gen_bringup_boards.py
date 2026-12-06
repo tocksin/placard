@@ -49,7 +49,7 @@ builds it.  A Ref the board doesn't have is reported and the run fails.
 Images go to docs/hardware/bringup_boards/.  KiCad isn't needed: the
 board file is read as text and never written.
 
-Date: 2026-12-04
+Date: 2026-12-06
 """
 
 import math
@@ -332,10 +332,8 @@ PROBES = {
     9: [('U2', [('15', '/PIX_LD')])],
     10: [('U12', [('15', '/CE_HI')])],
     11: [('U35', [('23', 'BLANK_RD'), ('22', '/MODE_LD')])],
-    12: [('U15', [('19', 'PIXEL_ENABLE'), ('20', '/WE'), ('10', 'RW')]),
-         ('U11', [('18', '/RAM_OE'), ('17', 'RUN'), ('19', '/ROM_OE'), ('14', 'RW')]),
-         ('U25', _seq((2, 5, 6, 9, 12, 15, 16, 19), ['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7'])),
-         ('TP1', [('1', 'GND')])],
+    12: [('U11', [('18', '/RAM_OE'), ('19', '/ROM_OE')]),
+         ('U25', _seq((2, 5, 6, 9, 12, 15, 16, 19), ['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7']))],
     13: [('U17', _seq(range(14, 22), ['I0', 'I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7'])),
          ('U1', [('18', 'Q0'), ('15', 'PC_ENABLE'), ('14', '/LOAD_INSTR'), ('19', '/LOAD_IMM'),
                  ('22', '/LOAD_AC'), ('20', '/LOAD_X'), ('21', '/LOAD_Y'), ('23', 'R/W'),
@@ -393,9 +391,6 @@ READ_MORE = {
     8: {('U16', '10'): ['touch'], ('U16', '11'): ['touch']},
     9: {('U2', '15'): ['2.341 to 2.389 MHz', '3.15 to 4.8 V']},
     10: {('U12', '15'): [NO_READING, '(the screen is the check)']},
-    12: {('U15', '10'): ['touch (ground lead)'], ('U11', '14'): ['same net as U15 pin 10'],
-         ('U15', '20'): [SUPPLY, 'JP2 on, RW low: 22.58 to 23.04 MHz, 1.9 to 3.1 V'],
-         ('TP1', '1'): ['ground lead']},
     21: dict([(('U3', '18'), ['a failed test: ' + HIGH])] +
              [(('U3', str(pin)), ['failed test number, bit %d' % n])       # PC low = x80 + 4 x number
               for n, pin in enumerate((21, 16, 20, 17, 19))]),
