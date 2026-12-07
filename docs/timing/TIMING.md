@@ -341,7 +341,9 @@ per 8-clock group, with the CPU held at the PC by STALL_OUT
   selects hold +2.05 ns and the slot data +1.37 ns after /WE.
 - **RAM address hold after /WE**: +0.5 from the datasheets, +0.75 on the
   board; it rests on the CLK_E lead (≥ 420 mm of track).
-- **Line code register** (CD74HCT377): copies the mode byte from the pixel
+- **Line code register** (SN74F377AN on rev A; the CD74HCT377E first chosen
+  cannot clock at 25.175 MHz on this board, its minimum clock pulse is
+  20 ns): copies the mode byte from the pixel
   buffer with /E from /MODE_LD in blanking; the pixel buffer holds the
   byte for several clocks around it.
 

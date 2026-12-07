@@ -69,13 +69,15 @@ them; the step says so.  Each strap is described in the step that puts
 it in and the step that takes it out.  The steps add chips one at a
 time, and nothing is taken out again.
 
-**Two kinds of 377.**  The board has six octal D flip-flops with enable
-of two types that share a pinout: five 74F377 (U18-U22, marked
-SN74F377AN) and one 74HCT377 (U23 only, marked CD74HCT377E).  The
-silkscreen above each socket says which one goes there.  Read the marking
-on the chip before you insert it.  A swap damages nothing, but an HCT377
-in U18-U22 is too slow for the CPU and video, and an F377 in U23 makes
-the row tint weak.
+**All six 377s are 74F377.**  The board has six octal D flip-flops with
+enable, U18-U23, and every one is an SN74F377AN.  The rev A silkscreen
+above U23's socket says 74HCT377: ignore it.  A CD74HCT377E there never
+loads (found on the first build, 2026-12-07): it needs a clock pulse at
+least 20 ns wide and this board's 25.175 MHz clock gives it far less, so
+the register keeps whatever it woke up with.  The whole screen then
+shows one mode instead of a mode per line, or stays black if bit 7
+happened to wake up set.  An F377 in U23 makes the row tint weaker than
+designed, which is the price on rev A.
 
 **Two kinds of diode.**  The Schottky diodes (D1-D6, D8-D11, D19) are
 1N5817s in a black body; the six 1N4148s (D12-D17, row tint) are glass.
@@ -652,8 +654,7 @@ mux's wiring or its H or V input.
 ![Step 8: where to probe, pin by pin, on U15 and U16](bringup_boards/step08_probes.png)
 
 U31 and U22 need no programming.  U22 must be marked SN74F377AN (the
-silkscreen above its socket says 74F377), not the CD74HCT377E that goes
-in U23.
+silkscreen above its socket says 74F377).
 
 The video now reads the RAM.  Nothing may write it, and two resistors
 see to that: R4 pulls RUN down to GND, U15 lets go of /WE while RUN is
@@ -772,7 +773,7 @@ now across the whole screen.*
 | Ref | Part | Value or part number | Note |
 |---|---|---|---|
 | U35 | PLD, audio and mode slots | ATF22V10C-7PX, programmed from `ATF22V10_AUDIO.pld` |  |
-| U23 | Line code register, octal D flip-flop | TI CD74HCT377E | socket fitted at step 6 |
+| U23 | Line code register, octal D flip-flop | TI SN74F377AN | socket fitted at step 6; the rev A silkscreen says 74HCT377, fit the F377 |
 | U35 socket | IC socket | DIP-24 0.3" (On Shore ED241DT) |  |
 | C35 | Capacitor | 100 nF ceramic (TDK FG28X7R1H104KNT00) |  |
 | R56-R58 | Resistor, row tint | 910 ohm |  |
@@ -785,7 +786,9 @@ now across the whole screen.*
 
 **Program first:** U35 audio and mode slots from `ATF22V10_AUDIO.pld`
 (rev 04); verify and label it.  U23 needs no programming; it is the
-one CD74HCT377E (the silkscreen above its socket says 74HCT377).
+an SN74F377AN like the other five (the rev A silkscreen above its
+socket says 74HCT377; a CD74HCT377E does not work there, see "All six
+377s are 74F377" near the top).
 
 Turn off the power switch.  Take straps S1 (U23 pin 19 to pin 10) and S2
 (pin 20 to pin 12) out, then insert U35 and U23 into their sockets.  Turn
@@ -802,6 +805,12 @@ different picture.
 *Step 11, an example: each line has its own random mode byte, so color
 modes, tints and line repeats change from line to line and about half the
 lines are black.*
+
+If every line is in the same mode (plain black and white noise, or one
+color mode all the way down, changing only when you power off and on), or
+the screen is black, the line code register is not loading: check that
+U23 is an SN74F377AN and not a CD74HCT377E, then /MODE_LD at its pin 1
+and the clock at its pin 11.
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
