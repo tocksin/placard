@@ -783,7 +783,12 @@ def probe_closeup(parts, probes, step, path, reads=None):
     k = 0.2                                   # inches per mm
     NAME = 0.5                                # mm of label per character, at the font used
     panels = []
-    for ref, pins in probes:
+    # left to right as the parts sit on the board, so the close-up matches
+    # the layout (Justin, 2026-12-07)
+    def _cx(rp):
+        bb = parts[rp[0]].box()
+        return ((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)
+    for ref, pins in sorted(probes, key=_cx):
         p = parts[ref]
         b = p.box()
         w, h = b[2] - b[0], b[3] - b[1]
