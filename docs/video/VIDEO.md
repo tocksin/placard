@@ -289,8 +289,14 @@ the pixel buffer outputs, and its /E is /MODE_LD from the audio slot PLD
 buffer on clocks 2-7 of group 45 and holds it until group 45 of the next
 line, so it is steady through all the active video.  Q1:Q0 go to the color
 decoder, Q3:Q2 back to the audio slot PLD for the line repeat, Q6:Q4 to the
-row tint resistors and Q7 to the H counter PLD (blank line).  It is a
-74HCT377 because the tint resistors need about 3 mA from a high output.  The order
+row tint resistors and Q7 to the H counter PLD (blank line).  It was
+designed as a 74HCT377 because the tint resistors want about 3 mA from a
+high output, but on the first rev A board (2026-12-07) a CD74HCT377E
+never loaded: the part needs a clock pulse of at least 20 ns, half a
+25.175 MHz period is 19.9 ns, and the board's clock is a slow triangle
+that spends only about 7 ns below the part's threshold.  Rev A boards
+fit an SN74F377AN, which clocks correctly and gives a weaker tint (see
+[Row tint](#row-tint)).  The order
 on each line is: group 45 mode byte, group 46/47 audio sample, start of
 group 48 the DAC register copies the sample (H_VIDEO_ACTIVE rises), group 48
 first pixel.  The audio read replaces the mode byte in the pixel buffer, but
@@ -378,7 +384,7 @@ It adds to the color, it does not remap it, and it can only lift.
 
 | | |
 |---|---|
-| Chips added | none (the line code register is a 74HCT377) |
+| Chips added | none |
 | Parts | per channel: 910 Ω, 1N5817, two 1N4148 in series (3 resistors, 3 1N5817, 6 1N4148), all through-hole |
 | Level | about 200 mV on black, about 155 mV on full white (the DAC load is about 65 Ω) |
 
@@ -405,6 +411,14 @@ the bench with all three tint bits set.
 
 **Level spread.**  The lift follows the 74HCT377's VOH: 175-220 mV for VOH
 4.0-4.7 V.
+
+**Rev A as built: 74F377.**  The figures above are for the 74HCT377 the
+circuit was designed around.  That part cannot be used on rev A (it does
+not clock, see "How it is kept"), so U23 is an SN74F377AN.  Its high
+level is about 3.2 to 3.4 V and it is only rated to source 1 mA, so the
+lift is an estimated 60 % of the designed one (about 2 mA, 120-130 mV on
+black; not measured).  Lowering R56-R58 from 910 Ω would bring it back
+up; not tried.
 
 A mock-up of the look is in the project files (video/line_tint_mockup.png,
 "strong" column).
