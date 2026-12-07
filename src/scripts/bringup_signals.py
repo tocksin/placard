@@ -18,9 +18,9 @@ BRINGUP.md are this script's output:
     python3 bringup_signals.py            all tables (markdown)
     python3 bringup_signals.py --step 4   one step
 
-Signals that change inside a clock (the memory control PLD's /RAM_OE,
-/ROM_OE and /WE are low only in the low half of the clock) are counted
-with a 50 % clock.
+Signals that change inside a clock (/WE is low only in the low half of
+the clock) are counted with a 50 % clock.  Since memory control revision
+11, /RAM_OE and /ROM_OE are low for the whole clock of a read.
 
 Tolerances (2026-12-03, from the first build: every reading in the guide
 is a range, not a nominal value).  A frequency is given +/- F_TOL around
@@ -271,7 +271,7 @@ def table(rows, title):
 def run_video(step, bus=0xFF):
     """steps 3-5, 11 and 12: the video chips (steps 11 and 12 with LC7 low,
     no blank lines; random mode bytes may blank some).  Step 12: the memory
-    control PLD's /RAM_OE (low in the low half of each video read, the map
+    control PLD's /RAM_OE (low for the whole clock of each video read, the map
     clear so no CPU read is of RAM)"""
     vid = Video(blank_rd=step >= 11, lc_from_bus=False, bus=bus)
     m = Meter()
@@ -302,7 +302,7 @@ def run_video(step, bus=0xFF):
                 m.add('Audio /MODE_LD (pin 22)', 1 - c['mode_ld'])
             if step == 12:
                 m.add('Sync PIXEL_ENABLE (pin 19)', vid.pe)
-                m.add_pulse_low('Mem ctrl /RAM_OE (pin 18)', vid.pe)
+                m.add('Mem ctrl /RAM_OE (pin 18)', 1 - vid.pe)     # whole clock of a video read (memory control rev 11)
         vid.clock(c)
     return m.rows()
 

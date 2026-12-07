@@ -119,6 +119,11 @@ While RUN is low (the cartridge or a slot-1 boot card is loading) the
 Sync PLD lets go of /WE (WE.OE = RUN) and a 10k pull-up holds it high; a
 boot card drives it then ([EXPANSION.md](EXPANSION.md), "Booting from slot 1").
 
+(Since memory control revision 11 a read enable is low for the whole
+clock of a read, not only its low half; the clock on the rev A board
+was not fit to gate it, see [TIMING.md](../timing/TIMING.md).  What
+follows describes the write, and the reads as first designed.)
+
 Every memory cycle, read or write, uses only the low half of the clock.  The
 address and source bus have the whole high half to settle, and /WE returns
 high at the rising edge, before the state, address and data change (the

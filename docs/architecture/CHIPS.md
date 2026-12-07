@@ -23,7 +23,7 @@ ordering.
 | 8 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Address mux, bits 3:2 and 11:10 (`ATF22V10_QUAD_MUX.pld`) |
 | 9 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Address mux, bits 5:4 and 13:12 (`ATF22V10_QUAD_MUX.pld`) |
 | 10 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Address mux, bits 7:6 and 15:14 (`ATF22V10_QUAD_MUX.pld`) |
-| 11 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Memory control: /RAM_OE, /ROM_OE from the map, in the low half of the clock; /ROM_OE only while RUN from the cartridge is high (`ATF22V10_MEM_CTRL.pld`) |
+| 11 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Memory control: /RAM_OE, /ROM_OE from the map, for the whole clock of a read (revision 11; in the low half of the clock before); /ROM_OE only while RUN from the cartridge is high (`ATF22V10_MEM_CTRL.pld`) |
 | 12 | ATF22V10C-7PX | PLD (22V10, 24-pin) | I/O decode: upper 32K /CE_HI (from PIXEL_ENABLE, PC_ENABLE, Y_ENABLE, H9, PC15, Y7) and the x5000-x53FF strobes (`ATF22V10_IO_DECODE.pld`) |
 | 13 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Video H counter: H9:H3, HSYNC, horizontal active, blank line from mode byte bit 7 (`ATF22V10_HCOUNT.pld`) |
 | 14 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Video V counter: V9:V0 (`ATF22V10_VCOUNT.pld`) |
