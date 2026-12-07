@@ -372,7 +372,7 @@ its socket isn't in until step 3):
 
 ![Step 3: where to probe, pin by pin, on U15](bringup_boards/step03_probes.png)
 
-**Program first:** U15 Sync from `ATF22V10_SYNC.pld` (rev 12); verify
+**Program first:** U15 Sync from `ATF22V10_SYNC.pld` (rev 14); verify
 and label it.
 
 Turn off the power switch.  Insert U15 into its socket.  Turn on the
@@ -388,7 +388,9 @@ power switch.  The Sync PLD's H2:H0 count the clock by themselves.
 The three counter bits H2:H0 are the whole check: they show U15 is
 programmed, the right way round and clocked.  CLK_E is the clock straight
 from X1, before the long track that takes it to every other chip (CPU.md,
-"RAM write timing"); U15 makes the RAM's /WE from it.  /WE and the RUN
+"RAM write timing").  U15 no longer uses it (since rev 14): on a rev A
+board this tap is not a clean clock, and a frequency counter may read
+up to three times the figure above there (step 12 has the story).  /WE and the RUN
 input that switches it are not read here: nothing holds them at a level
 until R4 and R63 go in with the RAM at step 8, and H2:H0 don't depend on
 them.
@@ -849,8 +851,9 @@ every other chip uses, is clean.  The fix, as done on the first board:
 With that, U11 gives up the 3 ns head start the design meant it to
 have ([TIMING.md](../timing/TIMING.md)).  The first board shows the
 right picture without it.  The Sync PLD's pin 9 is on the same tap and
-shapes the RAM write pulse; what to do about it is not settled, and it
-matters from step 17 on.
+shaped the RAM write pulse up to rev 12 of its file.  Rev 14 makes /WE
+from CLK alone, so a U15 labeled r12 has to be programmed again before
+step 17, the first step that writes the RAM.
 
 U11 now drives /RAM_OE low for the low half of each video read and high
 the rest of the time (the map is clear, so no CPU read is of RAM), and

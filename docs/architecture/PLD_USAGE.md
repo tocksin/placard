@@ -1,6 +1,6 @@
 # PLD usage: unused pins and product terms
 
-Date: 2026-11-17. Taken from `src/pld/*.pld` on main (rev A).  The five rev B sources in `src/pld/rev_b/` are in [Rev B](#rev-b) at the end.
+Date: 2026-12-07. Taken from `src/pld/*.pld` on main (rev A).  The five rev B sources in `src/pld/rev_b/` are in [Rev B](#rev-b) at the end.
 
 The main board has 20 ATF22V10C chips built from 15 PLD sources, and the ROM cartridge one more (`ATF22V10_CART.pld`). Each 22V10 has 12 dedicated inputs (pins 1-11 and 13; pin 1 is also the register clock) and 10 I/O pins (14-23), each with an output macrocell (OLMC) of 8, 10, 12, 14, 16, 16, 14, 12, 10 or 8 product terms. An I/O pin used as an input gives up its cell's terms. Every chip also has one asynchronous reset (AR) and one synchronous preset (SP) term shared by all registers, and each cell has its own output-enable term.
 
@@ -198,7 +198,7 @@ Only CLK and EN are used: pins 3-11 and 13 (ten inputs) are free. All ten output
 
 ### `ATF22V10_SYNC.pld` (#15)
 
-Pins 21 and 22 are free. Pin 20 is the RAM /WE (1 term, plus the RUN output enable term, which is separate), made from the early clock tap CLK_E on pin 9 (pins 10 and 11 are RW and RUN). The logic is light: 16 of 98 terms. The VSYNC pin is declared active low (!VSYNC, like !HSYNC), so its equation is 1 term.
+Pins 21 and 22 are free. Pin 20 is the RAM /WE (1 term, plus the RUN output enable term, which is separate), made from CLK since revision 14 (the early clock tap CLK_E on pin 9 is no longer used; pins 10 and 11 are RW and RUN). The logic is light: 16 of 98 terms. The VSYNC pin is declared active low (!VSYNC, like !HSYNC), so its equation is 1 term.
 
 | Pin | Terms in cell | Signal | Use | Terms used | Spare |
 |---:|---:|---|---|---:|---:|

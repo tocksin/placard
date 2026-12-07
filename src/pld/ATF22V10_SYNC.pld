@@ -1,7 +1,7 @@
 Name     VGA_SYNC;
 PartNo   01;
-Date     2026-11-03;
-Revision 12;
+Date     2026-12-07;
+Revision 14;
 Designer Justin;
 Company  ;
 Assembly ;
@@ -33,7 +33,7 @@ PIN 8  = H_VIDEO_ACTIVE;
 /* RAM write strobe inputs (revision 10; pins 9-11 were the
    PC_ENABLE, Y_ENABLE and X_ENABLE inputs of the address mux
    control, which went to the mux PLDs themselves) */
-PIN 9  = CLK_E;           /* early clock tap: X1 before the 500 mm of track to every other chip */
+PIN 9  = CLK_E;           /* early clock tap: X1 before the 500 mm of track to every other chip; not used since revision 14 */
 PIN 10 = RW;              /* State PLD pin 23, 0 = store */
 PIN 11 = RUN;             /* ROM cartridge: low while it loads */
 
@@ -293,7 +293,25 @@ VSYNC = V9 & !V_VIDEO_ACTIVE & V4 & !V3 & V2 & !V1;
    It is a separate term, so WE uses 1 of the pin's product terms.
 */
 
-WE = !CLK_E & !CLK & !RW & !PIXEL_ENABLE;   /* revision 11: & !CLK */
+/* Revision 14 (rev A board, 2026-12-07): CLK_E is out of the
+   equation.  On the first rev A board the CLK_E tap (pin 9) was not a
+   usable clock: the delay track ends in the whole CLK network, which
+   sends every edge back inverted, and the tap crosses its threshold
+   three times per cycle (docs/timing/TIMING.md).  A /WE made from it
+   would be chopped up.  So /WE now falls and rises with CLK alone:
+
+       /WE low while CLK = 0, RW = 0 and PIXEL_ENABLE = 0
+
+   The write ends about 3 ns later than revisions 10 to 12 meant it
+   to: /WE is high at most 7.5 ns after the edge, against an address
+   that can change 5 ns after it at the earliest (tCO min 2 + mux tPD
+   min 3), so the address hold is no longer met on worst-case figures
+   (-2.5 ns); typical parts meet it.  The write pulse is the full low
+   half.  Pin 9 is still wired to CLK_E on the board and is not used.
+   (Revision 13 is the rev B board's file, src/pld/rev_b; it still has
+   the CLK_E term.) */
+
+WE = !CLK & !RW & !PIXEL_ENABLE;   /* revision 14: no CLK_E */
 WE.OE = RUN;
 
 
@@ -316,4 +334,5 @@ WE.OE = RUN;
    clear by its /MR anyway.  MAP_WR uses 1 product term.
 */
 
-MAP_WR = !CLK_E & !CLK & !RW & !PIXEL_ENABLE & P0;
+/* Revision 14: no CLK_E, as /WE above. */
+MAP_WR = !CLK & !RW & !PIXEL_ENABLE & P0;
