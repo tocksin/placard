@@ -109,7 +109,8 @@ for the cartridge before it is built.  JP1 joins STALL_IN to STALL_OUT
 (the Branch PLD's STALL reaches the State and PC PLDs directly), so the
 CPU runs; its shunt is on for steps 13-16, the nop run.  JP2 ties RUN to
 +5 V, for running without a cartridge later; bring-up never uses it, so
-its shunt stays off.  Both shunts are off when the cartridge goes in.  The clock runs from power-up either
+no step fits it: solder its header whenever you like and leave the shunt
+off.  Both shunts are off when the cartridge goes in.  The clock runs from power-up either
 way.
 
 **Reset.**  Reset is a power cycle.  SW1 (on/off toggle) and relay K1's
@@ -902,7 +903,6 @@ each bit toggles at half the frequency of the bit below it.
 | R3 | Resistor, STALL_OUT pull-up | 10k |  |
 | JP1 | Pin header, 1 x 2 (bring-up jumper) | Sullins PREC002SAAN-RC | STALL_IN to STALL_OUT |
 | JP1 shunt | Jumper shunt | Sullins QPC02SXGN-RC | on |
-| JP2 | Pin header, 1 x 2 (bring-up jumper) | Sullins PREC002SAAN-RC | RUN to +5 V; no shunt (see "Without the cartridge") |
 
 ![Step 13: the parts to fit, highlighted on the board](bringup_boards/step13_board.png)
 
@@ -912,8 +912,8 @@ each bit toggles at half the frequency of the bit below it.
 instruction register from `ATF22V10_IR.pld` (rev 01); verify and label
 them.
 
-Turn off the power switch.  Solder the JP1 and JP2 headers, put the
-shunt on JP1 (JP2 gets none), then insert the State PLD U1 and the instruction register U17
+Turn off the power switch.  Solder the JP1 header, put the shunt on
+JP1 (JP2 stays without one), then insert the State PLD U1 and the instruction register U17
 into their sockets.  Turn on the power switch.  The picture is the same
 as in step 12.  The instruction register holds 02h and the State PLD
 cycles:
