@@ -1,6 +1,6 @@
 # Timing at 25.175 MHz
 
-Date: 2026-11-03
+Date: 2026-12-07
 
 This is the worst-case timing of the Placard as it is built: the PLD
 sources in `src/pld`, the parts in [CHIPS.md](../architecture/CHIPS.md),
@@ -16,6 +16,39 @@ muxes), [WE_TIMING.md](WE_TIMING.md) (the RAM write strobe),
 [XY_TIMING.md](XY_TIMING.md) (X/Y-indexed addresses).
 
 ## Summary
+
+> **Rev A as built (2026-12-07): the CLK_E lead does not exist.**  This
+> document counts the 506 mm track from X1 to NT2 as a plain 3 ns delay
+> and clocks U11 and the Sync PLD's pin 9 from the tap in front of it.
+> On the first board that tap is not a usable clock.  The track ends in
+> the whole CLK network (19 pins, a few hundred pF), which reflects each
+> edge inverted; it is back at the tap 6.6 ns later, and U11 pin 1
+> crosses its threshold three times per cycle.  /RAM_OE was 5 ns wide
+> and nothing was read from RAM.  CLK itself is clean (25.2 MHz, 15 ns
+> edges at U18).  A 47 ohm resistor and capacitor from CLK to GND at U18
+> did not change the tap.  With U11 pin 1 wired to CLK instead (a
+> carrier socket, [BRINGUP.md](../hardware/BRINGUP.md) step 12) the
+> board reads RAM again.
+>
+> What that does to the figures below, from `budgets.py` on the routed
+> board with U11 clocked at U1's CLK pin (worst case, 50 % duty):
+>
+> | Check | With the lead (as written below) | U11 on CLK |
+> |---|---:|---:|
+> | Fetch from RAM through /RAM_OE | +3.20 | -0.84 |
+> | Fetch from the cartridge ROM through /ROM_OE | +2.56 | -1.49 |
+> | Operand from RAM, X/Y-indexed read | +5.11 | +1.06 |
+> | Operand from the cartridge ROM | +4.45 | +0.40 |
+> | Zero-page read | +1.81 | +1.06 |
+> | Video read into the pixel buffer | +6.12 | +2.07 |
+>
+> The two fetches miss by about 1 ns with every part at its datasheet
+> worst; typical parts are about twice as fast, and the first board
+> works.  The write checks (/WE on the Sync PLD, which still uses pin 9)
+> have not been measured or redone; every figure below that rests on
+> the lead (the /OE reads, the end of write, the address and select
+> holds after /WE) is not true of a rev A board.  The fix for rev B is
+> open ([RELEASES.md](../hardware/RELEASES.md)).
 
 From the datasheets, every path meets 25.175 MHz with a 50 % clock.
 Since I/O decode PLD revision 07 the I/O selects come straight from the
