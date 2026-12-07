@@ -1,6 +1,6 @@
 # CPU operations
 
-Date: 2026-11-17
+Date: 2026-12-07
 
 The CPU in this system is made of logic gates and registers.  The CPU 
 interfaces to the memory space (RAM/ROM) by outputting a memory address, and 
@@ -100,10 +100,14 @@ early clock tap CLK_E and PIXEL_ENABLE, and the memory control PLD
 
     WRITE   = !RW & !PIXEL_ENABLE
     READ    = (RW & !SRC_EN) # PIXEL_ENABLE   (SRC_EN: EXEC, see "One data bus")
-    /WE     low when CLK_E = 0 and WRITE       (Sync PLD)
+    /WE     low when CLK = 0 and WRITE         (Sync PLD, revision 14)
     /RAM_OE low when CLK = 0 and READ of a RAM section
     /ROM_OE low when CLK = 0 and READ of a ROM section
 
+(Up to Sync PLD revision 12, /WE used the early tap CLK_E instead, as
+described next.  On the rev A board that tap is not a usable clock, so
+revision 14 uses CLK and the 3 ns below are not there:
+[TIMING.md](../timing/TIMING.md).)
 CLK_E is the clock as it leaves the oscillator; every other chip gets it
 through at least 420 mm of track (500 mm nominal, about 3 ns) more, so /WE
 rises about 3 ns before the rest of the board sees the edge and is back

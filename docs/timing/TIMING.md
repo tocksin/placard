@@ -44,8 +44,11 @@ muxes), [WE_TIMING.md](WE_TIMING.md) (the RAM write strobe),
 >
 > The two fetches miss by about 1 ns with every part at its datasheet
 > worst; typical parts are about twice as fast, and the first board
-> works.  The write checks (/WE on the Sync PLD, which still uses pin 9)
-> have not been measured or redone; every figure below that rests on
+> works.  Sync PLD revision 14 takes CLK_E out of /WE and /MAP_WR as
+> well, so a write ends about 3 ns later: by hand, the address hold and
+> the I/O select hold after /WE go from about +0.8 to about -2.7 ns at
+> datasheet worst case (typical parts meet them), and the write pulse
+> gets longer.  Those have not been run through the script; every figure below that rests on
 > the lead (the /OE reads, the end of write, the address and select
 > holds after /WE) is not true of a rev A board.  The fix for rev B is
 > open ([RELEASES.md](../hardware/RELEASES.md)).

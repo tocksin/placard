@@ -1,6 +1,6 @@
 # Chip list
 
-Date: 2026-11-17
+Date: 2026-12-07
 
 Every chip in the Placard, one chip per line.  The numbers are the U
 numbers on the schematic and the board; numbers missing from the list are
@@ -27,7 +27,7 @@ ordering.
 | 12 | ATF22V10C-7PX | PLD (22V10, 24-pin) | I/O decode: upper 32K /CE_HI (from PIXEL_ENABLE, PC_ENABLE, Y_ENABLE, H9, PC15, Y7) and the x5000-x53FF strobes (`ATF22V10_IO_DECODE.pld`) |
 | 13 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Video H counter: H9:H3, HSYNC, horizontal active, blank line from mode byte bit 7 (`ATF22V10_HCOUNT.pld`) |
 | 14 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Video V counter: V9:V0 (`ATF22V10_VCOUNT.pld`) |
-| 15 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Video sync: H2:H0 (also the color decoder's pixel select), /VSYNC, VIDEN, PIXEL_ENABLE, and the RAM /WE from the early clock tap CLK_E on pin 9 (`ATF22V10_SYNC.pld`) |
+| 15 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Video sync: H2:H0 (also the color decoder's pixel select), /VSYNC, VIDEN, PIXEL_ENABLE, and the RAM /WE (`ATF22V10_SYNC.pld`; the early clock tap CLK_E on pin 9 is not used since revision 14) |
 | 16 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Color decoder: pixel byte and line code to VGA RGB (`ATF22V10_COLORDECODER.pld`) |
 | 17 | ATF22V10C-7PX | PLD (22V10, 24-pin) | Instruction register: loads the opcode on /LOAD_INSTR, holds 02h (`ld ac, ac`) while RUN is low so the CPU only walks the image while the cartridge loads (`ATF22V10_IR.pld`) |
 | 18 | SN74F377AN | Octal D flip-flop with enable | D register (immediate / memory operand) |

@@ -1,6 +1,6 @@
 # VGA Timing Generator
 
-Date: 2026-11-17
+Date: 2026-12-07
 
 ## Overview
 
@@ -156,7 +156,7 @@ not in pin order.  The source names them Q9:Q0.
 ## Sync Decoder / Pixel counter PLD
 
 ### Function
-The Sync Decoder / Pixel Counter PLD (`ATF22V10_SYNC.pld`, revision 12)
+The Sync Decoder / Pixel Counter PLD (`ATF22V10_SYNC.pld`, revision 14)
 contains the three lowest horizontal count bits.  These bits select the
 individual pixel within an 8-pixel video byte, and go straight to the color
 decoder.  They run two clocks behind the H counter's group: H2:H0 is 110 in
@@ -168,8 +168,10 @@ It also generates:
 - VSYNC
 - VIDEN, the color decoder's video enable (registered)
 - PIXEL_ENABLE, the video read (registered)
-- The RAM write strobe /WE: it falls with CLK and rises on the early clock
-  tap CLK_E (revision 11; from CLK_E alone in revision 10, the address-mux
+- The RAM write strobe /WE: low for the low half of CLK on a store
+  (revision 14; up to revision 12 it rose on the early clock tap CLK_E,
+  which turned out not to be a usable clock on the rev A board, see
+  [TIMING.md](../timing/TIMING.md); before revision 10, the address-mux
   selects ADDR_SEL, ADDR_SEL_HI and ADDR_SEL_LO before)
 - The ROM/RAM map register clock /MAP_WR: /WE's term gated by the I/O
   decode PLD's /P0 (revision 12; it was in the I/O decode PLD before)
@@ -201,7 +203,7 @@ video reads.
 | 6 | `V2` | Input | Vertical count bit 2 |
 | 7 | `V1` | Input | Vertical count bit 1 |
 | 8 | `H_VIDEO_ACTIVE` | Input | Horizontal active-video state (H counter PLD pin 22) |
-| 9 | `CLK_E` | Input | Early clock tap: X1 before the 420 mm or more of track to every other chip |
+| 9 | `CLK_E` | Input | Early clock tap: X1 before the 420 mm or more of track to every other chip; not used since revision 14 |
 | 10 | `RW` | Input | State PLD pin 23, 0 = store |
 | 11 | `RUN` | Input | From the cartridge |
 | 12 | `GND` | Power | Ground |
@@ -214,7 +216,7 @@ video reads.
 | 19 | `PIXEL_ENABLE` | Output | Video read, clock 1 of each group (registered) |
 | 20 | `/WE` | Output | RAM write strobe, low in the low half of a store clock; floats while RUN is low |
 | 21 | `/P0` | Input | Page x50 select from the I/O decode PLD (revision 07) |
-| 22 | `/MAP_WR` | Output | ROM/RAM map register write: `!CLK_E & !CLK & !RW & !PIXEL_ENABLE & P0` (Sync revision 12) |
+| 22 | `/MAP_WR` | Output | ROM/RAM map register write: `!CLK & !RW & !PIXEL_ENABLE & P0` (Sync revision 14) |
 | 23 | `V_VIDEO_ACTIVE` | Output | Vertical active region, counts 544-1023 (registered) |
 | 24 | `VCC` | Power | +5 V |
 
@@ -235,9 +237,9 @@ PIXEL_ENABLE.D = (V_VIDEO_ACTIVE & H_VIDEO_ACTIVE # BLANK_RD) & H2 & H1 & !H0;
 
 VSYNC = V9 & !V_VIDEO_ACTIVE & V4 & !V3 & V2 & !V1;      /* counts 532-533; pin declared !VSYNC */
 
-WE = !CLK_E & !CLK & !RW & !PIXEL_ENABLE;   /* pin declared !WE; WE.OE = RUN (revision 11: & !CLK) */
+WE = !CLK & !RW & !PIXEL_ENABLE;   /* pin declared !WE; WE.OE = RUN (revision 14: no CLK_E) */
 
-MAP_WR = !CLK_E & !CLK & !RW & !PIXEL_ENABLE & P0;   /* pin declared !MAP_WR (revision 12) */
+MAP_WR = !CLK & !RW & !PIXEL_ENABLE & P0;   /* pin declared !MAP_WR (revision 14) */
 ```
 
 (The equations are written compactly here; the source spells them out.)
