@@ -1,6 +1,6 @@
 # Bring-up: build order and a test for each chip
 
-Date: 2026-12-06
+Date: 2026-12-07
 
 This is the order to put the chips in, with a quick test after each one.
 Every test needs only a multimeter with DC volts and a frequency counter
@@ -827,6 +827,30 @@ With no cartridge and no JP2 shunt, R4 holds RUN low.  That keeps the
 ROM off and holds the map register clear.  Turn off the power switch.
 Take strap S4 (U11 pin 18 to pin 12) out, then insert U11 and U25 into
 their sockets.  Turn on the power switch.
+
+**Rev A boards: U11 needs its clock from CLK (found on the first build,
+2026-12-06).**  The board wires U11 pin 1 to CLK_E, the early clock tap
+beside the oscillator.  That tap does not carry a usable clock: each
+edge comes back from the far end of the 506 mm delay track 6.6 ns later
+and upside down, so pin 1 crosses its threshold three times per cycle
+(a scope reads about 75 MHz there).  /RAM_OE then pulses for 5 ns
+instead of 20, the RAM never gets its byte onto the bus, and the screen
+goes blank at this step although the sync is still there.  CLK, which
+every other chip uses, is clean.  The fix, as done on the first board:
+
+- Take a spare 24-pin socket as a carrier and bend its pin 1 straight
+  out sideways, so that pin stays out of the board's socket.
+- Solder a thin insulated wire to the bent pin.  The other end goes to
+  CLK: pin 1 of any PLD socket on CLK (U1, U3, U4), or pin 11 of U18.
+  On the first board the wire is pushed into an empty socket's CLK pin
+  for now; a soldered place for it has not been chosen yet.
+- Plug U11 into the carrier and the carrier into U11's socket.
+
+With that, U11 gives up the 3 ns head start the design meant it to
+have ([TIMING.md](../timing/TIMING.md)).  The first board shows the
+right picture without it.  The Sync PLD's pin 9 is on the same tap and
+shapes the RAM write pulse; what to do about it is not settled, and it
+matters from step 17 on.
 
 U11 now drives /RAM_OE low for the low half of each video read and high
 the rest of the time (the map is clear, so no CPU read is of RAM), and
