@@ -17,41 +17,47 @@ muxes), [WE_TIMING.md](WE_TIMING.md) (the RAM write strobe),
 
 ## Summary
 
-> **Rev A as built (2026-12-07): the CLK_E lead does not exist.**  This
-> document counts the 506 mm track from X1 to NT2 as a plain 3 ns delay
-> and clocks U11 and the Sync PLD's pin 9 from the tap in front of it.
-> On the first board that tap is not a usable clock.  The track ends in
-> the whole CLK network (19 pins, a few hundred pF), which reflects each
-> edge inverted; it is back at the tap 6.6 ns later, and U11 pin 1
-> crosses its threshold three times per cycle.  /RAM_OE was 5 ns wide
-> and nothing was read from RAM.  CLK itself is clean (25.2 MHz, 15 ns
-> edges at U18).  A 47 ohm resistor and capacitor from CLK to GND at U18
-> did not change the tap.  With U11 pin 1 wired to CLK instead (a
-> carrier socket, [BRINGUP.md](../hardware/BRINGUP.md) step 12) the
-> board reads RAM again.
+> **Rev A as built (2026-12-07): no early clock, and no clock in the
+> read enables.**  This document counts the 506 mm track from X1 to NT2
+> as a plain 3 ns delay, clocks U11 and the Sync PLD's pin 9 from the
+> tap in front of it, and has the memories drive the bus only in the low
+> half of the clock.  On the first board none of that held:
 >
-> What that does to the figures below, from `budgets.py` on the routed
-> board with U11 clocked at U1's CLK pin (worst case, 50 % duty):
+> - The CLK_E tap is not a usable clock.  The delay track ends in the
+>   whole CLK network (19 pins, a few hundred pF), which reflects each
+>   edge inverted; it is back at the tap 6.6 ns later, and U11 pin 1
+>   crossed its threshold three times per cycle.  /RAM_OE was 5 ns wide
+>   and nothing was read from RAM.  A 47 ohm resistor and capacitor from
+>   CLK to GND at U18 did not change the tap.
+> - CLK is not a square wave either: 15 ns edges, and near where the
+>   delay track feeds it (U3, U1) a bump in each low half that reaches
+>   the switching level.  With U11 pin 1 wired to CLK at U3 the screen
+>   was still blank; with pin 1 held low it was right.
 >
-> | Check | With the lead (as written below) | U11 on CLK |
-> |---|---:|---:|
-> | Fetch from RAM through /RAM_OE | +3.20 | -0.84 |
-> | Fetch from the cartridge ROM through /ROM_OE | +2.56 | -1.49 |
-> | Operand from RAM, X/Y-indexed read | +5.11 | +1.06 |
-> | Operand from the cartridge ROM | +4.45 | +0.40 |
-> | Zero-page read | +1.81 | +1.06 |
-> | Video read into the pixel buffer | +6.12 | +2.07 |
+> So memory control revision 11 has no clock in /RAM_OE and /ROM_OE (a
+> memory drives the bus for the whole clock of a read), and Sync
+> revision 14 makes /WE and /MAP_WR from CLK alone.  What that does to
+> the figures below:
 >
-> The two fetches miss by about 1 ns with every part at its datasheet
-> worst; typical parts are about twice as fast, and the first board
-> works.  Sync PLD revision 14 takes CLK_E out of /WE and /MAP_WR as
-> well, so a write ends about 3 ns later: by hand, the address hold and
-> the I/O select hold after /WE go from about +0.8 to about -2.7 ns at
-> datasheet worst case (typical parts meet them), and the write pulse
-> gets longer.  Those have not been run through the script; every figure below that rests on
-> the lead (the /OE reads, the end of write, the address and select
-> holds after /WE) is not true of a rev A board.  The fix for rev B is
-> open ([RELEASES.md](../hardware/RELEASES.md)).
+> - Reads: the "/OE" rows no longer apply.  /OE now falls with the
+>   address (address valid 13 ns, PLD 7.5, tOE 7 = 27.5 ns), just ahead
+>   of the address path itself (13 + tAA 15 = 28 ns), so every read is
+>   limited by tAA: the fetch keeps +4.1 ns on the board (`fetch_tAA`).
+> - Bus hand-overs: a read followed by a store has the memory and the
+>   source F541s both driving for up to about 13 ns (was about 7), and a
+>   store followed by a video read for up to about 8 ns (was none), both
+>   through the 47 ohm series resistors; a ROM read next to a RAM read
+>   overlaps for a few ns.  All of it ends in the first half of the
+>   clock.  The reasoning is in the header of `ATF22V10_MEM_CTRL.pld`;
+>   it has not been measured.
+> - Writes: a write ends about 3 ns later.  By hand, the address hold
+>   and the I/O select hold after /WE go from about +0.8 to about
+>   -2.7 ns at datasheet worst case (typical parts meet them), and the
+>   write pulse gets longer.  Not run through the script.
+> - The clock-duty limits below came from the low-half reads and the
+>   CLK_E lead and need working out again.
+>
+> The fix for rev B is open ([RELEASES.md](../hardware/RELEASES.md)).
 
 From the datasheets, every path meets 25.175 MHz with a 50 % clock.
 Since I/O decode PLD revision 07 the I/O selects come straight from the

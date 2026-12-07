@@ -167,7 +167,7 @@ outputs; regenerate them before ordering rev B.
     confirmed (Mouser had 1,279 and Digi-Key about 2,000 on 2026-12-05).
     The board's capacitance on +5V (about 700 uF, all electrolytic) is
     under the module's 3000 uF limit for capacitors of 10 mohm ESR or more.
-- Early clock for the memory control PLD: open (found 2026-12-06, not yet
+- Early clock and clock shape: open (found 2026-12-06, not yet
   in the schematic or on the board).  On the first rev A board CLK_E at
   U11 pin 1 crossed its threshold three times per cycle (it read
   75 MHz), /RAM_OE came out 5 ns wide instead of about 20, and the
@@ -182,9 +182,18 @@ outputs; regenerate them before ordering rev B.
     the simulation a resistor in series at X1 cleans the taps but
     starves CLK.  So a termination is not the fix, and a tap at the
     oscillator end of a delay track cannot be used as a clock.
-  - Rev B needs another way to give U11 (and the Sync PLD's pin 9) its
-    clock: either both on CLK, with the 3 ns the fetch path loses found
-    elsewhere, or an early clock from its own driver.  Not decided.
+  - Wiring U11 pin 1 to CLK did not work either (2026-12-07): CLK has
+    15 ns edges and, near NT2, a bump in each low half.  What works on
+    the rev A board is in the PLDs alone: memory control revision 11
+    (no clock in /RAM_OE and /ROM_OE) and Sync revision 14 (/WE from
+    CLK only), at the cost of a few ns of two chips driving the bus at
+    some hand-overs and of the /WE hold margin
+    ([TIMING.md](../timing/TIMING.md)).
+  - Rev B: not decided.  Either keep those two PLD revisions and drop
+    the delay track and the CLK_E net, or give the board a clock that
+    is square at every chip (a clock buffer, shorter branches) and an
+    early clock from its own driver.  The rev B Sync file (revision 13)
+    still has the CLK_E term.
   - Kept from 2026-12-07: clock tracks are 0.30 mm on the top or bottom
     layer over an unbroken plane, which is 48 to 50 ohm on PCBWay's
     standard 1.6 mm 4-layer stackup (7628 prepreg, 0.17 to 0.19 mm

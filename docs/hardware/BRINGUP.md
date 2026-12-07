@@ -823,39 +823,35 @@ lines are black.*
 ![Step 12: where to probe, pin by pin, on U11 and U25](bringup_boards/step12_probes.png)
 
 **Program first:** U11 memory control from `ATF22V10_MEM_CTRL.pld`
-(rev 10); verify and label it.  U25 needs no programming.
+(rev 11); verify and label it.  U25 needs no programming.
 
 With no cartridge and no JP2 shunt, R4 holds RUN low.  That keeps the
 ROM off and holds the map register clear.  Turn off the power switch.
 Take strap S4 (U11 pin 18 to pin 12) out, then insert U11 and U25 into
 their sockets.  Turn on the power switch.
 
-**Rev A boards: U11 needs its clock from CLK (found on the first build,
-2026-12-06).**  The board wires U11 pin 1 to CLK_E, the early clock tap
-beside the oscillator.  That tap does not carry a usable clock: each
-edge comes back from the far end of the 506 mm delay track 6.6 ns later
-and upside down, so pin 1 crosses its threshold three times per cycle
-(a scope reads about 75 MHz there).  /RAM_OE then pulses for 5 ns
-instead of 20, the RAM never gets its byte onto the bus, and the screen
-goes blank at this step although the sync is still there.  CLK, which
-every other chip uses, is clean.  The fix, as done on the first board:
+**Why U11 has no clock (found on the first build, 2026-12-06 and
+12-07).**  Up to rev 10 of its file, U11 turned the memories on only in
+the low half of the clock on its pin 1, which the rev A board wires to
+CLK_E, the early clock tap beside the oscillator.  That tap does not
+carry a usable clock: each edge comes back from the far end of the
+506 mm delay track 6.6 ns later and upside down, so pin 1 crossed its
+threshold three times per cycle (a scope reads about 75 MHz there).
+/RAM_OE pulsed for 5 ns instead of 20, the RAM never got its byte onto
+the bus, and the screen was blank at this step although the sync was
+still there.  Wiring pin 1 to CLK instead did not cure it: CLK has slow
+edges and a bump in the middle of each low half.  With pin 1 held low
+the picture was right, so rev 11 takes the clock out of U11's
+equations: a memory now drives the bus for the whole clock of a read.
+Nothing on the board changes; pin 1 is still wired to CLK_E and U11
+ignores it.  A U11 labeled r10 has to be programmed again.
 
-- Take a spare 24-pin socket as a carrier and bend its pin 1 straight
-  out sideways, so that pin stays out of the board's socket.
-- Solder a thin insulated wire to the bent pin.  The other end goes to
-  CLK: pin 1 of any PLD socket on CLK (U1, U3, U4), or pin 11 of U18.
-  On the first board the wire is pushed into an empty socket's CLK pin
-  for now; a soldered place for it has not been chosen yet.
-- Plug U11 into the carrier and the carrier into U11's socket.
+The Sync PLD's pin 9 is on the same tap and shaped the RAM write pulse
+up to rev 12 of its file.  Rev 14 makes /WE from CLK alone, so a U15
+labeled r12 has to be programmed again before step 17, the first step
+that writes the RAM.
 
-With that, U11 gives up the 3 ns head start the design meant it to
-have ([TIMING.md](../timing/TIMING.md)).  The first board shows the
-right picture without it.  The Sync PLD's pin 9 is on the same tap and
-shaped the RAM write pulse up to rev 12 of its file.  Rev 14 makes /WE
-from CLK alone, so a U15 labeled r12 has to be programmed again before
-step 17, the first step that writes the RAM.
-
-U11 now drives /RAM_OE low for the low half of each video read and high
+U11 now drives /RAM_OE low for the whole clock of each video read and high
 the rest of the time (the map is clear, so no CPU read is of RAM), and
 keeps /ROM_OE high.  The picture is the same as in step 11.  The
 /RAM_OE reading is for a screen with no blank lines; random mode bytes
@@ -863,7 +859,7 @@ may blank some lines, which lowers it a little.
 
 | Pin | Frequency | Duty | DC average |
 |---|---|---|---|
-| Mem ctrl /RAM_OE (pin 18) | 2.341 to 2.389 MHz | 95.3 % | 3.3 to 5.05 V |
+| Mem ctrl /RAM_OE (pin 18) | 2.341 to 2.388 MHz | 90.6 % | 3.15 to 4.8 V |
 | Mem ctrl /ROM_OE (pin 19) | 0 |  | 3.5 to 5.25 V |
 | Map register Q0-Q7 (pins 2, 5, 6, 9, 12, 15, 16, 19) | 0 |  | 0 to 0.4 V (held clear by RUN) |
 
