@@ -1,7 +1,10 @@
 -- ============================================================
 -- MEMORY READ ENABLES
--- VHDL conversion of ATF22V10_MEM_CTRL.pld (revision 10)
--- Date: 11/02/2026
+-- VHDL conversion of ATF22V10_MEM_CTRL.pld (revision 11)
+-- Date: 12/07/2026
+--
+-- Revision 11: clk is out of cpuRead and videoRead, so a memory drives
+-- the bus for the whole clock of a read.  The clk pin stays and is not used.
 --
 -- Revision 10: /WE is gone (pin 16 free).  The Sync PLD (revision 10)
 -- makes it from an early clock tap, CLK_E, so it is back high before
@@ -130,8 +133,9 @@ begin
 
     -- ---------------- bus cycle ----------------
 
-    cpuRead   <= (not clk) and rw and (not pixelEnable) and srcEnN;
-    videoRead <= (not clk) and pixelEnable;
+    -- revision 11: no (not clk)
+    cpuRead   <= rw and (not pixelEnable) and srcEnN;
+    videoRead <= pixelEnable;
 
     -- ---------------- equations ----------------
 

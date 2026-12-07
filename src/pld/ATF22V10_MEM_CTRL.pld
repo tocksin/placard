@@ -1,7 +1,7 @@
 Name     MEM_CTRL;
 PartNo   00;
-Date     11/02/2026;
-Revision 10;
+Date     12/07/2026;
+Revision 11;
 Designer ;
 Company  ;
 Assembly ;
@@ -76,6 +76,39 @@ Device   g22v10;
       They also go high earlier; the data bus holds the value into
       the capture edge on its capacitance (10k pull-ups).  The
       equations are unchanged: "CLK" below is the signal on pin 1.
+
+   NO CLOCK IN THE READ ENABLES (revision 11, 2026-12-07)
+      CLK is out of CPU_READ and VIDEO_READ, so a memory drives the
+      bus for the whole clock of a read, not only its low half.  On
+      the first rev A board neither clock would do on pin 1: the
+      CLK_E tap crosses its threshold three times per cycle, and CLK
+      itself has 15 ns edges and a bump in each low half, so /RAM_OE
+      came out too short or chopped and the pixel buffer latched an
+      empty bus (blank screen from bring-up step 12).  With pin 1
+      held low the board reads RAM correctly, and this revision does
+      that on purpose.  Pin 1 is still wired to CLK_E on the board
+      and is not used.
+
+      What the low-half rule (THE RULE, below) was for, and what
+      replaces it:
+        - Read, then EXEC of a store: the memory lets go only when
+          this PLD has seen /SRC_EN fall (about 20.5 ns after the
+          edge, then tOHZ), while the source F541s turn on at about
+          14 ns.  The overlap grows from about 7 ns to about 13 ns,
+          through the 47 ohm series resistors.
+        - EXEC, then a video read: the RAM can turn on from about
+          13 ns after the edge while the source F541s are off by
+          about 21 ns: up to about 8 ns, through the same resistors.
+        - EXEC, then a CPU read: the read enable includes !SRC_EN,
+          so it waits for the F541s' own disable.  No overlap to
+          speak of.
+        - ROM read, then RAM read, or the reverse: one /OE rises as
+          the other falls (tOHZ against tOLZ), a few ns, and the
+          section decode can glitch while the address settles.
+      All of it is over in the first half of the clock, before any
+      register takes the bus.  The reads now have the whole clock:
+      the slowest is the address path (tAA), not /OE.
+      THE RULE and CLOCK DUTY below describe revisions up to 10.
 
    SECTION 2 MAP BIT (revision 03)
       4000h - 4FFFh is mapped like the other sections, by RAMSEL2
@@ -188,7 +221,7 @@ Device   g22v10;
 
 /* ---------------- INPUTS ---------------- */
 
-PIN 1  = CLK;          /* CPU clock: array input */
+PIN 1  = CLK;          /* wired to CLK_E on the board; not used since revision 11 */
 
 PIN 2  = A15;          /* address mux outputs */
 PIN 3  = A14;
@@ -234,8 +267,9 @@ SEC7 =  A15 &  A14 &  A13;
 
 /* ---------------- BUS CYCLE ---------------- */
 
-CPU_READ   = !CLK & RW & !PIXEL_ENABLE & !SRC_EN;
-VIDEO_READ = !CLK & PIXEL_ENABLE;
+/* revision 11: no !CLK (was !CLK & ... in both) */
+CPU_READ   = RW & !PIXEL_ENABLE & !SRC_EN;
+VIDEO_READ = PIXEL_ENABLE;
 
 
 /* ---------------- EQUATIONS ---------------- */
