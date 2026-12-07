@@ -1,15 +1,18 @@
 --------------------------------------------------------------------------------
 -- Name     VGA_SYNC
 -- PartNo   01
--- Date     2026-11-03
--- Revision 12
+-- Date     2026-12-07
+-- Revision 14
 -- Designer Justin
 -- Company
 -- Assembly
 -- Location
 -- Device   ATF22V10C (CUPL: g22v10)
 --
--- Converted from WinCUPL source ATF22V10_SYNC.pld (Revision 12)
+-- Converted from WinCUPL source ATF22V10_SYNC.pld (Revision 14)
+--
+-- Revision 14 (rev A board): CLK_E (pin 9) is out of the /WE and /MAP_WR
+-- equations; the tap is not a usable clock on the board.  The pin stays.
 --
 -- Revision 12: /MAP_WR (pin 22), the map register clock, moved here from
 -- the I/O decode PLD (rev 07), made from the page 0 select /P0 (pin 21)
@@ -334,11 +337,13 @@ begin
 
     -- Revision 11: /WE also waits for CLK, so it falls on the later edge
     -- and still rises on CLK_E (the same clock in the FPGA model).
-    WE_N <= not ((not CLK_E) and (not CLK) and (not RW) and (not PIXEL_ENABLE_Q));
+    -- Revision 14: CLK_E is out of the equation (WE = !CLK & !RW & !PIXEL_ENABLE).
+    WE_N <= not ((not CLK) and (not RW) and (not PIXEL_ENABLE_Q));
 
     -- Revision 12: the map register strobe, /WE's equation and the page 0
     -- select (MAP_WR = !CLK_E & !CLK & !RW & !PIXEL_ENABLE & P0).
-    MAP_WR_N <= not ((not CLK_E) and (not CLK) and (not RW) and (not PIXEL_ENABLE_Q) and (not P0_N));
+    -- Revision 14: MAP_WR = !CLK & !RW & !PIXEL_ENABLE & P0.
+    MAP_WR_N <= not ((not CLK) and (not RW) and (not PIXEL_ENABLE_Q) and (not P0_N));
 
 
     -- ============================================================
