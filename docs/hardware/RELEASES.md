@@ -173,6 +173,17 @@ outputs; regenerate them before ordering rev B.
   drives RUN itself).  Gone from the power sheet, the board (with its
   12 mm RUN stub track) and the BOM; JP1 and R4 stay.  Main board BOM
   $208.94.
+- Planned, not yet in the schematic or on the board (Justin, 2026-12-07):
+  the eight data bus series resistors R5-R12 (47 ohm) become two SIP-8
+  packs of four isolated resistors each (for example Bourns
+  4608X-102-470LF; the isolated kind, each resistor on its own two pins,
+  not the bussed kind used for pull-ups).  Chosen for the look of the
+  board.  The part number is not yet confirmed active and in stock.
+- Line code register U23: open (found 2026-12-07).  The CD74HCT377E
+  cannot clock at 25.175 MHz on the rev A board, so rev A boards fit an
+  SN74F377AN there, with a weaker row tint ([VIDEO.md](../video/VIDEO.md),
+  "Row tint").  What rev B uses is to be decided once the whole rev A
+  board works.
 - Early clock and clock shape: open (found 2026-12-06, not yet
   in the schematic or on the board).  On the first rev A board CLK_E at
   U11 pin 1 crossed its threshold three times per cycle (it read
