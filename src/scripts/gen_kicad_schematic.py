@@ -23,7 +23,7 @@ placard_cartridge_32k.pdf, set to open without the bookmarks panel.
 --check exports the netlist with kicad-cli and compares it with the nets
 listed here, then runs the ERC.
 
-Date: 2026-12-05
+Date: 2026-12-07
 """
 import os
 import re
@@ -507,7 +507,7 @@ def sheet_power(b):
     name(s, "CLK", nt2["2"][0] + 5.08, nt2["2"][1], 0)
     note(s, 40, 224, ["NT2: CLK_E (X1, U15 pin 9, U11 pin 1) to CLK (every other chip) through",
                       "at least 420 mm of track (500 nominal): the RAM /WE's early clock."], size=2.2)
-    # the cartridge's STALL and RUN: pull-ups, and jumpers for bring-up without a cartridge
+    # the cartridge's STALL and RUN: pull-up and pull-down, and JP1 for bring-up without a cartridge
     yj = 170.18
     r203 = s.part("placard_std:R_US", "R3", 152.4, yj - 10.16, R2("+5V", "STALL_OUT"), value="10k", footprint=FP_R,
                   bare=("2",), ref_at=(154.9, yj - 10.7), value_at=(154.9, yj - 7.6))
@@ -519,16 +519,14 @@ def sheet_power(b):
     s.terminal("STALL_OUT", 162.56, yj, 0)
     r204 = s.part("placard_std:R_US", "R4", 236.22, yj + 10.16, R2("RUN", "GND"), value="10k", footprint=FP_R,
                   bare=("1",), ref_at=(238.7, yj + 9.6), value_at=(238.7, yj + 12.7))
-    jp202 = s.part("placard_std:Jumper_2_Open", "JP2", 251.46, yj, {"1": "RUN", "2": "+5V"}, value="RUN",
-                   footprint=FP_JP, ref_at=(246, yj - 4.5), value_at=(246, yj + 2.5), bare=("1",))
-    path(s, "RUN", jp202["1"], (236.22, yj))
-    path(s, "RUN", r204["1"], (236.22, yj))
-    path(s, "RUN", (236.22, yj), (226.06, yj))
+    # JP2 (RUN to +5V) is gone in rev B (Justin, 2026-12-07): bring-up never used it, and a boot card
+    # in slot 1 drives RUN itself
+    path(s, "RUN", r204["1"], (236.22, yj), (226.06, yj))
     s.terminal("RUN", 226.06, yj, 180)
     note(s, 130, 200, ["STALL_OUT (10k up) and RUN (10k down) come from the",
                        "cartridge: STALL_IN (the Branch PLD's STALL) goes out to it.",
-                       "Without one, fit JP1 and JP2 for bring-up",
-                       "(BRINGUP.md); take them out with a cartridge."])
+                       "Without one, fit JP1 for bring-up",
+                       "(BRINGUP.md); take it out with a cartridge."])
     # bring-up test points (Justin, 2026-10-29): Keystone loops to clip a test lead on; on the board
     # they drop straight into the In1 GND and In2 +5V planes
     tp_props = {"Manufacturer": "Keystone Electronics", "Description": "PC test point, multipurpose loop, through-hole"}
