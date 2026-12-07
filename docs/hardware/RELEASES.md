@@ -138,7 +138,8 @@ outputs; regenerate them before ordering rev B.
     under the 0.7 V the PLDs need for a clean power-up reset.  After
     release the module waits about 6 ms before its output rises, past the
     contact bounce.
-  - Cost: the main board BOM goes from $200.99 to $209.19.  The power
+  - Cost: the main board BOM goes from $200.99 to $209.19 (then $208.94
+    with JP2 gone).  The power
     adapter (12 V 3 A, 2.1 mm plug, center positive, such as CUI
     SWI36-12-N-P5) replaces the USB-C supply and cable at about the same
     price; it is in no BOM.
@@ -167,6 +168,11 @@ outputs; regenerate them before ordering rev B.
     confirmed (Mouser had 1,279 and Digi-Key about 2,000 on 2026-12-05).
     The board's capacitance on +5V (about 700 uF, all electrolytic) is
     under the module's 3000 uF limit for capacitors of 10 mohm ESR or more.
+- JP2 removed (Justin, 2026-12-07): the RUN-to-+5 V bring-up jumper was
+  never used (bring-up never puts its shunt on, and a boot card in slot 1
+  drives RUN itself).  Gone from the power sheet, the board (with its
+  12 mm RUN stub track) and the BOM; JP1 and R4 stay.  Main board BOM
+  $208.94.
 - Early clock and clock shape: open (found 2026-12-06, not yet
   in the schematic or on the board).  On the first rev A board CLK_E at
   U11 pin 1 crossed its threshold three times per cycle (it read

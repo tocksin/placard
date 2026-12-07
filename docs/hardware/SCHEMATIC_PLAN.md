@@ -1,6 +1,6 @@
 # Schematic rules
 
-Date: 2026-12-05
+Date: 2026-12-07
 
 The KiCad schematic (`kicad/`) is drawn by
 `src/scripts/gen_kicad_schematic.py` (with `kicad_sch_lib.py` and the router
@@ -137,7 +137,7 @@ netlist against his.
   chain; rows of pins tied to GND share one GND symbol.
 - **Bring-up straps** S1-S5 are temporary wires in the chip sockets
   ([BRINGUP.md](BRINGUP.md)), so they are not on the schematic; the
-  jumpers JP1 (STALL) and JP2 (RUN) are.
+  jumper JP1 (STALL) is (rev A also had JP2, RUN to +5 V).
 - **Part fields:** every part carries Value, Manufacturer and MPN (the
   script's `MPN` table), which `gen_bom.py` reads for the BOMs.  Pick a
   through-hole part whenever one exists (Justin, 2026-10-22).

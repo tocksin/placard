@@ -306,7 +306,7 @@ def board_bom(files):
                         extra=True))
     if shunts:     # (main board only)
         out.append(dict(refs=shunts, mpn="QPC02SXGN-RC", mfr="Sullins", desc="Jumper shunt, 2.54 mm", value="", footprint="",
-                        notes="Bring-up jumpers", extra=True))
+                        notes="Bring-up jumper", extra=True))
     for d in out:
         d.setdefault("qty", len(d["refs"]))
     return out
