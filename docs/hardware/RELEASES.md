@@ -1,6 +1,6 @@
 # Board releases
 
-Date: 2026-12-05
+Date: 2026-12-07
 
 Board revisions use letters from A (skipping I, O, Q, S, X, Z). The letter is
 in each board's title block, on its silkscreen ("PLC-100x REV n"), in the
@@ -167,3 +167,31 @@ outputs; regenerate them before ordering rev B.
     confirmed (Mouser had 1,279 and Digi-Key about 2,000 on 2026-12-05).
     The board's capacitance on +5V (about 700 uF, all electrolytic) is
     under the module's 3000 uF limit for capacitors of 10 mohm ESR or more.
+- Clock tracks at 50 ohm, with a termination (decided 2026-12-07; not yet
+  in the schematic or on the board).  On the first rev A board CLK_E rang
+  at about 75 MHz: the 506 mm delay track from X1 to NT2 has nothing at
+  its far end to absorb the clock edge, so each edge bounces back to the
+  oscillator end, where the memory control PLD (U11 pin 1) and the Sync
+  PLD (pin 9) sit.  /RAM_OE came out 5 ns wide instead of about 20 and the
+  screen was blank from bring-up step 12.  Rev B fixes the track's
+  impedance so the termination can have a set value:
+  - CLK_E and CLK are 50 ohm tracks: 0.30 mm wide on the top or bottom
+    layer, over an unbroken inner plane, on PCBWay's standard 1.6 mm
+    4-layer stackup (7628 prepreg, 0.17 to 0.19 mm after pressing,
+    dielectric constant 4.74; 1 oz copper).  Calculated (Hammerstad and
+    Jensen): 47.7 to 49.9 ohm over that prepreg range; solder mask takes
+    off another ohm or two.  0.30 mm is the width the rev A board already
+    has, so no track gets wider or narrower.
+  - Order the board with impedance control: 50 ohm, 10 %, single ended,
+    0.30 mm tracks on the top and bottom layers, nets CLK and CLK_E.  The
+    fab then adjusts the stackup or the width to hit it.
+  - The stackup in `kicad/placard.kicad_pcb` (0.48 mm to the plane,
+    dielectric constant 4.5, which would be 81 ohm) is not what the fab
+    builds; set it to the stackup above.
+  - Termination: a resistor in series with a small capacitor from CLK to
+    GND at the end of the delay track (beside NT2).  47 ohm (already in
+    the BOM) and about 150 pF are the starting values; they are
+    calculated, and get fixed after they have been tried with a scope on
+    a rev A board.
+  - To check: that no clock track crosses a gap in the plane under it;
+    the oscillator's (ECS-100A) drive into this load.
