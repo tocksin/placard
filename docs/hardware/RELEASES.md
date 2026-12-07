@@ -167,31 +167,27 @@ outputs; regenerate them before ordering rev B.
     confirmed (Mouser had 1,279 and Digi-Key about 2,000 on 2026-12-05).
     The board's capacitance on +5V (about 700 uF, all electrolytic) is
     under the module's 3000 uF limit for capacitors of 10 mohm ESR or more.
-- Clock tracks at 50 ohm, with a termination (decided 2026-12-07; not yet
-  in the schematic or on the board).  On the first rev A board CLK_E rang
-  at about 75 MHz: the 506 mm delay track from X1 to NT2 has nothing at
-  its far end to absorb the clock edge, so each edge bounces back to the
-  oscillator end, where the memory control PLD (U11 pin 1) and the Sync
-  PLD (pin 9) sit.  /RAM_OE came out 5 ns wide instead of about 20 and the
-  screen was blank from bring-up step 12.  Rev B fixes the track's
-  impedance so the termination can have a set value:
-  - CLK_E and CLK are 50 ohm tracks: 0.30 mm wide on the top or bottom
-    layer, over an unbroken inner plane, on PCBWay's standard 1.6 mm
-    4-layer stackup (7628 prepreg, 0.17 to 0.19 mm after pressing,
-    dielectric constant 4.74; 1 oz copper).  Calculated (Hammerstad and
-    Jensen): 47.7 to 49.9 ohm over that prepreg range; solder mask takes
-    off another ohm or two.  0.30 mm is the width the rev A board already
-    has, so no track gets wider or narrower.
-  - Order the board with impedance control: 50 ohm, 10 %, single ended,
-    0.30 mm tracks on the top and bottom layers, nets CLK and CLK_E.  The
-    fab then adjusts the stackup or the width to hit it.
-  - The stackup in `kicad/placard.kicad_pcb` (0.48 mm to the plane,
-    dielectric constant 4.5, which would be 81 ohm) is not what the fab
-    builds; set it to the stackup above.
-  - Termination: a resistor in series with a small capacitor from CLK to
-    GND at the end of the delay track (beside NT2).  47 ohm (already in
-    the BOM) and about 150 pF are the starting values; they are
-    calculated, and get fixed after they have been tried with a scope on
-    a rev A board.
-  - To check: that no clock track crosses a gap in the plane under it;
-    the oscillator's (ECS-100A) drive into this load.
+- Early clock for the memory control PLD: open (found 2026-12-06, not yet
+  in the schematic or on the board).  On the first rev A board CLK_E at
+  U11 pin 1 crossed its threshold three times per cycle (it read
+  75 MHz), /RAM_OE came out 5 ns wide instead of about 20, and the
+  screen was blank from bring-up step 12.  CLK at the far end of the
+  506 mm delay track was clean (25.2 MHz, 15 ns edges).
+  - Cause, as far as a simple line simulation and the scope agree: the
+    delay track ends in the whole CLK network (19 pins and its tracks,
+    a few hundred pF), which sends each edge back inverted.  It reaches
+    the taps at the oscillator end (U11 pin 1, Sync PLD pin 9) 6.6 ns
+    later.  Tried on the board 2026-12-07: 47 ohm in series with a
+    capacitor from CLK to GND at U18 changed nothing at U11 pin 1.  In
+    the simulation a resistor in series at X1 cleans the taps but
+    starves CLK.  So a termination is not the fix, and a tap at the
+    oscillator end of a delay track cannot be used as a clock.
+  - Rev B needs another way to give U11 (and the Sync PLD's pin 9) its
+    clock: either both on CLK, with the 3 ns the fetch path loses found
+    elsewhere, or an early clock from its own driver.  Not decided.
+  - Kept from 2026-12-07: clock tracks are 0.30 mm on the top or bottom
+    layer over an unbroken plane, which is 48 to 50 ohm on PCBWay's
+    standard 1.6 mm 4-layer stackup (7628 prepreg, 0.17 to 0.19 mm
+    after pressing, dielectric constant 4.74).  The stackup in
+    `kicad/placard.kicad_pcb` (0.48 mm to the plane, dielectric
+    constant 4.5) is not what the fab builds; set it to that.
