@@ -1,6 +1,6 @@
 (footprint "Molex_87715-9106_PCIe_x4_Vertical" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
-  (descr "Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, through hole (hole pattern from Molex SD-87715-207) (Placard, gen_kicad_connectors.py; PRELIMINARY, check the datasheet)")
+  (descr "Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, through hole (hole pattern from Molex SD-87715-207) (Placard, gen_kicad_connectors.py)")
   (tags "Molex 87715-9106 PCIe x4 Vertical")
   (attr through_hole)
   (fp_text reference "REF**" (at 16.65 5.25) (layer "F.SilkS")

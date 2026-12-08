@@ -1,6 +1,6 @@
 (footprint "Molex_87715-9106_Expansion_Slot" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
-  (descr "Expansion slot: Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, through hole, offset for the expansion card keepout (hole pattern from Molex SD-87715-207) (Placard, gen_kicad_connectors.py; PRELIMINARY, check the datasheet)")
+  (descr "Expansion slot: Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, through hole, offset for the expansion card keepout (hole pattern from Molex SD-87715-207) (Placard, gen_kicad_connectors.py)")
   (tags "Molex 87715-9106 Expansion Slot")
   (attr through_hole)
   (fp_text reference "REF**" (at 24.28 5.25) (layer "F.SilkS")
