@@ -1,6 +1,6 @@
 (footprint "Jack_3.5mm_Tensility_54-00174_Horizontal" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
-  (descr "Tensility 54-00174 3.5 mm TRRS jack, right angle, through hole, opening over the edge (Placard, gen_kicad_connectors.py; PRELIMINARY, check the datasheet)")
+  (descr "Tensility 54-00174 3.5 mm TRRS jack, right angle, through hole, opening over the edge; pads from Tensility's drawing 54-00174 rev A (Placard, gen_kicad_connectors.py)")
   (tags "Jack 3.5mm Tensility 54-00174 Horizontal")
   (attr through_hole)
   (fp_text reference "REF**" (at 0 14.4) (layer "F.SilkS")

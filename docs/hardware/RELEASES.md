@@ -190,6 +190,24 @@ outputs; regenerate them before ordering rev B.
   and J9-J12, then every one of their tracks has to be rerouted to the
   moved holes, and nothing may cross the new peg hole in each key gap.
   The cartridge's own edge fingers are not affected.
+- PS/2 socket J5 (found by checking the footprint against Kycon's
+  drawing KMDGX-6S/6S-S4N rev B10, 2026-12-08, before the part was
+  fitted): the rev A footprint does not match the part.  It had no
+  source.  Rev A has the pin rows 4.6, 6.6, 9.6 and 11.6 mm behind the
+  front face (the part: 8.50 and 11.00 mm for the lower socket, 15.50
+  and 18.00 mm for the upper), 0.9 mm pin holes (the part: 1.10 mm),
+  shield holes 2.0 mm at 3.0 and 10.0 mm (the part: 2.30 mm at 5.50 and
+  15.50 mm), one hole on the axis at 7.6 mm (the part: 4.70 mm), a body
+  13 mm deep (the part: 20.0 mm), and the clock and power pins in each
+  other's places.  A rev A board cannot take the connector directly.
+  The library footprint `PS2_Kycon_KMDGX-6S-6S-S4N` and its 3D model
+  are redrawn from the drawing; pad names are unchanged (A = upper
+  socket = mouse, B = lower socket = keyboard; Kycon's own drawing
+  calls the lower socket A).  The board file is not yet changed: Update
+  Footprints from Library for J5, give it the 7 mm more depth, and
+  reroute its tracks.
+- Audio jack J6: footprint checked against Tensility's drawing 54-00174
+  rev A on 2026-12-08, no change needed.
 - Planned, not yet in the schematic or on the board (Justin, 2026-12-07):
   the eight data bus series resistors R5-R12 (47 ohm) become two SIP-8
   packs of four isolated resistors each (for example Bourns
