@@ -18,7 +18,7 @@ by construction.
 |---|---|---|
 | Molex_87715-9106_PCIe_x4_Vertical | cartridge slot J8 | generated: 39 x 7.5 x 11.25 mm body (PCIe x4 vertical), key after contact 11 |
 | Molex_87715-9106_Expansion_Slot | expansion slots J9-J12 | generated: the J8 model, shifted with the footprint |
-| PS2_Kycon_KMDGX-6S-6S-S4N | stacked PS/2 J5 | generated: 14 x 13.5 x 25 mm shield, mouse (green) top, keyboard (purple) bottom |
+| PS2_Kycon_KMDGX-6S-6S-S4N | stacked PS/2 J5 | generated: 14 x 20 x 28.3 mm shield (Kycon drawing rev B10), mouse (green) top, keyboard (purple) bottom |
 | Jack_3.5mm_Tensility_54-00174_Horizontal | audio line out J6 | generated: 6.6 x 12.3 x 5 mm body, 5 mm barrel 2.5 mm past the face |
 | SW_Toggle_CIT_ANT11TFHQE | power switch SW1 | generated from CIT's ANT catalog (option H): bracket, body, 1/4-40 bushing and lever |
 | SD_Hirose_DM1AA_SF_PEJ82 | SD socket J4 | generated: 28.4 x 30.9 mm from KiCad's footprint outline, 2.8 mm high, card opening at the +y end |
@@ -156,10 +156,12 @@ def exp_slot():
 
 def ps2_stacked():
     # Kycon KMDGX-6S/6S-S4N: stacked mini-DIN 6, right angle, shielded, front face on the
-    # board edge; port A (mouse, green) on top, B (keyboard, purple) below
+    # board edge; port A (mouse, green) on top, B (keyboard, purple) below.  Outline from
+    # Kycon's drawing rev B10: 14.0 wide, 20.0 deep, 28.3 high, socket axes 6.5 and 21.7 mm up;
+    # the socket faces are a sketch
     name = "PS2_Kycon_KMDGX-6S-6S-S4N"
-    zb, zt = 6.75, 19.25
-    shield = box(-7.0, -0.5, 7.0, 13.0, 0, 25.0)
+    zb, zt = 6.5, 21.7
+    shield = box(-7.0, 0.0, 7.0, 20.0, 0, 28.3)
     inserts = []
     for z, color in ((zt, GREEN), (zb, PURPLE)):
         shield = shield.cut(cyl_y(0, z, 9.6, -0.6, 9.0))
@@ -169,7 +171,7 @@ def ps2_stacked():
         for px, pz in ((-1.3, 1.2), (1.3, 1.2), (-2.4, -0.4), (2.4, -0.4), (-1.0, -1.6), (1.0, -1.6)):
             ins = ins.cut(cyl_y(px, z + pz, 0.8, 1.5, 3.0))
         inserts.append((color, ins))
-    pegs_ = [cyl_z(0, 7.6, 2.3, -1.6, 0.01)]
+    pegs_ = [cyl_z(0, 4.7, 2.1, -1.6, 0.01)]
     save(name, [("shield", METAL, [shield] + pins(name, 1.0, want={"SH"}, flat=True)),
                 ("mouse", GREEN, [inserts[0][1]]), ("keyboard", PURPLE, [inserts[1][1]]),
                 ("pins", TIN, pins(name, 1.0, want={"A%d" % n for n in range(1, 7)} | {"B%d" % n for n in range(1, 7)})),

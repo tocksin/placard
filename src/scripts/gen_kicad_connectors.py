@@ -20,7 +20,7 @@ have no edge.
 |---|---|---|
 | Molex_87715-9106_PCIe_x4_Vertical | cartridge slot J8 (+ cartridge shell keepout) | A1-A32, B1-B32, 1.0 mm, key after 11 |
 | Molex_87715-9106_Expansion_Slot | expansion slots J9-J12: the cartridge's connector, offset 7.63 mm so the card keepout stays where the 2 x 20 slot had it (+ card shell keepout) | A1-A32, B1-B32, 1.0 mm, key after 11 |
-| PS2_Kycon_KMDGX-6S-6S-S4N | stacked PS/2 J5 | A1-A6 (top), B1-B6 (bottom), SH |
+| PS2_Kycon_KMDGX-6S-6S-S4N | stacked PS/2 J5 (pads from Kycon's drawing rev B10) | A1-A6 (upper socket), B1-B6 (lower socket), SH |
 | SNES_Pad_Socket_Horizontal | SNES pad ports J2, J3 (pins measured: 4 + 3, 4 mm, 6.5 mm gap) | 1-7 |
 | SW_Toggle_CIT_ANT11TFHQE | power switch SW1 (pads from CIT's ANT catalog, option H; ON/OFF on the silkscreen) | 1 on throw, 2 common, 3 unused throw, MP bracket legs |
 | DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG | VGA J7 (pads from Assmann's drawing ASS 4897 CO; rows 2.54 mm apart) | 1-15, 0 the two board locks |
@@ -322,7 +322,8 @@ def slot(num, x, y, w, h):
 
 
 def audio_jack():
-    # Tensility 54-00174, 4-pole (TRRS) 3.5 mm jack, right angle, from its drawing (rev A, 2020-05-07):
+    # Tensility 54-00174, 4-pole (TRRS) 3.5 mm jack, right angle, from its drawing (rev A, 2020-05-07;
+    # "P.C.B Layout", checked again against the drawing 2026-12-08, taken as seen from the top):
     # body 6.6 x 12.3 mm behind the face, 1.5 x 0.8 mm slots, two 1.2 mm pegs on the axis.
     # Drawing pins: 4 tip (two legs), 3 ring 1, 2 ring 2, 1 sleeve; here named as the symbol.
     pads = [slot("T", -3.3, 3.5, 0.8, 1.5), slot("T", 3.3, 3.5, 0.8, 1.5),
@@ -330,24 +331,36 @@ def audio_jack():
             slot("S", 0.0, 12.3, 1.5, 0.8)]
     extra = hole(0.0, 2.0, 1.2) + hole(0.0, 9.0, 1.2)
     footprint("Jack_3.5mm_Tensility_54-00174_Horizontal",
-              "Tensility 54-00174 3.5 mm TRRS jack, right angle, through hole, opening over the edge",
-              (-3.3, -2.5, 3.3, 12.9), pads, edge=0.0, extra=extra)
+              "Tensility 54-00174 3.5 mm TRRS jack, right angle, through hole, opening over the edge; "
+              "pads from Tensility's drawing 54-00174 rev A",
+              (-3.3, -2.5, 3.3, 12.9), pads, edge=0.0, extra=extra, checked=True)
 
 
 def ps2_stacked():
-    # stacked dual mini-DIN 6, right angle: 14 mm wide, 13 mm deep, front face on the edge
+    # Kycon KMDGX-6S/6S-S4N, stacked dual mini-DIN 6, right angle, from Kycon's drawing
+    # KMDGX-6S/6S-S4N rev B10 ("Recommended PCB Layout (Bottom View)", read 2026-12-08), mirrored
+    # here to the top view.  From the front face: lower socket rows at 8.50 and 11.00 mm, upper
+    # socket rows at 15.50 and 18.00 mm; pins 2.60 and 6.80 mm apart; 12 holes 1.10 mm; five
+    # 2.30 mm holes: four shield legs 13.50 mm apart at 5.50 and 15.50 mm and one on the axis
+    # at 4.70 mm.  Body 14.0 wide, 20.0 deep, 28.3 high; socket axes 6.5 and 21.7 mm above the
+    # board.  Kycon numbers the contacts 1 2 3 5 6 8 and calls the LOWER socket A; the pads
+    # here keep the project's names: A = upper socket (mouse), B = lower (keyboard), numbered
+    # 1-6 as a mini-DIN 6 (Kycon 5 = 4, 6 = 5, 8 = 6; that numbering is the usual one for the
+    # 6-pin socket and is not on Kycon's drawing).  Not from the drawing: the front face is
+    # put on the board edge, and the axis hole is left unplated.
     pads = []
-    for num, x, y in [("A1", -1.3, 4.6), ("A2", 1.3, 4.6), ("A3", -3.4, 6.6),
-                      ("A4", 3.4, 6.6), ("A5", -3.4, 4.6), ("A6", 3.4, 4.6),
-                      ("B1", -1.3, 9.6), ("B2", 1.3, 9.6), ("B3", -3.4, 11.6),
-                      ("B4", 3.4, 11.6), ("B5", -3.4, 9.6), ("B6", 3.4, 9.6)]:
-        pads.append(pad(num, x, y, 1.5, 0.9, "rect" if num == "A1" else "circle"))
+    for port, y0 in (("B", 8.5), ("A", 15.5)):
+        for n, x, dy in [(3, -3.4, 0.0), (1, -1.3, 0.0), (2, 1.3, 0.0), (4, 3.4, 0.0),
+                         (5, -3.4, 2.5), (6, 3.4, 2.5)]:
+            num = "%s%d" % (port, n)
+            pads.append(pad(num, x, y0 + dy, 1.7, 1.1, "rect" if num == "A1" else "circle"))
     for x in (-6.75, 6.75):
-        pads.append(pad("SH", x, 3.0, 2.8, 2.0, "circle"))
-        pads.append(pad("SH", x, 10.0, 2.8, 2.0, "circle"))
+        pads.append(pad("SH", x, 5.5, 3.3, 2.3, "circle"))
+        pads.append(pad("SH", x, 15.5, 3.3, 2.3, "circle"))
     footprint("PS2_Kycon_KMDGX-6S-6S-S4N",
-              "Kycon KMDGX-6S/6S-S4N stacked dual mini-DIN 6 (PS/2), right angle, shielded: A top, B bottom",
-              (-7.0, -0.5, 7.0, 13.0), pads, edge=0.0, extra=hole(0, 7.6, 2.5))
+              "Kycon KMDGX-6S/6S-S4N stacked dual mini-DIN 6 (PS/2), right angle, shielded: A upper socket, "
+              "B lower socket, pads numbered 1-6 (Kycon's 5, 6, 8 are 4, 5, 6); pads from Kycon's drawing rev B10",
+              (-7.0, 0.0, 7.0, 20.0), pads, edge=0.0, extra=hole(0, 4.7, 2.3), checked=True)
 
 
 # SNES pad port pins, measured by Justin on the part (2026-11-02, no datasheet): two
