@@ -548,12 +548,14 @@ def trim_silk_past(s, edge):
     return "\n".join(out)
 
 
-def stock(lib, name, note, edge=None, rename=None):
+def stock(lib, name, note, edge=None, rename=None, move=None):
     """A copy of one of KiCad's own footprints, unchanged except that its 3D model is
     the copy in kicad/lib/placard.3dshapes (KiCad's own model, or a generated one
     where KiCad's library names a model it does not have), and, given edge, its
     silk stops inside the board edge at y = edge (trim_silk_past).  rename maps
-    (pad name, pad y) to a new name, so the pads match the symbol's pin numbers."""
+    (pad name, pad y) to a new name, so the pads match the symbol's pin numbers.
+    move maps a pad's "x y" (after renaming) to a corrected "x y", for a stock pad
+    that the maker's drawing puts somewhere else."""
     with open(os.path.join(STOCK, lib + ".pretty", name + ".kicad_mod")) as fh:
         s = fh.read()
     s = re.sub(r" \(tstamp [0-9a-f-]+\)", "", s)
@@ -561,6 +563,9 @@ def stock(lib, name, note, edge=None, rename=None):
         s, n = re.subn(r'\(pad "%s" (\w+ \w+ \(at \S+ %s\))' % (re.escape(old), re.escape(y)),
                        r'(pad "%s" \1' % new, s)
         assert n in (1, 2), (old, y)
+    for old, new in (move or {}).items():
+        assert s.count("(at %s)" % old) == 1, old
+        s = s.replace("(at %s)" % old, "(at %s)" % new)
     if edge is not None:
         s = trim_silk_past(s, edge)
         note += ", silk stopped %s mm inside the board edge at y = %s" % (f(SILK_EDGE_GAP), f(edge))
@@ -613,8 +618,13 @@ def main():
     # J4 (Hirose DM1AA-SF-PEJ(82); the Kyocera 5638 went obsolete 2026-10-25) sits with
     # its card opening 15.45 mm past its origin on the left board edge
     stock("Connector_Card", "SD_Hirose_DM1AA_SF_PEJ82", "a generated 3D model (KiCad has none) and its "
-          "pads renamed to the SD_Card symbol's pins (SW 10, WP 11, SH 12/13)", edge=15.45,
-          rename={("SW", "8"): "10", ("WP", "5.4"): "11", ("SH", "10.45"): "12", ("SH", "-8.2"): "13"})
+          "pads renamed to the SD_Card symbol's pins (SW 10, WP 11, SH 12/13), switch pads moved 0.5 mm out to Hirose drawing EDC3-153736-02", edge=15.45,
+          rename={("SW", "8"): "10", ("WP", "5.4"): "11", ("SH", "10.45"): "12", ("SH", "-8.2"): "13"},
+          # Checked 2026-12-08 against Hirose drawing EDC3-153736-02 sheet 1, "PCB layout (Mounting
+          # side)": the two 1.3 mm holes, the nine 1.1 x 2 contact pads and the four 2 x 2 shell pads
+          # agree.  The three switch pads (2 x 1) end 1.2 mm from the hole line in the drawing, so
+          # their centers are 2.2 mm from it (x -14.1); KiCad's footprint has them 0.5 mm nearer.
+          move={"-13.6 -3.55": "-14.1 -3.55", "-13.6 8": "-14.1 8", "-13.6 5.4": "-14.1 5.4"})
     stock("Fuse", "Fuse_Bourns_MF-RG300", "a generated 3D model (KiCad has none)")
     stock("Button_Switch_THT", "SW_Tactile_SPST_Angled_PTS645Vx58-2LFS", "KiCad's 3D model, copied into the project")
     vga()

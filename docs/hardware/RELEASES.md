@@ -217,6 +217,14 @@ outputs; regenerate them before ordering rev B.
   match; holes widened from 1.2 to the 1.30 mm the page asks for.  The
   board file still has the 1.2 mm holes: Update Footprints from Library
   for SW2.
+- SD socket J4: footprint (KiCad's own for the Hirose DM1AA-SF-PEJ(82))
+  checked against Hirose drawing EDC3-153736-02 sheet 1, "PCB layout
+  (Mounting side)", on 2026-12-08.  The two 1.3 mm holes, the nine
+  contact pads and the four shell pads agree.  The three switch pads
+  (card detect, write protect, common) were 0.5 mm nearer the socket
+  than the drawing has them; moved out to the drawing's position in the
+  library.  The board file is not yet changed: Update Footprints from
+  Library for J4.
 - Planned, not yet in the schematic or on the board (Justin, 2026-12-07):
   the eight data bus series resistors R5-R12 (47 ohm) become two SIP-8
   packs of four isolated resistors each (for example Bourns
