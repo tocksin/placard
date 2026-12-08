@@ -138,8 +138,9 @@ def cart_slot(name="Molex_87715-9106_PCIe_x4_Vertical", x0=0.0):
     # Molex 87715-9106: PCIe x4 vertical, 39 x 7.5 mm body, 11.25 mm high; contacts 1.0 mm,
     # key between contacts 11 and 12 (x 10..12); the card slot is 1.8 mm wide.
     # x0: contact 1 from the footprint origin (the expansion slots' footprint is offset)
-    body = box(x0 - 2.75, -3.75, x0 + 35.75, 3.75, 0, 11.25)
-    body = body.cut(box(x0 - 0.7, -0.9, x0 + 10.6, 0.9, 2.0, 11.3)).cut(box(x0 + 12.4, -0.9, x0 + 33.7, 0.9, 2.0, 11.3))
+    from gen_kicad_connectors import SLOT_BODY
+    body = box(x0 + SLOT_BODY[0], -3.75, x0 + SLOT_BODY[1], 3.75, 0, 11.25)
+    body = body.cut(box(x0 - 0.7, -0.9, x0 + 10.75, 0.9, 2.0, 11.3)).cut(box(x0 + 12.55, -0.9, x0 + 33.7, 0.9, 2.0, 11.3))
     contacts = []
     for n in range(1, 33):
         x = x0 + (n - 1 if n <= 11 else n + 1)

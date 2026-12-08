@@ -238,23 +238,40 @@ def shell_drawing(box, label):
                  "Eco1.User", size=1.2))
 
 
-def cart_slot():
-    # PCIe x4 vertical through-hole: 32 contacts a side at 1.0 mm, key between 11 and 12
-    # (2 mm gap, the same x as KiCad's Connector_PCBEdge:BUS_PCIexpress_x4 card), 39 mm body.
-    # Each side's contacts alternate between two staggered rows.
+# Molex 87715-9106 hole pattern, from Molex sales drawing SD-87715-207 sheet 2 (2026-12-08; the
+# rev A footprint was drawn from the general PCIe pattern and did not fit the part: rows at
+# 1.0 / 2.9 mm, odd contacts outer, 1.6 mm pegs at the ends).  Contacts at 1.0 mm, A1 at x = 0,
+# A11 at 10, A12 at 13.  ODD contacts are in the inner rows, 1.25 mm from the axis, EVEN in the
+# outer rows, 3.25 mm.  Holes 0.70 mm.  Two 2.15 mm pegs on the axis, 2.35 mm holes: in the key
+# gap 1.65 mm past contact 11, and 23.15 mm further on (1.8 mm past contact 32).  The housing
+# is 39 mm long, 14.5 mm from its contact 1 end to the key.
+SLOT_INNER, SLOT_OUTER = 1.25, 3.25
+SLOT_DRILL, SLOT_PAD = 0.70, 1.0
+SLOT_PEGS = (11.65, 34.80)
+SLOT_PEG_DRILL = 2.35
+SLOT_BODY = (11.65 - 14.5, 11.65 - 14.5 + 39.0)
+
+
+def slot_pads(ofs=0.0):
     pads = []
     for n in range(1, 33):
-        x = n - 1 if n <= 11 else n + 1
-        stag = 1.9 if n % 2 else 0.0
-        pads.append(pad("B%d" % n, x, -1.0 - stag, 0.95, 0.65))
-        pads.append(pad("A%d" % n, x, 1.0 + stag, 0.95, 0.65))
-    extra = hole(-1.6, 0, 1.6) + hole(34.6, 0, 1.6)
-    extra += text("user", "key", 11.5, 0, "F.Fab", size=0.8)
+        x = ofs + (n - 1 if n <= 11 else n + 1)
+        y = SLOT_INNER if n % 2 else SLOT_OUTER
+        pads.append(pad("B%d" % n, x, -y, SLOT_PAD, SLOT_DRILL))
+        pads.append(pad("A%d" % n, x, y, SLOT_PAD, SLOT_DRILL))
+    pegs = "".join(hole(ofs + x, 0, SLOT_PEG_DRILL) for x in SLOT_PEGS)
+    return pads, pegs
+
+
+def cart_slot():
+    # PCIe x4 vertical through-hole: 32 contacts a side at 1.0 mm, key between 11 and 12, 39 mm body.
+    pads, extra = slot_pads()
     box = shell_box(16.5, CART_W, 3.75)      # card centred on the contacts; body 7.5 mm wide
     extra += shell_drawing(box, "cartridge")
     footprint("Molex_87715-9106_PCIe_x4_Vertical",
-              "Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, through hole",
-              (-2.75, -3.75, 35.75, 3.75), pads, extra=extra, crtyd=box)
+              "Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, through hole "
+              "(hole pattern from Molex SD-87715-207)",
+              (SLOT_BODY[0], -3.75, SLOT_BODY[1], 3.75), pads, extra=extra, crtyd=box)
 
 
 def card_edge():
@@ -287,22 +304,15 @@ def card_edge():
 
 
 def exp_slot():
-    # Expansion slot (2026-10-30): the cartridge's Molex 87715-9106 (cart_slot() pads and pegs), shifted by
+    # Expansion slot (2026-10-30): the cartridge's Molex 87715-9106 (slot_pads()), shifted by
     # EXP_OFS so the 72 mm card and its shell keepout stay where the 2 x 20 slot's were
-    pads = []
-    for n in range(1, 33):
-        x = EXP_OFS + (n - 1 if n <= 11 else n + 1)
-        stag = 1.9 if n % 2 else 0.0
-        pads.append(pad("B%d" % n, x, -1.0 - stag, 0.95, 0.65))
-        pads.append(pad("A%d" % n, x, 1.0 + stag, 0.95, 0.65))
-    extra = hole(EXP_OFS - 1.6, 0, 1.6) + hole(EXP_OFS + 34.6, 0, 1.6)
-    extra += text("user", "key", EXP_OFS + 11.5, 0, "F.Fab", size=0.8)
+    pads, extra = slot_pads(EXP_OFS)
     box = shell_box(EXP_OFS + 16.5, EXP_W, 3.75, EXP_PARTS)
     extra += shell_drawing(box, "expansion card")
     footprint("Molex_87715-9106_Expansion_Slot",
               "Expansion slot: Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, "
-              "through hole, offset for the expansion card keepout",
-              (EXP_OFS - 2.75, -3.75, EXP_OFS + 35.75, 3.75), pads, extra=extra, crtyd=box)
+              "through hole, offset for the expansion card keepout (hole pattern from Molex SD-87715-207)",
+              (EXP_OFS + SLOT_BODY[0], -3.75, EXP_OFS + SLOT_BODY[1], 3.75), pads, extra=extra, crtyd=box)
 
 
 def slot(num, x, y, w, h):
