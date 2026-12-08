@@ -173,6 +173,23 @@ outputs; regenerate them before ordering rev B.
   drives RUN itself).  Gone from the power sheet, the board (with its
   12 mm RUN stub track) and the BOM; JP1 and R4 stay.  Main board BOM
   $208.94.
+- Cartridge slot J8 and expansion slots J9-J12 (found on the first
+  build, 2026-12-08): the Molex 87715-9106 does not fit the rev A
+  footprint.  The footprint had been drawn from the general PCIe
+  pattern, not from Molex's drawing SD-87715-207: pin rows 1.0 and
+  2.9 mm from the axis (the part: 1.25 and 3.25 mm), odd contacts in
+  the outer rows (the part: odd inner, even outer), and 1.6 mm peg
+  holes at the two ends (the part: two 2.15 mm pegs, 2.35 mm holes, one
+  in the key gap 1.65 mm past contact 11 and one 1.8 mm past contact
+  32).  The pins cannot be bent to fit, so a rev A board cannot take
+  the connector directly.  Both library footprints
+  (`Molex_87715-9106_PCIe_x4_Vertical`, `Molex_87715-9106_Expansion_Slot`)
+  and their 3D models are redrawn from the drawing, 0.70 mm holes; pad
+  names, contact 1 position and the shell keepouts are unchanged.  The
+  board file is not yet changed: Update Footprints from Library for J8
+  and J9-J12, then every one of their tracks has to be rerouted to the
+  moved holes, and nothing may cross the new peg hole in each key gap.
+  The cartridge's own edge fingers are not affected.
 - Planned, not yet in the schematic or on the board (Justin, 2026-12-07):
   the eight data bus series resistors R5-R12 (47 ohm) become two SIP-8
   packs of four isolated resistors each (for example Bourns
