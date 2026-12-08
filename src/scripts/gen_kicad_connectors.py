@@ -271,7 +271,7 @@ def cart_slot():
     footprint("Molex_87715-9106_PCIe_x4_Vertical",
               "Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, through hole "
               "(hole pattern from Molex SD-87715-207)",
-              (SLOT_BODY[0], -3.75, SLOT_BODY[1], 3.75), pads, extra=extra, crtyd=box)
+              (SLOT_BODY[0], -3.75, SLOT_BODY[1], 3.75), pads, extra=extra, crtyd=box, checked=True)
 
 
 def card_edge():
@@ -312,7 +312,7 @@ def exp_slot():
     footprint("Molex_87715-9106_Expansion_Slot",
               "Expansion slot: Molex 87715-9106 card edge slot, PCIe x4 style, 64 contacts, 1.0 mm, vertical, "
               "through hole, offset for the expansion card keepout (hole pattern from Molex SD-87715-207)",
-              (EXP_OFS + SLOT_BODY[0], -3.75, EXP_OFS + SLOT_BODY[1], 3.75), pads, extra=extra, crtyd=box)
+              (EXP_OFS + SLOT_BODY[0], -3.75, EXP_OFS + SLOT_BODY[1], 3.75), pads, extra=extra, crtyd=box, checked=True)
 
 
 def slot(num, x, y, w, h):
