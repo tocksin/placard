@@ -208,6 +208,15 @@ outputs; regenerate them before ordering rev B.
   reroute its tracks.
 - Audio jack J6: footprint checked against Tensility's drawing 54-00174
   rev A on 2026-12-08, no change needed.
+- Rev B power parts checked against the makers' data sheets on
+  2026-12-08: barrel jack J13 (Same Sky PJ-102AH data sheet rev 1.05,
+  "Recommended PCB Layout, Top View") and the 5 V module U43 (Murata
+  MDC_OKX-T/5-D12 Series.A03, "Recommended footprint (viewed from
+  top)") match their footprints, no change.  Reset button SW2 (E-Switch
+  LC series catalog page, LC 2255 "P.C. MOUNTING"): hole positions
+  match; holes widened from 1.2 to the 1.30 mm the page asks for.  The
+  board file still has the 1.2 mm holes: Update Footprints from Library
+  for SW2.
 - Planned, not yet in the schematic or on the board (Justin, 2026-12-07):
   the eight data bus series resistors R5-R12 (47 ohm) become two SIP-8
   packs of four isolated resistors each (for example Bourns

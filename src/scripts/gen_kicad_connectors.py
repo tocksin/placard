@@ -475,10 +475,14 @@ def push_dpdt():
     # Terminals 3 and 6 are next to the plunger (front view), 3 on the +y side; released, the
     # contacts close 2-3 and 5-6, pressed 1-2 and 4-5.  Body 12.0 x 7.2 mm, 9.6 mm tall; the
     # plunger (3.3 mm square, a 6.5 mm flange 6 to 7 mm out) reaches 13.0 mm past the front face.
+    # Checked again 2026-12-08 against E-Switch's LC series catalog page (LC 2255, "P.C. MOUNTING"):
+    # pitch 3.20, rows 3.00, legs 6.00 and 5.70 + 5.70 agree; that page asks for 1.30 mm holes
+    # (8 places) for the 1.00 x 0.50 mm terminals, so the holes are 1.3 mm.  It does not show
+    # which end of the contact row is at the plunger: that still rests on the P020101 reading.
     xs = {3: 2.5, 2: 5.7, 1: 8.9}
-    pads = [pad(str(n), x, 1.5, 2.0, 1.2) for n, x in xs.items()]
-    pads += [pad(str(n + 3), x, -1.5, 2.0, 1.2) for n, x in xs.items()]
-    pads += [pad("MP", x, y, 2.0, 1.2) for x in (0.0, 11.4) for y in (-3.0, 3.0)]
+    pads = [pad(str(n), x, 1.5, 2.1, 1.3) for n, x in xs.items()]
+    pads += [pad(str(n + 3), x, -1.5, 2.1, 1.3) for n, x in xs.items()]
+    pads += [pad("MP", x, y, 2.1, 1.3) for x in (0.0, 11.4) for y in (-3.0, 3.0)]
     plunger = rect(-13.0, -1.65, 0.0, 1.65, "F.Fab", 0.1) + rect(-7.0, -3.25, -6.0, 3.25, "F.Fab", 0.1)
     footprint("SW_Push_DPDT_Angled_E-Switch_LC2255",
               "E-Switch LC2255 push button, DPDT momentary, right angle, body 12.0 x 7.2 mm, plunger 13.0 mm past the front face (x 0)",
