@@ -2,7 +2,8 @@
 """Printed spacer for the rev A cartridge slot adapter (kicad/j8_adapter/, gen_kicad_j8_adapter.py).
 
 It sits between the main board and the adapter board: it sets the 4 mm gap, takes the push when a
-cartridge goes in, and leaves one window for the 64 wires.  Bambu A1, no supports.
+cartridge goes in (at the two ends of the connector and along its pin side; the space under the
+connector is open), and guides the 64 pins or wires.  Bambu A1, no supports.
 
 Print orientation: flat, the face that touches the MAIN BOARD on the bed (z = 0); the face that
 touches the adapter board is up (z = 4).  Every recess opens upward, so nothing overhangs.
@@ -23,10 +24,9 @@ X_MIN, X_MAX, Y_MIN, Y_MAX = -4.0, 37.5, -15.1, 5.0    # the adapter board's out
 D = -10.0                     # connector axis
 WX0, WX1 = -0.8, 33.8         # windows and trenches along the contacts (x 0 to 33)
 PIN_WIN = ((-3.65, 3.65),)     # one through window for the four rows of wires (rows at 1.0 and 2.9 mm each side)
-TRENCH = ((D + 0.6, D + 3.85), (D - 3.85, D - 0.6))     # room for the connector's solder tails
-TRENCH_DEPTH = 2.0            # tails stand at most 1.2 mm under a 1.6 mm board, plus solder
+OPEN_Y1 = D + 3.85            # the opening under the connector ends here (outer tail row is at D + 3.25)
 PEGS = ((11.65, D), (34.8, D))
-PEG_D, PEG_DEPTH = 2.9, 3.4   # pegs reach at most 3.0 mm under the board; 0.6 mm floor is left
+PEG_D, PEG_DEPTH = 2.8, 3.4   # pegs reach at most 3.0 mm under the board; 0.6 mm floor is left
 R13 = (9.8, -11.25)           # main board resistor R13 lies under this corner: x below, y below are cut away
 CH = 0.3
 
@@ -90,13 +90,13 @@ def build(holes=False, pins=False):
     else:
         for y0, y1 in PIN_WIN:
             s = s.cut(box(WX0, WX1, y0, y1, -1, H + 1))
-    for y0, y1 in TRENCH:
-        s = s.cut(box(WX0, WX1, y0, y1, H - TRENCH_DEPTH, H + 1))
-    for x, y in PEGS:
-        s = s.cut(cq.Workplane("XY").circle(PEG_D / 2).extrude(PEG_DEPTH + 1).translate((x, y, H - PEG_DEPTH)))
-    # chamfers on the top edges beside the connector's solder joints
-    for (y0, y1) in TRENCH:
-        s = s.cut(wedge(WX0, WX1, y0, -1, H, 1)).cut(wedge(WX0, WX1, y1, 1, H, 1))
+    # open under the connector (Justin 2026-12-09: keep that space clear for modifications): one through
+    # opening from the board's outer edge to the rib beside the pin field.  Support is left at the two ends
+    # of the connector and along its pin side.
+    s = s.cut(box(WX0, WX1, Y_MIN - 1, OPEN_Y1, -1, H + 1))
+    x, y = PEGS[1]
+    s = s.cut(cq.Workplane("XY").circle(PEG_D / 2).extrude(PEG_DEPTH + 1).translate((x, y, H - PEG_DEPTH)))
+    s = s.cut(wedge(WX0, WX1, OPEN_Y1, 1, H, 1))      # chamfer beside the connector's solder joints
     return s
 
 
@@ -125,9 +125,10 @@ def fit_check():
     rows.append(("wires (0.51 mm) to the window sides", worst))
     rows.append(("wall beside the window, less the 1.2 mm least width", Y_MAX - PIN_WIN[0][1] - 1.2))
     rows.append(("wires to the window ends", min(0 - WX0, WX1 - 33) - 0.255))
-    tails = min(gap(y0, y1, D + s * r) - 0.5 for (y0, y1), s in zip(TRENCH, (1, -1)) for r in (1.25, 3.25))
-    rows.append(("connector pads (1.0 mm) to the chamfered top of the trench sides", tails + CH))
-    rows.append(("trench depth less the longest tail (1.19 mm)", TRENCH_DEPTH - 1.19))
+    rows.append(("connector pads (1.0 mm) to the chamfered top of the rib", OPEN_Y1 - (D + 3.25) - 0.5 + CH))
+    rows.append(("rib between the pin field and the opening, less 1.2 mm", PIN_WIN[0][0] - OPEN_Y1 - 1.2))
+    rows.append(("end legs: narrower one, less 2 mm", min(WX0 - X_MIN, X_MAX - WX1) - 2.0))
+    rows.append(("wall round the end peg pocket to the board end, less 1.2 mm", X_MAX - (PEGS[1][0] + PEG_D / 2) - 1.2))
     rows.append(("peg pocket radius less the peg (2.15 mm)", PEG_D / 2 - 2.15 / 2))
     rows.append(("peg pocket depth less the longest peg (3.0 mm under the board)", PEG_DEPTH - 3.0))
     rows.append(("R13 body (2.5 mm, centre y -13.1) to the cut edge", R13[1] - (-13.1 + 1.25)))

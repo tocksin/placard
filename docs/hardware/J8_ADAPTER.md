@@ -62,8 +62,10 @@ Sources of the dimensions:
 Printed flat with the main-board face on the bed. No supports.
 
 - One through window, 34.6 x 7.3 mm, lets the 64 wires pass with 0.5 mm to spare each side.
-- Two trenches 2 mm deep clear the connector's solder tails, and two blind pockets clear its
-  pegs.
+- The space under the connector is open, from the board's outer edge to a rib beside the pin
+  field, so the main board under it can be reached for modifications. The spacer supports the
+  adapter board at the two ends of the connector and along that rib. One blind pocket in the
+  end leg clears the connector's end peg.
 - One corner is cut away round resistor R13 on the main board.
 - The spacer does not hold each wire by itself. Holes or ribs between wires 1 mm apart would
   be far thinner than 1.2 mm, so the holes in the two boards do that job.
@@ -87,7 +89,7 @@ gaps, fit check against the wires, tails, pegs and R13. There are no fasteners.
 ## Assembly
 
 1. Solder the connector to the adapter board. Trim nothing: the tails and pegs fit the spacer.
-2. Lay the spacer on the main board over J8, the trench side up and the cut corner over R13.
+2. Lay the spacer on the main board over J8, the pocket side up and the cut corner over R13.
 3. Lay the adapter board on the spacer, connector up, the A1 marks at the same end as J8's
    contact 1.
 4. Push one wire through each corner hole of the wire pattern, down through the main board.
@@ -109,7 +111,7 @@ With pins and `j8_adapter_spacer_pins`:
    them underneath.
 
 The spacer is the only loose part. Once the first wires are in it cannot move: the wires pass
-through its window and the connector's pegs stand in its pockets.
+through it and the connector's end peg stands in its pocket.
 
 ## What is not known yet
 
