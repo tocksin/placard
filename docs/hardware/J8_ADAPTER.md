@@ -1,0 +1,101 @@
+# Rev A cartridge slot adapter
+
+**Status: design for review, 2026-12-09. Nothing has been ordered, printed or built.**
+
+The rev A main board's J8 footprint does not take the Molex 87715-9106 connector (see
+[RELEASES.md](RELEASES.md)). This adapter puts the connector on a rev A board without loose
+hand wiring: a small board carries the connector on the correct footprint, and 64 straight
+wires join it to the holes the main board already has.
+
+It is only for rev A boards. Rev B has the corrected footprint.
+
+![How the adapter goes together](images/j8_adapter_assembly.png)
+
+## The parts
+
+| Part | What it is | Files |
+|---|---|---|
+| Adapter board | 41.5 x 20.1 mm, 4 layers, 1.6 mm | `kicad/j8_adapter/` (schematic, board, footprint, symbol) |
+| Printed spacer | 41.5 x 20.1 x 4 mm | made by `src/scripts/gen_j8_adapter_spacer.py` |
+| Connector | Molex 87715-9106, the one in the main board's parts list | |
+| Wires | 64 pieces of 0.5 mm (24 AWG) tinned copper wire, about 12 mm each | no part number chosen |
+
+The board and its schematic are written by `src/scripts/gen_kicad_j8_adapter.py` (run it with
+KiCad 9's python). The same contact of the connector goes to the same contact of the main
+board, all 64 of them, so the adapter also fits an expansion slot (J9 to J12), which has the
+same wrong footprint.
+
+## Why the connector is 10 mm to one side
+
+The right and the wrong hole patterns cannot share one piece of board: laid over each other
+they make a full 1.0 mm grid of holes with no room for pads. So the connector sits 10 mm from
+the main board's holes, toward the B side, and 5.6 mm higher (the spacer plus the adapter
+board). A cartridge therefore stands 10 mm back and 5.6 mm higher than it will on rev B. That
+is fine on the bench and does not line up with the case.
+
+## The board
+
+![Adapter board copper](images/j8_adapter_copper.png)
+
+- The B-side contacts run on the top layer and the A-side contacts on the bottom layer. One
+  pattern repeats every 2 mm, with two tracks in each gap between holes. No vias.
+- Both inner layers are ground planes. The eight ground contacts (1, 11, 21 and 31 on each
+  side) join the planes and have no tracks. The two +5 V contacts (A2, B2) are joined on the
+  top layer.
+- Tracks are 0.15 mm with 0.15 mm gaps, 0.33 mm from every hole. Each signal is 8.6 to 13.2 mm
+  long on the adapter, plus about 7 mm of wire.
+- Checks run with KiCad 9.0.8: design rule check 0 errors and 0 warnings, electrical rule
+  check 0, schematic and board agree, nothing unconnected.
+
+Sources of the dimensions:
+
+- Connector footprint: the project library footprint, drawn from Molex drawing SD-87715-207
+  rev J4.
+- Wire hole pattern: J8's pads in the board file at git tag `rev-A` (rows 1.0 and 2.9 mm from
+  the axis, odd contacts on the outer rows, 0.65 mm holes, 0.95 mm pads).
+- Connector height 11.25 mm max, tails 2.54 +0.25/-0.10 mm, pegs 4.40 +/- 0.20 mm below the
+  housing and 2.15 mm across: the same Molex drawing, sheets 1 and 4.
+
+## The spacer
+
+Printed flat with the main-board face on the bed. No supports.
+
+- One through window, 34.6 x 7.3 mm, lets the 64 wires pass with 0.5 mm to spare each side.
+- Two trenches 2 mm deep clear the connector's solder tails, and two blind pockets clear its
+  pegs.
+- One corner is cut away round resistor R13 on the main board.
+- The spacer does not hold each wire by itself. Holes or ribs between wires 1 mm apart would
+  be far thinner than 1.2 mm, so the holes in the two boards do that job.
+- Material: PETG is the suggestion, for the heat of soldering next to it (not tested).
+
+Print checks (results in the delivery folder): watertight, no overhangs, no islands, no narrow
+gaps, fit check against the wires, tails, pegs and R13. There are no fasteners.
+
+## Assembly
+
+1. Solder the connector to the adapter board. Trim nothing: the tails and pegs fit the spacer.
+2. Lay the spacer on the main board over J8, the trench side up and the cut corner over R13.
+3. Lay the adapter board on the spacer, connector up, the A1 marks at the same end as J8's
+   contact 1.
+4. Push one wire through each corner hole of the wire pattern, down through the main board.
+   The three parts are now lined up. Solder those four on top.
+5. Push in the other 60 wires and solder them on top of the adapter board.
+6. Turn the board over, solder all 64 under the main board, and trim them.
+7. Trim the wires on top of the adapter nearly flush. A cartridge in its printed shell reaches
+   over these joints.
+
+The spacer is the only loose part. Once the first wires are in it cannot move: the wires pass
+through its window and the connector's pegs stand in its pockets.
+
+## What is not known yet
+
+- Whether cartridge read timing has margin for the extra 15 to 20 mm of path. Video read
+  timing on rev A is already tight. A cartridge that works through the adapter is a real
+  result; one that fails does not prove the same fault on rev B.
+- Whether a 0.5 mm wire drops through both 0.65 mm holes easily across a 4 mm gap. The first
+  few wires will show it.
+- The printed spacer's fit. It has not been printed.
+- The cartridge shell: with the cartridge 5.6 mm higher, the shell should clear R13 and the
+  wire joints if they are trimmed, but this has not been checked against the shell model.
+- +5 V reaches the cartridge through two 0.15 mm tracks about 10 mm long, about 0.02 ohm
+  together by calculation. A cartridge's current was not measured.

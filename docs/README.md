@@ -55,6 +55,7 @@ The design documents, grouped by subject.  Drawings sit next to the document tha
 - [PLD_PROGRAMMER.md](hardware/PLD_PROGRAMMER.md): Raspberry Pi and XGecu programmer setup, and the command that programs each PLD
 - [PROGRAMMER.md](hardware/PROGRAMMER.md): proposal for a home-built programmer (Arduino Mega, one socket) for the PLDs and the cartridge EEPROM; not built
 - [RELEASES.md](hardware/RELEASES.md): board revisions (rev A as ordered, rev B working)
+- [J8_ADAPTER.md](hardware/J8_ADAPTER.md): adapter board and printed spacer that put the cartridge connector on a rev A board (design for review)
 - [REVB_MOD.md](hardware/REVB_MOD.md): hand modification that makes a rev A board work like rev B (five wires, five bent pins)
 - Board pictures, drawn from the board files by `src/scripts/gen_board_pictures.py`: the main board (`placard_board_layout.png`), its copper (`placard_board_routing.png`) and the cartridges (`cart_board_32k.png`, `cart_board_64k.png`); the dimension drawing (`placard_main_dimensions.pdf`) and the shell keepouts (`shell_keepout.png`)
 
