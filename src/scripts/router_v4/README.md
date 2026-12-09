@@ -763,3 +763,42 @@ The kept board after the whole ladder (wide pair rung last): 1.31 m, 23 signal v
 track on the planes. placeguide's score ranked the E family above A, as the routes did; it could not tell the
 E variants apart, which only routing showed.
 
+
+## Tidiness score (`looks.py`, 2026-12-09): does a board look hand-routed?
+
+`score.py` measures cost (track, vias, rule breaks). `looks.py` measures looks. Justin judged pictures of human and
+autorouted boards (a DDR3 bus routed four ways in Haas, arXiv 2610.35601, plus this board) and named what makes a route
+look clean: few bends over most nets, long parallel traces, pins left straight and together like a bus even when the
+nets are not one, the vias gathered where the order is sorted out, the available space used instead of everything
+squeezed together, no nets wandering over the board, no length-matching squiggles, and 90/45-degree track with odd
+angles only in tight places around pins. Each of those is one measurement:
+
+| part | measured as | weight | scores 0 at | scores 1 at |
+|---|---|---|---|---|
+| bends | corners per pin-to-pin connection (two 45s making one turn count once) | 30 | 7 | 2 |
+| parallel | % of track in straight stretches of 5 mm or more beside the same other net, gap 0.8 mm or less | 20 | 15 | 60 |
+| exits | mean of: % of pad exits straight for 1 mm before the first corner; % of neighbor pin pairs leaving the same way on the same layer | 15 | 50 | 95 |
+| vias | % of vias with another net's via aligned within 2.6 mm (a row) | 10 | 10 | 60 |
+| space | % of track with a neighbor 0.3 mm or closer on one side and 1.5 mm or more free on the other | 10 | 6 | 0 |
+| wander | % of track outside the box of the net's own pads (grown 3 mm) | 8 | 6 | 0 |
+| squiggle | jogs (two opposite corners under 2 mm apart) plus U-turns, per metre of track | 5 | 25 | 0 |
+| angle | % of track off 0/45/90, more than 2.5 mm from any pad | 2 | 3 | 0 |
+
+Run: `python looks.py a.kicad_pcb b.kicad_pcb` (`LABELS=`, `JSON=`). `looks_test.py` checks the tool on two made-up
+boards with the same 8-net bus: a clean nested band scores 99.7, a messy version (bend at the pin, sideways steps,
+scattered vias) scores 15.3.
+
+Whole-board bench (`bench/looks_wb.md`; hand layout = `git show eb228d8:kicad/placard.kicad_pcb`):
+
+| | hand layout | Freerouting 2.1 | v4 round 11 | v4 round 4 |
+|---|---|---|---|---|
+| tidiness | 30.8 | 30.3 | 36.0 | 40.8 |
+| bends per connection | 5.04 | 4.73 | 4.56 | 4.74 |
+| neighbor pins leaving together | 36 % | 31 % | 42 % | 50 % |
+| vias in a row | 14 % | 1 % | 2 % | 5 % |
+| jogs + U-turns per metre | 26 | 21 | 38 | 50 |
+
+Every board we have, the hand layout included, sits in the same low band: about five corners per connection, a third
+to a half of neighbor pins leaving together, almost no via rows. No router here plans bundles, so none scores well, and
+the ladder's via savings (round 4 to round 11) did not make the board tidier. The anchors are first guesses set from
+the made-up boards and Justin's remarks, not fitted to a board he has called clean; they need one known-good board.
