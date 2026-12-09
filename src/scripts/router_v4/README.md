@@ -802,3 +802,36 @@ Every board we have, the hand layout included, sits in the same low band: about 
 to a half of neighbor pins leaving together, almost no via rows. No router here plans bundles, so none scores well, and
 the ladder's via savings (round 4 to round 11) did not make the board tidier. The anchors are first guesses set from
 the made-up boards and Justin's remarks, not fitted to a board he has called clean; they need one known-good board.
+
+## Bundle-first routing, first try (`bundle.py`, 2026-12-09)
+
+`bundle.py in out` is a prototype of routing the way a person does: bands first. Open connections whose two ends sit
+on neighboring pins (5.2 mm) of the same two parts form a band. The first member is routed alone with a bend cost of
+24 cells; each next member pays extra for every cell outside the lane `PITCH` cells (1.0 mm) beside the one before it
+and three times the via cost anywhere except next to that one's via. Bare pads are entered at their centre cell so the
+track leaves straight. The other connections are then routed one at a time around the bands with the same bend cost.
+Nothing negotiates and nothing is ripped up, so what does not fit stays open.
+
+Whole-board bench from scratch (`bench/wb.kicad_pcb.zip`, 767 pin pairs in 255 nets, 4.5 minutes on one core):
+104 bands hold 388 of the pin pairs (the largest have 21, 13, 12 and 11 members); 345 of those routed as band members.
+
+| | hand layout | v4 round 11 | bundle v1 | bundle v1 + mroute4 on the open nets |
+|---|---|---|---|---|
+| tidiness (`looks.py`) | 30.8 | 36.0 | 54.8 | 52.7 |
+| bends per connection | 5.04 | 4.56 | 3.35 | 3.83 |
+| neighbor pins leaving together | 36 % | 42 % | 57 % | 56 % |
+| track outside the net's own box | 14 % | 10 % | 21 % | 27 % |
+| track | 41.85 m | 40.15 m | 43.47 m | 49.48 m |
+| vias | 956 | 473 | 857 | 1113 |
+| nets open | 0 | 0 | 28 | 11 |
+
+So the looks move a long way (fewer bends, more pins leaving together, long straight bands in the picture) but the
+board is not finished and costs far more vias and track: the bands are laid at a wide pitch with no regard for the
+long many-pin nets (CLK, RUN, RW, address and data), which come last and find the channels closed. A simple
+lift-and-retry inside `bundle.py` (`RIP`, still in the code) made things worse (21 open, tidiness 46.7). Results in
+`bench/wb_bundle_v1_results.kicad_pcb.zip`, scores in `bench/looks_bundle_v1.md`. On the 108-net bench r1 the method
+shows little: most of that board is already routed and only 39 of its 151 open pin pairs fall into bands of 2 or 3.
+
+Next: plan the long many-pin nets as trunks before the bands; let bands negotiate for channels (or narrow their pitch)
+instead of first come, first served; group pins that leave a part the same way even when they go to different parts;
+then a tidy pass that knows about bands.
