@@ -1,7 +1,7 @@
 """looks.py pcb [pcb2 ...] [JSON=out.json] [LABELS=a,b,c] : tidiness score, how much a routed board looks hand-routed.
 score.py measures cost (length, vias, rule breaks); this measures looks, from what Justin picked out on 2026-12-09 when he
 judged pictures of human and autorouted boards (docs in README.md, "Tidiness score"). Scope: every signal net (not GND, +5V)
-on F.Cu and B.Cu. Eight measurements, each mapped to 0..1 between a "bad" and a "good" anchor, then weighted to 0..100:
+on F.Cu and B.Cu. Nine measurements, each mapped to 0..1 between a "bad" and a "good" anchor, then weighted to 0..100:
   bends      corners per pin-to-pin connection (a 90-degree turn made of two 45s counts once)            weight 30
   parallel   share of track in straight runs >= RUN mm that have another net's track parallel beside it  weight 20
   exits      pads left straight (>= EXIT mm before the first corner) and neighbor pins leaving together  weight 15
@@ -10,6 +10,9 @@ on F.Cu and B.Cu. Eight measurements, each mapped to 0..1 between a "bad" and a 
   wander     share of track outside the box of the net's own pads (grown by BOX mm)                      weight 8
   squiggle   jogs (two opposite corners < JOG mm apart) and U-turns per metre of track                   weight 5
   angle      share of track off the 0/45/90 directions, not counting pieces within NEAR mm of a pad      weight 2
+  square     share of same-layer corners that turn 90 degrees in one step instead of two 45s (Justin 2026-12-09:
+             45-degree bends preferred, a square corner only where the track changes layer)                 weight 8
+(bends, parallel and wander give up 5, 2 and 1 points of weight for it: see ANCH.)
 Odd angles near pins are reported but never penalised (Justin: allowed in tight areas like BGAs or around pins)."""
 import sys, os, math, json, collections
 TOOLS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,TOOLS)
@@ -22,8 +25,8 @@ RUN=float(E('RUN','5')); EXIT=float(E('EXIT','1.0')); VROW=float(E('VROW','2.6')
 BOX=float(E('BOX','3')); JOG=float(E('JOG','2.0')); NEAR=float(E('NEAR','2.5')); STEP=float(E('STEP','1.0')); PROBE=float(E('PROBE','3.0')); SIDE=float(E('SIDE','0.8'))
 LAY=('F.Cu','B.Cu')
 # (weight, bad, good): the value that scores 0 and the value that scores 1
-ANCH=dict(bends=(30,7.0,2.0), parallel=(20,15.0,60.0), exits=(15,50.0,95.0), vias=(10,10.0,60.0), space=(10,6.0,0.0),
-          wander=(8,6.0,0.0), squiggle=(5,25.0,0.0), angle=(2,3.0,0.0))
+ANCH=dict(bends=(25,7.0,2.0), parallel=(18,15.0,60.0), exits=(15,50.0,95.0), vias=(10,10.0,60.0), space=(10,6.0,0.0),
+          wander=(7,6.0,0.0), squiggle=(5,25.0,0.0), angle=(2,3.0,0.0), square=(8,60.0,5.0))
 def K(p): return (round(p[0],3),round(p[1],3))
 def ang(a,e): return math.degrees(math.atan2(e[1]-a[1],e[0]-a[0]))
 def dturn(a1,a2): return (a2-a1+180)%360-180
@@ -47,7 +50,7 @@ def measure(pcb):
         if p['kind']!='np_thru_hole': padsby[p['net']].append(p)
     # ---- chains: per net and layer, straight runs joined at plain two-segment corners
     runs=[]      # (net, layer, a, e, width) after joining collinear pieces
-    bends=jogs=uturns=0
+    bends=jogs=uturns=square=0
     exits=collections.defaultdict(list)   # pad index -> [(dir8, layer, clean)]
     padpoly=[pad_poly(p) for p in pads]; padidx=collections.defaultdict(list)
     for i,p in enumerate(pads): padidx[p['net']].append(i)
@@ -90,9 +93,11 @@ def measure(pcb):
             i=0
             while i<len(turns):
                 t=turns[i]
-                if i+1<len(turns) and lens[i+1]<1.5 and t*turns[i+1]>0 and abs(t)<=46 and abs(turns[i+1])<=46:
+                if i+1<len(turns) and lens[i+1]<3.0 and t*turns[i+1]>0 and abs(t)<=46 and abs(turns[i+1])<=46:
                     corners.append((t+turns[i+1],i+2,i)); i+=2      # chamfered corner
-                else: corners.append((t,i+1,i)); i+=1
+                else:
+                    corners.append((t,i+1,i)); i+=1
+                    if abs(t)>=80: square+=1
             bends+=len(corners)
             for (t1,after1,_),(t2,_,before2) in zip(corners,corners[1:]):
                 gap=sum(lens[after1:before2+1])
@@ -212,7 +217,7 @@ def measure(pcb):
            exits_straight=round(100*ex_clean/max(1,ex_total),1), exits_together=round(100*together/max(1,pairs),1),
            vias=round(100*inrow/max(1,len(sv)),1) if sv else 100.0, vias_n=len(sv),
            space=round(100*crowded/max(tot_samples,1e-9),2), wander=round(100*outside/T,2),
-           jogs=jogs,uturns=uturns,squiggle=round((jogs+uturns)/(T/1000),1),
+           jogs=jogs,uturns=uturns,square=round(100*square/max(1,bends),1),squiggle=round((jogs+uturns)/(T/1000),1),
            angle=round(100*odd_open/T,2), odd_near_pins=round(100*odd_near/T,2))
     m={k:(float(v) if isinstance(v,(np.floating,float)) else int(v) if isinstance(v,np.integer) else v) for k,v in m.items()}
     m['exits']=round((m['exits_straight']+m['exits_together'])/2,1)
@@ -229,7 +234,7 @@ if __name__=='__main__':
           ('pads left straight, %','exits_straight','exits'),('neighbor pins leaving together, %','exits_together','exits'),
           ('vias in a row, %','vias','vias'),('squeezed with free room beside, % of track','space','space'),
           ('outside the net\'s own box, % of track','wander','wander'),('jogs + U-turns per metre','squiggle','squiggle'),
-          ('odd angle in the open, % of track','angle','angle'),('odd angle near pins, % (not penalised)','odd_near_pins',''),
+          ('square corners (not cut at 45), % of corners','square','square'),('odd angle in the open, % of track','angle','angle'),('odd angle near pins, % (not penalised)','odd_near_pins',''),
           ('track, m','track_m',''),('vias','vias_n',''),('nets routed','nets','')]
     print('| measure | '+' | '.join(labels)+' |'); print('|---|'+'---|'*len(labels))
     for name,k,s in rows:

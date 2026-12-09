@@ -1,5 +1,5 @@
 """looks_test.py : self-check of looks.py on two made-up boards with the same 8-net bus between two rows of pins.
-'clean' = straight exits, one nested band, two corners per net. 'messy' = each net bends at the pin, runs alone, steps
+'clean' = straight exits, one nested band, two corners per net, each cut at 45 degrees. 'messy' = each net bends at the pin, runs alone, steps
 sideways every few mm, and changes layer through scattered vias. The clean board must score high and the messy one low."""
 import os, sys, random, tempfile
 TOOLS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,TOOLS)
@@ -17,7 +17,7 @@ def poly(n,L,pts): return [(n,L,a,e) for a,e in zip(pts,pts[1:])]
 clean=[]; messy=[]; mv=[]; random.seed(1)
 for i in range(8):
     xa,xb=20+2.54*i,80+2.54*i
-    clean+=poly(i+1,'F.Cu',[(xa,20),(xa,40-0.8*i),(xb,40-0.8*i),(xb,60)])
+    y=40-0.8*i; clean+=poly(i+1,'F.Cu',[(xa,20),(xa,y-1),(xa+1,y),(xb-1,y),(xb,y+1),(xb,60)])
     y=44-3*i; pts=[(xa,20),(xa+0.6,20.6),(xa+0.6,y)]; x=xa+0.6
     while x<xb-12:
         x+=4; y2=y+random.choice((-0.6,0.6)); pts+=[(x,y),(x,y2)]; y=y2

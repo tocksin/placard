@@ -835,3 +835,15 @@ shows little: most of that board is already routed and only 39 of its 151 open p
 Next: plan the long many-pin nets as trunks before the bands; let bands negotiate for channels (or narrow their pitch)
 instead of first come, first served; group pins that leave a part the same way even when they go to different parts;
 then a tidy pass that knows about bands.
+
+### 45-degree corners (Justin 2026-12-09)
+Justin: bends should be 45 degrees almost always, as a layout tool makes them by default; a square corner only where
+the track changes layer at a via, and a short cut is fine. In `looks.py` a corner cut at 45 degrees was already one
+bend (the two 45s may now be up to 3 mm apart); the new part **square** is the share of same-layer corners that turn 90
+degrees in one step (weight 8, scores 0 at 60 %, 1 at 5 %; bends, parallel and wander give up 5, 2 and 1 points).
+With it (`bench/looks_wb.md`): hand layout 33.9 (22 % square), Freerouting 35.5 (2 %), v4 round 11 35.6 (43 %), bands
+only 49.5 (100 %), bands with corners cut 52.2 (31 %).
+The cut is `corner45.py` twice: `LMAX=2 LMIN=0.25`, then `LMAX=0.75 LMIN=0.2` for the corners with little room; it cut
+1762 of 2517 corners. The rest have a T junction on a leg (472) or no clearance for the diagonal. Cutting corners
+after the fact also bends 4 % of the straight pad exits, so the search itself should make 45-degree corners (`DIAG`
+in `astar.c`) instead of a pass afterwards.
