@@ -10,7 +10,7 @@
         "min_clearance": 0.15,
         "min_connection": 0.15,
         "min_copper_edge_clearance": 0.3,
-        "min_hole_clearance": 0.33,
+        "min_hole_clearance": 0.35,
         "min_hole_to_hole": 0.5,
         "min_through_hole_diameter": 0.3,
         "min_track_width": 0.15,

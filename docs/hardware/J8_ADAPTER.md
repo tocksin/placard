@@ -43,7 +43,7 @@ is fine on the bench and does not line up with the case.
 - Both inner layers are ground planes. The eight ground contacts (1, 11, 21 and 31 on each
   side) join the planes and have no tracks. The two +5 V contacts (A2, B2) are joined on the
   top layer.
-- Tracks are 0.15 mm with 0.15 mm gaps, 0.33 mm from every hole. Each signal is 8.6 to 13.2 mm
+- Tracks are 0.15 mm with 0.15 mm gaps, 0.35 mm from every hole. Each signal is 8.6 to 13.2 mm
   long on the adapter, plus about 7 mm of wire.
 - Checks run with KiCad 9.0.8: design rule check 0 errors and 0 warnings, electrical rule
   check 0, schematic and board agree, nothing unconnected.
@@ -138,15 +138,16 @@ Limits from JLCPCB's capabilities page (jlcpcb.com/capabilities/pcb-capabilities
 | Item | Board | JLCPCB, two layers | JLCPCB, multilayer |
 |---|---|---|---|
 | Track width and gap | 0.15 / 0.15 mm | 0.10 / 0.10 | 0.09 / 0.09 |
-| Ring round a plated hole | 0.22 mm | 0.18 least, 0.25 recommended | 0.15 least, 0.20 recommended |
-| Plated hole to track | 0.33 mm | 0.28 least, 0.35 recommended | same |
-| Unplated hole to track | 0.33 mm or more | 0.20 | same |
+| Ring round a plated hole | 0.25 mm | 0.18 least, 0.25 recommended | 0.15 least, 0.20 recommended |
+| Plated hole to track | 0.35 mm or more | 0.28 least, 0.35 recommended | same |
+| Unplated hole to track | 0.35 mm or more | 0.20 | same |
 | Copper to board edge | 0.30 mm or more | 0.20 | same |
 | Plated hole size | 0.65 and 0.70 mm | 0.15 to 6.3, tolerance +0.13 / -0.08 | same |
 | Silkscreen text | 1.0 mm high, 0.15 line | 1.0 high, 0.15 line | same |
 
 The ring was 0.15 mm at first (rev A's pad size), which is under JLCPCB's two-layer minimum.
-It is now 0.22 mm, the most the two tracks between holes leave room for. With JLCPCB's hole
+It is now their recommended 0.25 mm, and every hole is their recommended 0.35 mm from the
+nearest track; the turns in the tracks were moved 0.05 mm to make room. With JLCPCB's hole
 tolerance the 0.65 mm pin holes finish between 0.57 and 0.78 mm; the pin is 0.51 +/- 0.05 mm.
 
 ## What is not known yet

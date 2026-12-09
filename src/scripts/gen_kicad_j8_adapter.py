@@ -30,8 +30,8 @@ Y_MIN, Y_MAX = -15.1, 5.0
 OX, OY = 100.0, 100.0      # where the pattern's origin sits on the KiCad page
 TRACK = 0.15
 # Copper ring round every plated hole.  JLCPCB (capabilities page, 2026-12-09): two-layer 1 oz at least
-# 0.18 mm, 0.25 recommended; multilayer at least 0.15, 0.20 recommended.  0.22 is the most these tracks allow.
-RING = float(os.environ.get("J8_RING", "0.22"))
+# 0.18 mm, 0.25 recommended; multilayer at least 0.15, 0.20 recommended.  0.25 is used on both versions.
+RING = float(os.environ.get("J8_RING", "0.25"))
 
 # J8's nets on the rev A main board, by contact (rev-A board file).  None = spare contact.
 J8 = {"A1": "GND", "A2": "+5V", "A3": "ADDR14", "A4": "ADDR7", "A5": "ADDR15", "A6": "ADDR13",
@@ -195,8 +195,8 @@ def write_schematic():
 
 
 # ------------------------------------------------------------------ routes
-A_START, A2_START = 1.25, 1.45     # where the two B.Cu tracks of a column turn, mm below the pattern's axis
-S1, S2 = 0.30, 0.50                # the same for the F.Cu pair below the connector's first row
+A_START, A2_START = 1.30, 1.50     # where the two B.Cu tracks of a column turn, mm below the pattern's axis
+S1, S2 = 0.35, 0.55                # the same for the F.Cu pair below the connector's first row
 Y_OUT = -3.7                       # tracks leave the wire pin pattern here
 C_AE, C_AO, C_BO, C_BE = D + 3.25, D + 1.25, D - 1.25, D - 3.25
 
@@ -221,7 +221,8 @@ def routes():
             pb = [(x, -1.0), (x, Y_OUT), (x0 + 0.15, Y_OUT - 0.85), (x0 + 0.15, C_AE - S1), (x0 + 1.15, C_AE - S1 - 1),
                   (x0 + 1.15, C_AO - 0.7)]
             if n == 12:            # bows round the connector's peg hole in the key gap
-                pb += [(x + 0.25, C_AO - 0.8), (x + 0.25, C_BO + 0.65), (x, C_BO + 0.4), (x, C_BE)]
+                pb[-1] = (x0 + 1.15, C_AO - 0.55)
+                pb += [(x + 0.32, C_AO - 0.8), (x + 0.32, C_BO + 0.65), (x, C_BO + 0.3), (x, C_BE)]
             else:
                 pb += [(x0 + 1.15, C_AO - 1.2), (x, C_AO - 1.35), (x, C_BE)]
         if net_of(a) != "GND" or LAYERS == 2:      # four layers: ground goes through the two planes
@@ -236,7 +237,7 @@ def write_project():
     pro = {"board": {"design_settings": {
                "defaults": {"zones": {"min_clearance": 0.2}},
                "rules": {"min_clearance": 0.15, "min_connection": 0.15, "min_copper_edge_clearance": 0.3,
-                         "min_hole_clearance": 0.33, "min_hole_to_hole": 0.5, "min_through_hole_diameter": 0.3,
+                         "min_hole_clearance": 0.35, "min_hole_to_hole": 0.5, "min_through_hole_diameter": 0.3,
                          "min_track_width": 0.15, "min_via_annular_width": 0.15, "min_via_diameter": 0.6,
                          "min_silk_clearance": 0.15, "min_text_height": 0.8, "min_text_thickness": 0.12,
                          "solder_mask_to_copper_clearance": 0.0, "max_error": 0.005},
@@ -300,7 +301,7 @@ def write_board():
         o = z.Outline(); o.NewOutline()
         for x, y in ((X_MIN, Y_MIN), (X_MAX, Y_MIN), (X_MAX, Y_MAX), (X_MIN, Y_MAX)):
             o.Append(mm(OX + x), mm(OY + y))
-        z.SetLocalClearance(mm(0.35))   # also keeps the planes 0.33 mm off the peg holes; z.SetMinThickness(mm(0.2))
+        z.SetLocalClearance(mm(0.35))   # also keeps the planes 0.35 mm off the peg holes; z.SetMinThickness(mm(0.2))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         b.Add(z)
@@ -328,7 +329,7 @@ def write_board():
     write_project()
     b = pcbnew.LoadBoard(path)
     ds = b.GetDesignSettings()      # the python loader does not read the project's rules: give the filler the same ones
-    ds.m_HoleClearance, ds.m_MinClearance, ds.m_CopperEdgeClearance = mm(0.33), mm(0.15), mm(0.3)
+    ds.m_HoleClearance, ds.m_MinClearance, ds.m_CopperEdgeClearance = mm(0.35), mm(0.15), mm(0.3)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     pcbnew.SaveBoard(path, b)
     write_project()
