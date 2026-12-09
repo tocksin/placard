@@ -116,3 +116,108 @@ int astar2(int nx,int ny,int wx0,int wx1,int wy0,int wy1,
 {
     return astar3(2,nx,ny,wx0,wx1,wy0,wy1,bt,bv,ct,cvia,H,src,goal,against,bend,field,out,maxlen,ne,diag,sinit,0.0f,0);
 }
+
+/* astar_d (2026-12-09): the same search with the direction of travel in the state (2 layers x 9 directions per cell;
+   8 = no direction yet: a source cell or the far side of a via). With turn costs, the per-cell search above keeps one way
+   into each cell and so makes bends it did not need (Justin's marks: a second bend into a pin, two bends out of a pin
+   where one 45-degree turn would do). Extra rules, all in units of bend:
+   tf[ny][nx] (may be NULL): factor on the turn cost at each cell (high in open space, 1 next to pins and other copper, so
+       a sideways shift is made where something forces it, not early in the open);
+   joglen, jogc: a turn the other way less than joglen cells after the last turn (a stair step) costs jogc more;
+   chamlen: a second 45-degree turn the same way less than chamlen cells after the first is a square corner in all but
+       name and costs what a square corner costs. Runs that start at a pin or a via are exempt from both. */
+int astar_d(int nx,int ny,const uint8_t *bt,const uint8_t *bv,const float *ct,const float *cvia,const float *H,
+            const uint8_t *src,const uint8_t *goal,float against,float bend,const uint8_t *field,
+            int32_t *out,int maxlen,int64_t *ne,int diag,const float *tf,int joglen,float jogc,int chamlen)
+{
+    size_t N=(size_t)nx*ny, S=18*N;
+    float *dist=malloc(S*sizeof(float)); uint8_t *pb=malloc(S); uint8_t *closed=calloc(S,1);
+    if(!dist||!pb||!closed){ free(dist); free(pb); free(closed); *ne=-1; return 0; }
+    for(size_t i=0;i<S;i++) dist[i]=INFINITY;
+    memset(pb,0xFF,S);
+    static const int dys[8]={1,-1,0,0,1,1,-1,-1}, dxs[8]={0,0,1,-1,1,-1,1,-1};
+    size_t hn2=0, hcap2=1<<20; struct HE2 { float f; uint32_t lo; uint32_t hi; } *hp=malloc(hcap2*sizeof(*hp));
+    #define PUSH(F,ST) do{ if(hn2==hcap2){ hcap2*=2; hp=realloc(hp,hcap2*sizeof(*hp)); } size_t i_=hn2++; float f_=(F); \
+        while(i_){ size_t p_=(i_-1)/2; if(hp[p_].f<=f_) break; hp[i_]=hp[p_]; i_=p_; } \
+        hp[i_].f=f_; hp[i_].lo=(uint32_t)((ST)&0xFFFFFFFFu); hp[i_].hi=(uint32_t)((uint64_t)(ST)>>32); }while(0)
+    for(int l=0;l<2;l++) for(size_t c=0;c<N;c++){
+        if(src[l*N+c] && !bt[l*N+c]){ size_t s=(size_t)(l*9+8)*N+c; dist[s]=0.0f; PUSH(H[c],s); }
+    }
+    int64_t cnt=0; int64_t end=-1; int maxrun=joglen>chamlen?joglen:chamlen;
+    while(hn2){
+        struct HE2 top=hp[0], last=hp[--hn2]; size_t i=0;
+        for(;;){ size_t a=2*i+1,b=a+1,m=i; float fm=last.f;
+            if(a<hn2 && hp[a].f<fm){ m=a; fm=hp[a].f; }
+            if(b<hn2 && hp[b].f<fm){ m=b; }
+            if(m==i) break; hp[i]=hp[m]; i=m; }
+        hp[i]=last;
+        size_t s=((size_t)top.hi<<32)|top.lo;
+        if(closed[s]) continue; closed[s]=1; cnt++;
+        int ld=(int)(s/N); size_t c=s-(size_t)ld*N; int l=ld/9, dr=ld%9; int iy=c/nx, ix=c%nx; float d=dist[s];
+        if(goal[l*N+c]){ end=(int64_t)s; break; }
+        float cv = l==0?against:1.0f, ch = l==1?against:1.0f;
+        /* the run that ends here: its length and the direction before it (-1: it starts at a pin or a via, or is long) */
+        int run=0, pdir=-1;
+        if(dr<8 && maxrun>0){
+            size_t st=s, cc=c;
+            while(run<maxrun){
+                int q=pb[st]; cc-=(size_t)((long)dys[dr]*nx+dxs[dr]); run++;
+                if(q>=8) break;
+                if(q!=dr){ pdir=q; break; }
+                st=(size_t)(l*9+dr)*N+cc;
+            }
+        }
+        for(int k=0;k<(diag?8:4);k++){
+            int dy=dys[k],dx=dxs[k]; int jy=iy+dy,jx=ix+dx;
+            if(jy<0||jy>=ny||jx<0||jx>=nx) continue;
+            size_t jc=(size_t)jy*nx+jx;
+            if(bt[l*N+jc]) continue;
+            if(dx && (field[c]||field[jc])) continue;
+            float step;
+            if(dy&&dx){ if(bt[l*N+(size_t)iy*nx+jx]||bt[l*N+(size_t)jy*nx+ix]) continue;
+                int ok=1;
+                for(int t=2;t<=diag&&ok;t++){
+                    int ay=iy+t*dy, ax=ix+t*dx, by=jy-t*dy, bx=jx-t*dx;
+                    if(ay>=0&&ay<ny&&bt[l*N+(size_t)ay*nx+ix]) ok=0;
+                    if(ax>=0&&ax<nx&&bt[l*N+(size_t)iy*nx+ax]) ok=0;
+                    if(by>=0&&by<ny&&bt[l*N+(size_t)by*nx+jx]) ok=0;
+                    if(bx>=0&&bx<nx&&bt[l*N+(size_t)jy*nx+bx]) ok=0;
+                }
+                if(!ok) continue;
+                step=1.41421356f*(0.5f*(cv+ch)); }
+            else step=dx?ch:cv;
+            float nd=d+step*ct[l*N+jc];
+            if(dr<8 && dr!=k){
+                int dot=dys[dr]*dy+dxs[dr]*dx;
+                nd+=bend*(dot>0?turn45:(dot==0?turn90:turn135))*(tf?tf[c]:1.0f);
+                if(pdir>=0){
+                    int s1=dxs[pdir]*dys[dr]-dys[pdir]*dxs[dr], s2=dxs[dr]*dy-dys[dr]*dx;
+                    if(s1*s2<0 && run<joglen) nd+=jogc*bend;
+                    if(s1*s2>0 && run<chamlen && dot>0 && dys[pdir]*dys[dr]+dxs[pdir]*dxs[dr]>0 && turn90>2*turn45) nd+=(turn90-2*turn45)*bend;
+                }
+            }
+            size_t js=(size_t)(l*9+k)*N+jc;
+            if(nd<dist[js]){ dist[js]=nd; pb[js]=(uint8_t)dr; PUSH(nd+H[jc],js); }
+        }
+        if(!bv[c]){
+            int m=1-l; size_t ms=(size_t)(m*9+8)*N+c;
+            if(!bt[m*N+c]){ float nd=d+cvia[c]; if(nd<dist[ms]){ dist[ms]=nd; pb[ms]=(uint8_t)(dr|0x10); PUSH(nd+H[c],ms); } }
+        }
+    }
+    #undef PUSH
+    *ne=cnt; int len=0;
+    if(end>=0){
+        size_t s=(size_t)end;
+        for(;;){
+            int ld=(int)(s/N); size_t c=s-(size_t)ld*N; int l=ld/9, dr=ld%9;
+            if(len<maxlen && !(len && out[3*len-3]==l && (size_t)out[3*len-2]*nx+out[3*len-1]==c)){ out[3*len]=l; out[3*len+1]=c/nx; out[3*len+2]=c%nx; len++; }
+            int q=pb[s];
+            if(q==0xFF) break;
+            if(q&0x10) s=(size_t)((1-l)*9+(q&0xF))*N+c;
+            else s=(size_t)(l*9+q)*N+(c-(size_t)((long)dys[dr]*nx+dxs[dr]));
+            if(len>=maxlen) break;
+        }
+    }
+    free(dist); free(pb); free(closed); free(hp);
+    return len;
+}

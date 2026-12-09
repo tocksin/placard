@@ -870,3 +870,35 @@ Shorter, fewer vias and four more nets fit, with almost no square corners left. 
 diagonal exits count as "not straight" for 1 mm (pads left straight 58 % -> 50 %) and neighbor pins leave together
 less often (57 % -> 50 %). Open question: sideways moves of up to about 7 mm are now made as one long diagonal
 (11.4 % of the track is diagonal); whether those should be capped is Justin's call.
+
+### Rules against stair steps, early bends and needless second bends (2026-12-09)
+
+Justin marked four patterns on the picture of the 45-degree board, as examples of what the rules should not produce:
+stair steps in a track that should run straight, a band that shifts sideways early in the open instead of where it is
+forced to, a second bend into a pin, and two bends out of a pin where one 45-degree turn would do. One cause sits behind
+most of them: `astar` keeps a single way into each cell, and with turn costs that is not the cheapest route, so it makes
+bends it did not need. `astar.c` now has `astar_d`, the same search with the direction of travel in its state (18 states
+per cell), and three rules on top, used by `bundle.py` (`DSTATE=1`, the default):
+
+- stair steps: a turn the other way less than `JOGLEN` (3 mm) after the last turn costs `JOGC` (2) bends more;
+- a chamfer shorter than `CHAMLEN` (0.5 mm) costs what a square corner costs;
+- late bends: a turn costs up to `1+FREET` (2) times as much when it is `FREED` (3 mm) or more away from any pin or
+  other copper, so a sideways shift is made next to what forces it.
+
+Runs that start at a pin or a via are exempt from the first two. Whole-board band pass from scratch (`wb`), against the
+45-degree search of the section above, both with the exit measure that accepts one 45-degree turn at a pin:
+
+| | 45 search | new rules |
+|---|---|---|
+| tidiness | 59.0 | 67.7 |
+| bends per connection | 3.81 | 2.50 |
+| jogs + U-turns per metre | 24.9 | 5.2 |
+| neighbor pins leaving together | 50.4 % | 36.4 % |
+| track / vias | 38.95 m / 771 | 39.33 m / 759 |
+| nets open | 24 | 28 |
+| run time, 1 core | 4.3 min | 35 min |
+
+Not solved: the search is 8 times slower; fewer neighbor pins leave together and 4 more nets stay open; tracks still
+loop around a pin in places, since a turn next to a pin is the cheap kind. `TRUNK=N` (nets on N or more parts routed
+whole before the bands) was tried to close the open nets and did not help: 23 open with `TRUNK=5`, 29 with `TRUNK=8`,
+and only 129 to 144 of 388 band connections still fit afterwards (351 without).

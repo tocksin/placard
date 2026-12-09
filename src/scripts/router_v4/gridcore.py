@@ -413,7 +413,15 @@ class Grid:
         H=self.goal_heuristic(gm,wh,ww)
         fld=np.ascontiguousarray(self.field[wy0:wy1,wx0:wx1])
         maxlen=400000; out=np.zeros(3*maxlen,np.int32); ne=ctypes.c_int64(0)
-        if NL==2:
+        if NL==2 and getattr(self,'DSTATE',0):       # direction in the search state + jog / late-bend rules (bundle.py)
+            tf=getattr(self,'tf',None); tfc=np.ascontiguousarray(w(tf).astype(np.float32,copy=False)) if tf is not None else None
+            lib.astar_d.restype=ctypes.c_int
+            if not lib.astar(int(ww),int(wh),0,int(ww),0,int(wh),c_u8(btc),c_u8(bvc),c_f32(ctc),c_f32(cvc),c_f32(H),c_u8(sm),c_u8(gm),   # no way at all: found 9 times sooner by the per-cell search
+                    ctypes.c_float(self.AGAINST),ctypes.c_float(self.BEND),c_u8(fld),out.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)),int(maxlen),ctypes.byref(ne),int(self.DIAG)): return None,ne.value
+            k=lib.astar_d(int(ww),int(wh),c_u8(btc),c_u8(bvc),c_f32(ctc),c_f32(cvc),c_f32(H),c_u8(sm),c_u8(gm),
+                    ctypes.c_float(self.AGAINST),ctypes.c_float(self.BEND),c_u8(fld),out.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)),int(maxlen),ctypes.byref(ne),int(self.DIAG),
+                    c_f32(tfc) if tfc is not None else None,int(getattr(self,'JOGLEN',0)),ctypes.c_float(getattr(self,'JOGC',0.0)),int(getattr(self,'CHAMLEN',0)))
+        elif NL==2:
             k=lib.astar(int(ww),int(wh),0,int(ww),0,int(wh),c_u8(btc),c_u8(bvc),c_f32(ctc),c_f32(cvc),c_f32(H),c_u8(sm),c_u8(gm),
                     ctypes.c_float(self.AGAINST),ctypes.c_float(self.BEND),c_u8(fld),out.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)),int(maxlen),ctypes.byref(ne),int(self.DIAG))
         else:

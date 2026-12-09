@@ -6,6 +6,9 @@ time around the bands. Nothing is ripped up: what does not fit stays open (finis
 env: PITCH (cells between band members, default 8 = 1.0 mm)  OFF (extra cost per cell outside the lane, 1.0)
      BBEND (bend cost while bundling, cells, 24)  VOFF (via cost factor away from the neighbor's via, 3)
      DIAG (1) 45-degree moves; T45 (0.5) T90 (3) T135 (6): cost of a turn in bend costs, by its angle (a turn at a via is free)
+     DSTATE (1) direction-aware search astar_d; JOGLEN (mm, 3.0) JOGC (2): a turn back within JOGLEN of the last turn costs JOGC bends more;
+     CHAMLEN (mm, 0.5): shorter chamfers cost a square corner; FREET (1.0) FREED (mm, 3.0): a turn FREED or more from any pin or copper costs 1+FREET times
+     TRUNK (0 = off; N = nets touching N or more parts are routed whole before the bands, longest first)
      NEARPIN (mm, two pins are neighbors, 5.2)  WIN (search window margin mm, 20)  MINB (smallest band, 2)  ORDER (1 = widest band first)"""
 import sys, os, math, time, collections
 TOOLS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,TOOLS)
@@ -27,6 +30,10 @@ g.DIAG=int(E('DIAG','1'))                    # 45-degree moves in the search (N>
 T45=float(E('T45','0.5')); T90=float(E('T90','3')); T135=float(E('T135','6'))
 if g.DIAG and hasattr(gridcore.lib,'astar_turns'):
     gridcore.lib.astar_turns.argtypes=[ctypes.c_float]*3; gridcore.lib.astar_turns(T45,T90,T135)
+# direction-aware search (astar_d): exact turn costs, no stair steps, sideways shifts only where something forces them
+g.DSTATE=int(E('DSTATE','1')) if hasattr(gridcore.lib,'astar_d') else 0
+g.JOGLEN=int(float(E('JOGLEN','3.0'))/G); g.JOGC=float(E('JOGC','2')); g.CHAMLEN=int(float(E('CHAMLEN','0.5'))/G)
+FREET=float(E('FREET','1.0')); FREED=float(E('FREED','3.0'))/G     # a turn FREED mm or more from any pin or other copper costs 1+FREET times as much
 nets=g.nets; ny,nx=g.ny,g.nx
 padsby=collections.defaultdict(list)
 for p in g.pads:
@@ -77,6 +84,12 @@ def search(n,a,goal,lane=None,soft=0.0,lock=()):
             sv=lv[wy0:wy1,wx0:wx1]
             if sv.any(): cvia[distance_transform_edt(~sv)<=2.0*PITCH]=g.VIA_COST
             else: cvia[:]=g.VIA_COST*VOFF
+        g.tf=None
+        if g.DSTATE and FREET>0:
+            near=bt[0]|bt[1]
+            for m_ in (a,goal):
+                for L in LAY: near=near|m_[L][wy0:wy1,wx0:wx1]
+            g.tf=(1.0+FREET*np.minimum(1.0,distance_transform_edt(~near)/FREED)).astype(np.float32) if near.any() else None
         path,ne=g.astar(a,goal,bt,bv,ct,cvia,win)
         if path and len(path)>=2: return path
     return None
@@ -139,6 +152,23 @@ for v in bands:
     v.sort(key=(lambda t:t['a']['x']) if max(xs)-min(xs)>=max(ys)-min(ys) else (lambda t:t['a']['y']))
 bands.sort(key=lambda v:(-len(v),sum(t['d'] for t in v)))
 print('bands',len(bands),'sizes',collections.Counter(len(v) for v in bands).most_common(),'pin pairs in bands',sum(len(v) for v in bands),flush=True)
+# ---- trunks: the nets that touch many parts go first, whole, so the bands cannot close their channels
+TRUNK=int(E('TRUNK','0')); trunks=[]
+if TRUNK:
+    def span0(n):
+        ps=padsby[n]; return (max(p['x'] for p in ps)-min(p['x'] for p in ps))+(max(p['y'] for p in ps)-min(p['y'] for p in ps))
+    trunks=sorted([n for n in g.scope if len({p['ref'] for p in padsby[n]})>=TRUNK],key=lambda n:-span0(n))
+    for n in trunks:
+        while True:
+            labs=labels(n); ids=sorted({int(x) for lb in labs for x in np.unique(lb) if x},key=lambda k:sum(int((lb==k).sum()) for lb in labs))
+            if len(ids)<2: break
+            k=ids[0]; a={L:(labs[l]==k) for l,L in enumerate(LAY)}; rest={L:(labs[l]>0)&(labs[l]!=k) for l,L in enumerate(LAY)}
+            one_pad=[p for p in padsby[n] if lab_at(labs,p)==k]
+            if len(one_pad)==1: a=gmask(labs,k,one_pad[0])
+            path=search(n,a,rest)
+            if path is None: break
+            add(n,path)
+    print('trunks',len(trunks),[nets[n] for n in trunks],round(time.time()-t0),'s',flush=True)
 done=0; fail=[]; inlane=0
 for v in bands:
     prev=None
