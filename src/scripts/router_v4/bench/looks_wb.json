@@ -131,7 +131,7 @@
   },
   "tidiness": 49.5
  },
- "bands + corners cut": {
+ "bands + corners cut after": {
   "nets": 250,
   "connections": 756,
   "track_m": 42.72,
@@ -163,5 +163,38 @@
    "square": 0.54
   },
   "tidiness": 52.2
+ },
+ "bands with 45-degree search": {
+  "nets": 249,
+  "connections": 754,
+  "track_m": 38.95,
+  "corners": 2874,
+  "bends": 3.81,
+  "parallel": 49.4,
+  "exits_straight": 50.5,
+  "exits_together": 50.4,
+  "vias": 14.1,
+  "vias_n": 771,
+  "space": 0.0,
+  "wander": 15.78,
+  "jogs": 932,
+  "uturns": 36,
+  "square": 0.7,
+  "squiggle": 24.9,
+  "angle": 0.0,
+  "odd_near_pins": 0.0,
+  "exits": 50.5,
+  "sub": {
+   "bends": 0.64,
+   "parallel": 0.76,
+   "exits": 0.01,
+   "vias": 0.08,
+   "space": 1.0,
+   "wander": 0.0,
+   "squiggle": 0.0,
+   "angle": 1.0,
+   "square": 1.0
+  },
+  "tidiness": 50.7
  }
 }

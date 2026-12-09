@@ -847,3 +847,26 @@ The cut is `corner45.py` twice: `LMAX=2 LMIN=0.25`, then `LMAX=0.75 LMIN=0.2` fo
 1762 of 2517 corners. The rest have a T junction on a leg (472) or no clearance for the diagonal. Cutting corners
 after the fact also bends 4 % of the straight pad exits, so the search itself should make 45-degree corners (`DIAG`
 in `astar.c`) instead of a pass afterwards.
+
+### 45-degree turns made by the search (2026-12-09)
+Justin: go from the start, not a pass afterwards; and no square turn next to a pin followed by two 45s where one
+45-degree turn would do. `astar.c` has turn costs by angle now: `astar_turns(t45, t90, t135)` multiplies the bend
+cost for a 45, 90 and 135-degree turn (defaults 1, 1, 1 = as before; a turn at a via is free as before).
+`bundle.py` searches with 45-degree moves (`DIAG=1`) and `T45=0.5 T90=3 T135=6`: a square corner costs as much as six
+45-degree turns, so it survives only where there is no room for a diagonal. `win/astar.dll` rebuilt.
+
+Whole board, bands only, same bench (`bench/looks_wb.md`, board `wbd1` in `bench/wb_bundle_v1_results.kicad_pcb.zip`):
+
+| | bands, square | bands, cut afterwards | bands, 45-degree search |
+|---|---|---|---|
+| tidiness | 49.5 | 52.2 | 50.7 |
+| square corners | 100 % | 31 % | 0.7 % |
+| bends per connection | 3.35 | 3.34 | 3.81 |
+| track | 43.47 m | 42.72 m | 38.95 m |
+| vias | 857 | 857 | 771 |
+| nets open | 28 | 28 | 24 |
+
+Shorter, fewer vias and four more nets fit, with almost no square corners left. The score barely moves because the
+diagonal exits count as "not straight" for 1 mm (pads left straight 58 % -> 50 %) and neighbor pins leave together
+less often (57 % -> 50 %). Open question: sideways moves of up to about 7 mm are now made as one long diagonal
+(11.4 % of the track is diagonal); whether those should be capped is Justin's call.
