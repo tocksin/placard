@@ -23,7 +23,8 @@
         "max_error": 0.005
       },
       "rule_severities": {
-        "missing_courtyard": "ignore"
+        "missing_courtyard": "ignore",
+        "lib_footprint_mismatch": "ignore"
       },
       "track_widths": [
         0.0,

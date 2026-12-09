@@ -130,6 +130,25 @@ What is given up: the solid ground plane under every signal. The tracks are 9 to
 which is short next to the main board's own tracks, so this is expected to matter little, but
 it has not been measured.
 
+## Checked against JLCPCB
+
+Limits from JLCPCB's capabilities page (jlcpcb.com/capabilities/pcb-capabilities, read
+2026-12-09), 1 oz copper:
+
+| Item | Board | JLCPCB, two layers | JLCPCB, multilayer |
+|---|---|---|---|
+| Track width and gap | 0.15 / 0.15 mm | 0.10 / 0.10 | 0.09 / 0.09 |
+| Ring round a plated hole | 0.22 mm | 0.18 least, 0.25 recommended | 0.15 least, 0.20 recommended |
+| Plated hole to track | 0.33 mm | 0.28 least, 0.35 recommended | same |
+| Unplated hole to track | 0.33 mm or more | 0.20 | same |
+| Copper to board edge | 0.30 mm or more | 0.20 | same |
+| Plated hole size | 0.65 and 0.70 mm | 0.15 to 6.3, tolerance +0.13 / -0.08 | same |
+| Silkscreen text | 1.0 mm high, 0.15 line | 1.0 high, 0.15 line | same |
+
+The ring was 0.15 mm at first (rev A's pad size), which is under JLCPCB's two-layer minimum.
+It is now 0.22 mm, the most the two tracks between holes leave room for. With JLCPCB's hole
+tolerance the 0.65 mm pin holes finish between 0.57 and 0.78 mm; the pin is 0.51 +/- 0.05 mm.
+
 ## What is not known yet
 
 - Whether cartridge read timing has margin for the extra 15 to 20 mm of path. Video read

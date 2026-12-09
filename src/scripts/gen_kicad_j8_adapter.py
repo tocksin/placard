@@ -7,7 +7,7 @@ hole pattern, and joins each contact to its own hole.  Sixty-four straight 0.5 m
 those holes down into the main board's J8 holes, through a printed spacer (gen_j8_adapter_spacer.py).
 
 Sources: connector footprint = kicad/lib/placard.pretty (Molex SD-87715-207 rev J4); wire pin
-pattern = J8's pads in the board file at git tag rev-A (positions, 0.65 mm drill, 0.95 mm pad).
+pattern = J8's pads in the board file at git tag rev-A (positions, 0.65 mm drill; the pad here is wider than rev A's 0.95 mm, see RING).
 
 Run with KiCad 9's python (pcbnew):  python3 src/scripts/gen_kicad_j8_adapter.py
 """
@@ -29,6 +29,9 @@ X_MIN, X_MAX = -4.0, 37.5  # board outline in the slot's own coordinates (A1 at 
 Y_MIN, Y_MAX = -15.1, 5.0
 OX, OY = 100.0, 100.0      # where the pattern's origin sits on the KiCad page
 TRACK = 0.15
+# Copper ring round every plated hole.  JLCPCB (capabilities page, 2026-12-09): two-layer 1 oz at least
+# 0.18 mm, 0.25 recommended; multilayer at least 0.15, 0.20 recommended.  0.22 is the most these tracks allow.
+RING = float(os.environ.get("J8_RING", "0.22"))
 
 # J8's nets on the rev A main board, by contact (rev-A board file).  None = spare contact.
 J8 = {"A1": "GND", "A2": "+5V", "A3": "ADDR14", "A4": "ADDR7", "A5": "ADDR15", "A6": "ADDR13",
@@ -85,7 +88,7 @@ def write_footprint():
     for c in CONTACTS:
         x, y = pin_xy(c)
         shape = "rect" if c == "A1" else "circle"
-        o.append('  (pad "%s" thru_hole %s (at %g %g) (size 0.95 0.95) (drill 0.65) (layers "*.Cu" "*.Mask"))' % (c, shape, x, y))
+        o.append('  (pad "%s" thru_hole %s (at %g %g) (size %g %g) (drill 0.65) (layers "*.Cu" "*.Mask"))' % (c, shape, x, y, 0.65 + 2 * RING, 0.65 + 2 * RING))
     o.append(")")
     open(os.path.join(PDIR, LIB + ".pretty", name + ".kicad_mod"), "w").write("\n".join(o) + "\n")
 
@@ -238,7 +241,9 @@ def write_project():
                          "min_silk_clearance": 0.15, "min_text_height": 0.8, "min_text_thickness": 0.12,
                          "solder_mask_to_copper_clearance": 0.0, "max_error": 0.005},
                # J2 is a hole pattern, not a part, so it has no courtyard (the cartridge shell does reach over it)
-               "rule_severities": {"missing_courtyard": "ignore"},
+               "rule_severities": {"missing_courtyard": "ignore",
+                                   # J1 is the library footprint with wider pads (RING), on purpose
+                                   "lib_footprint_mismatch": "ignore"},
                "track_widths": [0.0, 0.15], "via_dimensions": [{"diameter": 0.0, "drill": 0.0}]}},
            "meta": {"filename": PROJ + ".kicad_pro", "version": 1},
            "net_settings": {"classes": [{"name": "Default", "clearance": 0.15, "track_width": 0.15, "via_diameter": 0.6,
@@ -278,6 +283,8 @@ def write_board():
         for pad in fp.Pads():
             if pad.GetNumber():
                 pad.SetNet(nets[net_of(pad.GetNumber())])
+                d = pcbnew.ToMM(pad.GetDrillSize().x) + 2 * RING     # the library pad is 1.0 on a 0.70 hole
+                pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(d), mm(d)))
         b.Add(fp)
     for a, c in (((X_MIN, Y_MIN), (X_MAX, Y_MIN)), ((X_MAX, Y_MIN), (X_MAX, Y_MAX)), ((X_MAX, Y_MAX), (X_MIN, Y_MAX)), ((X_MIN, Y_MAX), (X_MIN, Y_MIN))):
         s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetStart(P(*a)); s.SetEnd(P(*c))
