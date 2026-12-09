@@ -141,9 +141,9 @@ Limits from JLCPCB's capabilities page (jlcpcb.com/capabilities/pcb-capabilities
 | Ring round a plated hole | 0.25 mm | 0.18 least, 0.25 recommended | 0.15 least, 0.20 recommended |
 | Plated hole to track | 0.35 mm or more | 0.28 least, 0.35 recommended | same |
 | Unplated hole to track | 0.35 mm or more | 0.20 | same |
-| Copper to board edge | 0.30 mm or more | 0.20 | same |
+| Copper to board edge | 1.0 mm pours and 1.3 mm pads on two layers (inner planes 0.5 mm on four) | 0.20 | same |
 | Plated hole size | 0.65 and 0.70 mm | 0.15 to 6.3, tolerance +0.13 / -0.08 | same |
-| Silkscreen text | 1.0 mm high, 0.15 line | 1.0 high, 0.15 line | same |
+| Silkscreen text | 1.2 mm high, 0.18 line | 1.0 high, 0.15 line | same |
 
 The ring was 0.15 mm at first (rev A's pad size), which is under JLCPCB's two-layer minimum.
 It is now their recommended 0.25 mm, and every hole is their recommended 0.35 mm from the

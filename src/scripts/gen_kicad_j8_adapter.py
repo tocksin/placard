@@ -299,7 +299,8 @@ def write_board():
     for layer in (("In1.Cu", "In2.Cu") if LAYERS == 4 else ("F.Cu", "B.Cu")):
         z = pcbnew.ZONE(b); z.SetLayer(b.GetLayerID(layer)); z.SetNet(nets["GND"]); z.SetZoneName("GND " + layer)
         o = z.Outline(); o.NewOutline()
-        for x, y in ((X_MIN, Y_MIN), (X_MAX, Y_MIN), (X_MAX, Y_MAX), (X_MIN, Y_MAX)):
+        e = 1.0 if LAYERS == 2 else 0.5      # copper to board edge: 1 mm on outer layers, 0.5 mm for inner planes
+        for x, y in ((X_MIN + e, Y_MIN + e), (X_MAX - e, Y_MIN + e), (X_MAX - e, Y_MAX - e), (X_MIN + e, Y_MAX - e)):
             o.Append(mm(OX + x), mm(OY + y))
         z.SetLocalClearance(mm(0.35))   # also keeps the planes 0.35 mm off the peg holes; z.SetMinThickness(mm(0.2))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
@@ -318,11 +319,11 @@ def write_board():
         for i in range(24):
             o.Append(mm(OX + hx + 1.65 * math.cos(i * math.pi / 12)), mm(OY + D + 1.65 * math.sin(i * math.pi / 12)))
         b.Add(z)
-    for s, x, y, layer, h, mirror in (("PLACARD J8 ADAPTER  REV A BOARDS ONLY", 16.5, -4.85, pcbnew.F_SilkS, 1.0, False),
-                                      ("A1", -2.4, 2.9, pcbnew.F_SilkS, 1.0, False),
-                                      ("THIS SIDE TO MAIN BOARD", 16.5, -4.85, pcbnew.B_SilkS, 1.0, True)):
+    for s, x, y, layer, h, mirror in (("PLACARD J8 ADAPTER  REV A BOARDS ONLY", 16.5, -4.85, pcbnew.F_SilkS, 1.2, False),
+                                      ("A1", -2.4, 2.9, pcbnew.F_SilkS, 1.2, False),
+                                      ("THIS SIDE TO MAIN BOARD", 16.5, -4.85, pcbnew.B_SilkS, 1.2, True)):
         t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(P(x, y)); t.SetLayer(layer)
-        t.SetTextSize(pcbnew.VECTOR2I(mm(h), mm(h))); t.SetTextThickness(mm(0.15)); t.SetMirrored(mirror); b.Add(t)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(h), mm(h))); t.SetTextThickness(mm(0.18))   # JLCPCB: text 1.0 mm high and 0.15 mm line at least; this is above both; t.SetMirrored(mirror); b.Add(t)
     for fp in b.GetFootprints():
         fp.Reference().SetVisible(False)
     pcbnew.SaveBoard(path, b)
