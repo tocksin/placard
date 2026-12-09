@@ -43,11 +43,39 @@ def wedge(x0, x1, y_edge, into, z_edge, up):
     return cq.Workplane("YZ").polyline(pts).close().extrude(x1 - x0).translate((x0, 0, 0))
 
 
-def build():
+HOLE_D = 1.0                  # drawn size of a wire hole; prints about 0.3 mm smaller (find yours with the test strip)
+CONE_D = 1.7                  # mouth of the 45 degree guide cone on the adapter side
+FOOT = 0.2                    # 45 degree chamfer on the bed side, so first-layer squish does not close the hole
+
+
+def wire_xy():
+    """The 64 rev A holes: contact n at x n-1 (n+1 after the key), odd contacts 2.9 mm out, even 1.0 mm."""
+    for n in range(1, 33):
+        x = n - 1 if n <= 11 else n + 1
+        y = 2.9 if n % 2 else 1.0
+        yield x, y
+        yield x, -y
+
+
+def wire_hole(x, y, d=None, h=H):
+    """One guided hole as a solid to cut away: cone on top, straight bore, small chamfer at the bed."""
+    d = d or HOLE_D
+    c = (CONE_D - d) / 2
+    prof = [(0, -0.5), (d / 2 + FOOT + 0.5, -0.5), (d / 2, FOOT), (d / 2, h - c), (CONE_D / 2 + 0.5, h + 0.5), (0, h + 0.5)]
+    return cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((x, y, 0))
+
+
+def build(holes=False):
+    """holes=False: one open window for the wires.  holes=True: a guided hole for each wire (walls between
+    holes are 1.0 to 1.15 mm, under the usual 1.2 mm, by Justin's choice 2026-12-09)."""
     s = box(X_MIN, X_MAX, Y_MIN, Y_MAX, 0, H)
     s = s.cut(box(X_MIN - 1, R13[0], Y_MIN - 1, R13[1], -1, H + 1))
-    for y0, y1 in PIN_WIN:
-        s = s.cut(box(WX0, WX1, y0, y1, -1, H + 1))
+    if holes:
+        for x, y in wire_xy():
+            s = s.cut(wire_hole(x, y))
+    else:
+        for y0, y1 in PIN_WIN:
+            s = s.cut(box(WX0, WX1, y0, y1, -1, H + 1))
     for y0, y1 in TRENCH:
         s = s.cut(box(WX0, WX1, y0, y1, H - TRENCH_DEPTH, H + 1))
     for x, y in PEGS:
@@ -55,6 +83,22 @@ def build():
     # chamfers on the top edges beside the connector's solder joints
     for (y0, y1) in TRENCH:
         s = s.cut(wedge(WX0, WX1, y0, -1, H, 1)).cut(wedge(WX0, WX1, y1, 1, H, 1))
+    return s
+
+
+STRIP_SIZES = (0.8, 0.9, 1.0, 1.1, 1.2)
+
+
+def build_strip():
+    """Test strip: three holes of each drawn size at the real 2 mm pitch and row spacing, smallest at the
+    end with the cut corner.  Push the wire through each group to pick HOLE_D."""
+    L = 6 * len(STRIP_SIZES) + 2
+    s = box(0, L, 0, 6, 0, H)
+    s = s.cut(cq.Workplane("XY").polyline([(-1, -1), (2, -1), (-1, 2)]).close().extrude(H + 2).translate((0, 0, -1)))
+    for i, d in enumerate(STRIP_SIZES):
+        x0 = 3 + 6 * i
+        for dx, y in ((0, 2.05), (2, 2.05), (1, 3.95)):
+            s = s.cut(wire_hole(x0 + dx, y, d))
     return s
 
 
@@ -88,6 +132,9 @@ if __name__ == "__main__":
     part = build()
     cq.exporters.export(part, os.path.join(out, "j8_adapter_spacer.stl"), tolerance=0.01, angularTolerance=0.1)
     cq.exporters.export(part, os.path.join(out, "j8_adapter_spacer.step"))
+    for name, p in (("j8_adapter_spacer_holes", build(holes=True)), ("wire_hole_test_strip", build_strip())):
+        cq.exporters.export(p, os.path.join(out, name + ".stl"), tolerance=0.01, angularTolerance=0.1)
+        cq.exporters.export(p, os.path.join(out, name + ".step"))
     bb = part.val().BoundingBox()
     print("spacer %.2f x %.2f x %.2f mm, volume %.0f mm3" % (bb.xlen, bb.ylen, bb.zlen, part.val().Volume()))
     print("fit check:")

@@ -66,6 +66,11 @@ Printed flat with the main-board face on the bed. No supports.
 - One corner is cut away round resistor R13 on the main board.
 - The spacer does not hold each wire by itself. Holes or ribs between wires 1 mm apart would
   be far thinner than 1.2 mm, so the holes in the two boards do that job.
+- A second version, `j8_adapter_spacer_holes`, has a hole with a guide cone for each wire in
+  place of the window, so each wire is steered into the main board's hole. Its walls between
+  holes are 1.0 to 1.15 mm, a little under the usual 1.2 mm. Print `wire_hole_test_strip`
+  first (holes drawn 0.8 to 1.2 mm, smallest at the cut corner) and set `HOLE_D` in the script
+  to the size the wire passes through snugly.
 - Material: PETG is the suggestion, for the heat of soldering next to it (not tested).
 
 Print checks (results in the delivery folder): watertight, no overhangs, no islands, no narrow
