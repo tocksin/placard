@@ -18,7 +18,8 @@ It is only for rev A boards. Rev B has the corrected footprint.
 | Adapter board | 41.5 x 20.1 mm, 4 layers, 1.6 mm | `kicad/j8_adapter/` (schematic, board, footprint, symbol) |
 | Printed spacer | 41.5 x 20.1 x 4 mm | made by `src/scripts/gen_j8_adapter_spacer.py` |
 | Connector | Molex 87715-9106, the one in the main board's parts list | |
-| Wires | 64 pieces of 0.5 mm (24 AWG) tinned copper wire, about 12 mm each | no part number chosen |
+| Pins | 64 x Mill-Max 3128-1-00-15-00-00-08-0 (0.51 mm round, 1.17 mm shoulder, 2.54 mm and 6.35 mm ends) | spacer version `j8_adapter_spacer_pins` |
+| or wires | 64 pieces of 0.5 mm (24 AWG) tinned copper wire, about 12 mm each | spacer versions `j8_adapter_spacer`, `j8_adapter_spacer_holes` |
 
 The board and its schematic are written by `src/scripts/gen_kicad_j8_adapter.py` (run it with
 KiCad 9's python). The same contact of the connector goes to the same contact of the main
@@ -71,6 +72,13 @@ Printed flat with the main-board face on the bed. No supports.
   holes are 1.0 to 1.15 mm, a little under the usual 1.2 mm. Print `wire_hole_test_strip`
   first (holes drawn 0.8 to 1.2 mm, smallest at the cut corner) and set `HOLE_D` in the script
   to the size the wire passes through snugly.
+- The pin version, `j8_adapter_spacer_pins`, is for Mill-Max 3128-1 pins (Justin's choice,
+  2026-12-09; sizes from Mill-Max's catalog page "Male PCB pins", Active and in stock at
+  Digi-Key on that day). Each pin's shoulder sits against the underside of the adapter board
+  in a recess 0.7 mm deep over the whole pin field, and each long end passes a hole with a
+  guide cone. The short end stands 0.9 mm above the adapter board and the long end 1.3 mm
+  below the main board. Mill-Max asks for a 0.61 mm hole at least; the boards' holes are
+  drawn 0.65 mm and a finished one has not been measured.
 - Material: PETG is the suggestion, for the heat of soldering next to it (not tested).
 
 Print checks (results in the delivery folder): watertight, no overhangs, no islands, no narrow
@@ -89,6 +97,17 @@ gaps, fit check against the wires, tails, pegs and R13. There are no fasteners.
 7. Trim the wires on top of the adapter nearly flush. A cartridge in its printed shell reaches
    over these joints.
 
+With pins and `j8_adapter_spacer_pins`:
+
+1. Solder the connector to the adapter board.
+2. Lay the adapter board upside down, resting on the connector. Drop a pin, short end down,
+   into each of the 64 holes of the wire pattern. Each stands on its shoulder.
+3. Lower the spacer over the pins, recess side down. The cones steer each pin into its hole.
+   The shoulders are now held between the board and the spacer.
+4. Hold the two together, turn them over, and solder the 64 short ends on top of the adapter.
+5. Set the long ends into J8's holes on the main board, the cut corner over R13, and solder
+   them underneath.
+
 The spacer is the only loose part. Once the first wires are in it cannot move: the wires pass
 through its window and the connector's pegs stand in its pockets.
 
@@ -97,8 +116,10 @@ through its window and the connector's pegs stand in its pockets.
 - Whether cartridge read timing has margin for the extra 15 to 20 mm of path. Video read
   timing on rev A is already tight. A cartridge that works through the adapter is a real
   result; one that fails does not prove the same fault on rev B.
-- Whether a 0.5 mm wire drops through both 0.65 mm holes easily across a 4 mm gap. The first
-  few wires will show it.
+- Whether a 0.5 mm wire or pin drops through the 0.65 mm holes easily. The first few will
+  show it.
+- The printed size of the spacer's pin holes (drawn 1.0 mm). Print `wire_hole_test_strip` and
+  try a pin first.
 - The printed spacer's fit. It has not been printed.
 - The cartridge shell: with the cartridge 5.6 mm higher, the shell should clear R13 and the
   wire joints if they are trimmed, but this has not been checked against the shell model.

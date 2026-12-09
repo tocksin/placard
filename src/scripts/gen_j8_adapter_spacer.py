@@ -46,6 +46,13 @@ def wedge(x0, x1, y_edge, into, z_edge, up):
 HOLE_D = 1.0                  # drawn size of a wire hole; prints about 0.3 mm smaller (find yours with the test strip)
 CONE_D = 1.7                  # mouth of the 45 degree guide cone on the adapter side
 FOOT = 0.2                    # 45 degree chamfer on the bed side, so first-layer squish does not close the hole
+# Pin version: Mill-Max 3128-1-00-15-00-00-08-0 (catalog page "Male PCB pins": 0.51 mm both ends, shoulder
+# 1.17 x 0.51 mm, 2.54 mm one side of the shoulder and 6.35 mm the other).  The shoulder sits against the
+# underside of the adapter board, in a shallow recess over the whole pin field.
+PIN_D, SHOULDER_D, SHOULDER_T, PIN_SHORT, PIN_LONG = 0.51, 1.17, 0.51, 2.54, 6.35
+RECESS = 0.7                  # depth of the recess for the shoulders
+BOARD_T = 1.6
+PIN_CONE_D = 1.4              # guide cone mouth in the recess floor: stays inside the recess at the edge rows
 
 
 def wire_xy():
@@ -57,20 +64,27 @@ def wire_xy():
         yield x, -y
 
 
-def wire_hole(x, y, d=None, h=H):
+def wire_hole(x, y, d=None, h=H, over=0.5, cone=None):
     """One guided hole as a solid to cut away: cone on top, straight bore, small chamfer at the bed."""
     d = d or HOLE_D
-    c = (CONE_D - d) / 2
-    prof = [(0, -0.5), (d / 2 + FOOT + 0.5, -0.5), (d / 2, FOOT), (d / 2, h - c), (CONE_D / 2 + 0.5, h + 0.5), (0, h + 0.5)]
+    cone = cone or CONE_D
+    c = (cone - d) / 2
+    prof = [(0, -0.5), (d / 2 + FOOT + 0.5, -0.5), (d / 2, FOOT), (d / 2, h - c), (cone / 2, h), (cone / 2, h + over), (0, h + over)]
     return cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((x, y, 0))
 
 
-def build(holes=False):
+def build(holes=False, pins=False):
     """holes=False: one open window for the wires.  holes=True: a guided hole for each wire (walls between
-    holes are 1.0 to 1.15 mm, under the usual 1.2 mm, by Justin's choice 2026-12-09)."""
+    holes are 1.0 to 1.15 mm, under the usual 1.2 mm, by Justin's choice 2026-12-09).  pins=True: the same
+    holes for 3128-1 pins, under a recess that clears their shoulders."""
     s = box(X_MIN, X_MAX, Y_MIN, Y_MAX, 0, H)
     s = s.cut(box(X_MIN - 1, R13[0], Y_MIN - 1, R13[1], -1, H + 1))
-    if holes:
+    if pins:
+        for y0, y1 in PIN_WIN:
+            s = s.cut(box(WX0, WX1, y0, y1, H - RECESS, H + 1))
+        for x, y in wire_xy():
+            s = s.cut(wire_hole(x, y, h=H - RECESS, over=0.1, cone=PIN_CONE_D))
+    elif holes:
         for x, y in wire_xy():
             s = s.cut(wire_hole(x, y))
     else:
@@ -118,6 +132,11 @@ def fit_check():
     rows.append(("peg pocket depth less the longest peg (3.0 mm under the board)", PEG_DEPTH - 3.0))
     rows.append(("R13 body (2.5 mm, centre y -13.1) to the cut edge", R13[1] - (-13.1 + 1.25)))
     rows.append(("R13 pad at x 8.58 (1.6 mm) to the cut edge", R13[0] - (8.58 + 0.8)))
+    rows.append(("pin version: shoulder (1.17 mm) to the recess sides", PIN_WIN[0][1] - 2.9 - SHOULDER_D / 2))
+    rows.append(("pin version: shoulder to the recess ends", min(0 - WX0, WX1 - 33) - SHOULDER_D / 2))
+    rows.append(("pin version: recess depth less the shoulder (0.51 mm)", RECESS - SHOULDER_T))
+    rows.append(("pin version: short end out of the top of the adapter board", PIN_SHORT - BOARD_T))
+    rows.append(("pin version: long end out of the bottom of the main board", PIN_LONG - (H - SHOULDER_T) - BOARD_T))
     ok = True
     for name, v in rows:
         flag = "OK" if v >= 0.1 else "TOO TIGHT"
@@ -132,7 +151,8 @@ if __name__ == "__main__":
     part = build()
     cq.exporters.export(part, os.path.join(out, "j8_adapter_spacer.stl"), tolerance=0.01, angularTolerance=0.1)
     cq.exporters.export(part, os.path.join(out, "j8_adapter_spacer.step"))
-    for name, p in (("j8_adapter_spacer_holes", build(holes=True)), ("wire_hole_test_strip", build_strip())):
+    for name, p in (("j8_adapter_spacer_holes", build(holes=True)), ("j8_adapter_spacer_pins", build(pins=True)),
+                    ("wire_hole_test_strip", build_strip())):
         cq.exporters.export(p, os.path.join(out, name + ".stl"), tolerance=0.01, angularTolerance=0.1)
         cq.exporters.export(p, os.path.join(out, name + ".step"))
     bb = part.val().BoundingBox()
