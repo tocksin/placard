@@ -31,6 +31,11 @@ static HE hpop(void){
    spots): no preferred direction, every run on it pays jentry once (when a source cell on it starts the path, or when a
    via enters it), its per-cell cost is in ct[2]. A via at a cell joins all layers (through via). A run on it is at most
    jmax cells long (the length of the cheapest way to each cell is what counts; 0 = no limit). */
+/* turn costs as multiples of bend, by the angle of the turn (2026-12-09, Justin: 45-degree bends preferred, a square
+   corner only at a via). Defaults 1,1,1 = every turn costs bend, as before. A turn at a via costs nothing (as before). */
+static float turn45=1.0f, turn90=1.0f, turn135=1.0f;
+void astar_turns(float t45,float t90,float t135){ turn45=t45; turn90=t90; turn135=t135; }
+
 int astar3(int nl,int nx,int ny,int wx0,int wx1,int wy0,int wy1,
           const uint8_t *bt,const uint8_t *bv,const float *ct,const float *cvia,const float *H,
           const uint8_t *src,const uint8_t *goal,float against,float bend,const uint8_t *field,
@@ -80,7 +85,7 @@ int astar3(int nl,int nx,int ny,int wx0,int wx1,int wy0,int wy1,
             else step=dx?ch:cv;
             if(jlen && l==2 && jlen[c]+1>jmax) continue;
             float nd=d+step*ct[js];
-            if(p>=0 && (pdy||pdx) && (pdy!=dy||pdx!=dx)) nd+=bend;
+            if(p>=0 && (pdy||pdx) && (pdy!=dy||pdx!=dx)){ int dot=pdy*dy+pdx*dx; nd+=bend*(dot>0?turn45:(dot==0?turn90:turn135)); }
             if(nd<dist[js]){ dist[js]=nd; prev[js]=(int32_t)s; if(jlen&&l==2) jlen[jc]=jlen[c]+1; hpush(nd+H[jc],(int32_t)js); }
         }
         if(!bv[c]){

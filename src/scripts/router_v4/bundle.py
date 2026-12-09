@@ -5,6 +5,7 @@ before it and may only change layer cheaply next to that one's via. The other op
 time around the bands. Nothing is ripped up: what does not fit stays open (finish with mroute3.py / mroute4.py).
 env: PITCH (cells between band members, default 8 = 1.0 mm)  OFF (extra cost per cell outside the lane, 1.0)
      BBEND (bend cost while bundling, cells, 24)  VOFF (via cost factor away from the neighbor's via, 3)
+     DIAG (1) 45-degree moves; T45 (0.5) T90 (3) T135 (6): cost of a turn in bend costs, by its angle (a turn at a via is free)
      NEARPIN (mm, two pins are neighbors, 5.2)  WIN (search window margin mm, 20)  MINB (smallest band, 2)  ORDER (1 = widest band first)"""
 import sys, os, math, time, collections
 TOOLS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,TOOLS)
@@ -22,6 +23,10 @@ names=[n for n in opens if n not in ('GND','+5V')]
 if E('NETS'): names=[l.strip() for l in open(E('NETS')[1:],encoding='utf-8') if l.strip()] if E('NETS').startswith('@') else E('NETS').split(',')
 scope=[nid0[n] for n in names if n in nid0]
 g=Grid(src,scope=scope); g.BEND=BBEND
+g.DIAG=int(E('DIAG','1'))                    # 45-degree moves in the search (N>1: only with N-1 free cells beside)
+T45=float(E('T45','0.5')); T90=float(E('T90','3')); T135=float(E('T135','6'))
+if g.DIAG and hasattr(gridcore.lib,'astar_turns'):
+    gridcore.lib.astar_turns.argtypes=[ctypes.c_float]*3; gridcore.lib.astar_turns(T45,T90,T135)
 nets=g.nets; ny,nx=g.ny,g.nx
 padsby=collections.defaultdict(list)
 for p in g.pads:
