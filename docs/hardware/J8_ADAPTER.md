@@ -71,7 +71,7 @@ Printed flat with the main-board face on the bed. No supports.
   be far thinner than 1.2 mm, so the holes in the two boards do that job.
 - A second version, `j8_adapter_spacer_holes`, has a hole with a guide cone for each wire in
   place of the window, so each wire is steered into the main board's hole. Its walls between
-  holes are 1.0 to 1.15 mm, a little under the usual 1.2 mm. Print `wire_hole_test_strip`
+  holes are 0.9 to 1.05 mm, a little under the usual 1.2 mm. Print `wire_hole_test_strip`
   first (holes drawn 0.8 to 1.2 mm, smallest at the cut corner) and set `HOLE_D` in the script
   to the size the wire passes through snugly.
 - The pin version, `j8_adapter_spacer_pins`, is for Mill-Max 3128-1 pins (Justin's choice,
@@ -120,7 +120,7 @@ through it and the connector's end peg stands in its pocket.
   result; one that fails does not prove the same fault on rev B.
 - Whether a 0.5 mm wire or pin drops through the 0.65 mm holes easily. The first few will
   show it.
-- The printed size of the spacer's pin holes (drawn 1.0 mm). Print `wire_hole_test_strip` and
+- The printed size of the spacer's pin holes (drawn 1.1 mm; a first PLA print drawn 1.0 mm came out about 0.6 mm with 3 or 4 of 64 holes closed). Print `wire_hole_test_strip` and
   try a pin first.
 - The printed spacer's fit. It has not been printed.
 - The cartridge shell: with the cartridge 5.6 mm higher, the shell should clear R13 and the

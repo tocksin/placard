@@ -43,7 +43,7 @@ def wedge(x0, x1, y_edge, into, z_edge, up):
     return cq.Workplane("YZ").polyline(pts).close().extrude(x1 - x0).translate((x0, 0, 0))
 
 
-HOLE_D = 1.0                  # drawn size of a wire hole; prints about 0.3 mm smaller (find yours with the test strip)
+HOLE_D = 1.1                  # drawn size of a pin or wire hole; prints about 0.4 mm smaller (drawn 1.0 printed about 0.6 mm in PLA, 2026-12-09)
 CONE_D = 1.7                  # mouth of the 45 degree guide cone on the adapter side
 FOOT = 0.2                    # 45 degree chamfer on the bed side, so first-layer squish does not close the hole
 # Pin version: Mill-Max 3128-1-00-15-00-00-08-0 (catalog page "Male PCB pins": 0.51 mm both ends, shoulder
@@ -75,7 +75,7 @@ def wire_hole(x, y, d=None, h=H, over=0.5, cone=None):
 
 def build(holes=False, pins=False):
     """holes=False: one open window for the wires.  holes=True: a guided hole for each wire (walls between
-    holes are 1.0 to 1.15 mm, under the usual 1.2 mm, by Justin's choice 2026-12-09).  pins=True: the same
+    holes are 0.9 to 1.05 mm, under the usual 1.2 mm, by Justin's choice 2026-12-09).  pins=True: the same
     holes for 3128-1 pins, under a recess that clears their shoulders."""
     s = box(X_MIN, X_MAX, Y_MIN, Y_MAX, 0, H)
     s = s.cut(box(X_MIN - 1, R13[0], Y_MIN - 1, R13[1], -1, H + 1))
