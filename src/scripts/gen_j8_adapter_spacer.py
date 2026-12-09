@@ -55,13 +55,22 @@ BOARD_T = 1.6
 PIN_CONE_D = 1.4              # guide cone mouth in the recess floor: stays inside the recess at the edge rows
 
 
-def wire_xy():
-    """The 64 rev A holes: contact n at x n-1 (n+1 after the key), odd contacts 2.9 mm out, even 1.0 mm."""
+# Contacts that carry a net on rev A's J8 (the J8 table in gen_kicad_j8_adapter.py, read from the rev A
+# board file): 33 signals, 8 grounds, 2 for +5 V.  The other 21 are spares.
+USED = {"A": (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 25, 27, 29, 30, 31, 32),
+        "B": (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 21, 22, 27, 31)}
+
+
+def wire_xy(used_only=False):
+    """The 64 rev A holes: contact n at x n-1 (n+1 after the key), odd contacts 2.9 mm out, even 1.0 mm,
+    A row at +y and B row at -y.  used_only=True leaves out the 21 spare contacts."""
     for n in range(1, 33):
         x = n - 1 if n <= 11 else n + 1
         y = 2.9 if n % 2 else 1.0
-        yield x, y
-        yield x, -y
+        if not used_only or n in USED["A"]:
+            yield x, y
+        if not used_only or n in USED["B"]:
+            yield x, -y
 
 
 def wire_hole(x, y, d=None, h=H, over=0.5, cone=None):
@@ -73,7 +82,7 @@ def wire_hole(x, y, d=None, h=H, over=0.5, cone=None):
     return cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((x, y, 0))
 
 
-def build(holes=False, pins=False):
+def build(holes=False, pins=False, used_only=False):
     """holes=False: one open window for the wires.  holes=True: a guided hole for each wire (walls between
     holes are 0.9 to 1.05 mm, under the usual 1.2 mm, by Justin's choice 2026-12-09).  pins=True: the same
     holes for 3128-1 pins, under a recess that clears their shoulders."""
@@ -82,7 +91,7 @@ def build(holes=False, pins=False):
     if pins:
         for y0, y1 in PIN_WIN:
             s = s.cut(box(WX0, WX1, y0, y1, H - RECESS, H + 1))
-        for x, y in wire_xy():
+        for x, y in wire_xy(used_only):
             s = s.cut(wire_hole(x, y, h=H - RECESS, over=0.1, cone=PIN_CONE_D))
     elif holes:
         for x, y in wire_xy():
@@ -153,6 +162,7 @@ if __name__ == "__main__":
     cq.exporters.export(part, os.path.join(out, "j8_adapter_spacer.stl"), tolerance=0.01, angularTolerance=0.1)
     cq.exporters.export(part, os.path.join(out, "j8_adapter_spacer.step"))
     for name, p in (("j8_adapter_spacer_holes", build(holes=True)), ("j8_adapter_spacer_pins", build(pins=True)),
+                    ("j8_adapter_spacer_pins_used", build(pins=True, used_only=True)),
                     ("wire_hole_test_strip", build_strip())):
         cq.exporters.export(p, os.path.join(out, name + ".stl"), tolerance=0.01, angularTolerance=0.1)
         cq.exporters.export(p, os.path.join(out, name + ".step"))

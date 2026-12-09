@@ -81,6 +81,9 @@ Printed flat with the main-board face on the bed. No supports.
   guide cone. The short end stands 0.9 mm above the adapter board and the long end 1.3 mm
   below the main board. Mill-Max asks for a 0.61 mm hole at least; the boards' holes are
   drawn 0.65 mm and a finished one has not been measured.
+- `j8_adapter_spacer_pins_used` is the pin version with holes only for the 43 contacts that
+  carry a net on rev A's J8 (33 signals, 8 grounds, 2 for +5 V). The 21 spare contacts get no
+  hole and no pin.
 - Material: PETG is the suggestion, for the heat of soldering next to it (not tested).
 
 Print checks (results in the delivery folder): watertight, no overhangs, no islands, no narrow
