@@ -17,8 +17,10 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KDIR = os.path.join(HERE, "..", "..", "kicad")
-PDIR = os.path.join(KDIR, "j8_adapter")
-PROJ = "j8_adapter"
+LAYERS = int(os.environ.get("J8_LAYERS", "4"))     # J8_LAYERS=2 writes the two-layer version (kicad/j8_adapter_2layer/)
+PROJ = "j8_adapter" if LAYERS == 4 else "j8_adapter_2layer"
+PDIR = os.path.join(KDIR, PROJ)
+LIB = "j8_adapter"        # the footprint and symbol library keep this name in both projects
 DATE = "2026-12-09"
 NS = uuid.UUID("6f1d5b46-2c59-4d0b-9a57-6a8a2b7d9e10")
 
@@ -69,7 +71,7 @@ def slot_xy(c):
 
 
 def write_footprint():
-    os.makedirs(os.path.join(PDIR, PROJ + ".pretty"), exist_ok=True)
+    os.makedirs(os.path.join(PDIR, LIB + ".pretty"), exist_ok=True)
     name = "RevA_J8_Wire_Pins"
     o = ['(footprint "%s" (version 20221018) (generator gen_kicad_j8_adapter)' % name, '  (layer "F.Cu")',
          '  (descr "Copy of the rev A main board J8 hole pattern (git tag rev-A: rows 1.0 and 2.9 mm from the axis, '
@@ -85,7 +87,7 @@ def write_footprint():
         shape = "rect" if c == "A1" else "circle"
         o.append('  (pad "%s" thru_hole %s (at %g %g) (size 0.95 0.95) (drill 0.65) (layers "*.Cu" "*.Mask"))' % (c, shape, x, y))
     o.append(")")
-    open(os.path.join(PDIR, PROJ + ".pretty", name + ".kicad_mod"), "w").write("\n".join(o) + "\n")
+    open(os.path.join(PDIR, LIB + ".pretty", name + ".kicad_mod"), "w").write("\n".join(o) + "\n")
 
 
 ROWS = {}      # contact -> row index on the schematic (A1 at the top, a gap, then B1)
@@ -113,7 +115,7 @@ def symbol_text(prefix=""):
 
 
 def write_symbol_lib():
-    open(os.path.join(PDIR, PROJ + ".kicad_sym"), "w").write(
+    open(os.path.join(PDIR, LIB + ".kicad_sym"), "w").write(
         "(kicad_symbol_lib (version 20220914) (generator gen_kicad_j8_adapter)\n" + symbol_text() + "\n)\n")
     open(os.path.join(PDIR, "sym-lib-table"), "w").write(
         '(sym_lib_table\n  (lib (name "j8_adapter")(type "KiCad")(uri "${KIPRJMOD}/j8_adapter.kicad_sym")(options "")'
@@ -219,10 +221,10 @@ def routes():
                 pb += [(x + 0.25, C_AO - 0.8), (x + 0.25, C_BO + 0.65), (x, C_BO + 0.4), (x, C_BE)]
             else:
                 pb += [(x0 + 1.15, C_AO - 1.2), (x, C_AO - 1.35), (x, C_BE)]
-        if net_of(a) != "GND":
+        if net_of(a) != "GND" or LAYERS == 2:      # four layers: ground goes through the two planes
             out.append(("B.Cu", net_of(a), pa))
-        if net_of(b) != "GND":
-            out.append(("F.Cu", net_of(b), pb))
+        if net_of(b) != "GND" or (LAYERS == 2 and n != 11):   # B11's path would cross the key-gap peg hole;
+            out.append(("F.Cu", net_of(b), pb))                # it is ground and the pours reach it
     return out
 
 
@@ -255,7 +257,7 @@ def write_board():
     P = lambda x, y: pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
     path = os.path.join(PDIR, PROJ + ".kicad_pcb")
     b = pcbnew.BOARD()
-    b.SetCopperLayerCount(4)
+    b.SetCopperLayerCount(LAYERS)
     b.GetDesignSettings().SetBoardThickness(mm(1.6))
     tb = b.GetTitleBlock()
     tb.SetTitle("PLACARD rev A cartridge slot adapter"); tb.SetDate(DATE); tb.SetRevision("A"); tb.SetCompany("Placard computer")
@@ -267,7 +269,7 @@ def write_board():
             nets[n] = pcbnew.NETINFO_ITEM(b, "/" + n); b.Add(nets[n])   # local labels on the root sheet
     io = pcbnew.PCB_IO_KICAD_SEXPR()
     for ref, (lib, name, at) in {"J1": (os.path.join(KDIR, "lib", "placard.pretty"), "Molex_87715-9106_PCIe_x4_Vertical", (0, D)),
-                                 "J2": (os.path.join(PDIR, PROJ + ".pretty"), "RevA_J8_Wire_Pins", (0, 0))}.items():
+                                 "J2": (os.path.join(PDIR, LIB + ".pretty"), "RevA_J8_Wire_Pins", (0, 0))}.items():
         fp = io.FootprintLoad(lib, name)
         fp.SetReference(ref); fp.SetValue(PARTS[ref][2])
         fp.SetFPID(pcbnew.LIB_ID(PARTS[ref][3].split(":")[0], name))
@@ -286,7 +288,7 @@ def write_board():
             t.SetLayer(b.GetLayerID(layer)); t.SetNet(nets[net]); b.Add(t)
     t = pcbnew.PCB_TRACK(b); t.SetStart(P(1, 1.0)); t.SetEnd(P(1, -1.0)); t.SetWidth(mm(0.4))   # A2 to B2, both +5V
     t.SetLayer(pcbnew.F_Cu); t.SetNet(nets["+5V"]); b.Add(t)
-    for layer in ("In1.Cu", "In2.Cu"):
+    for layer in (("In1.Cu", "In2.Cu") if LAYERS == 4 else ("F.Cu", "B.Cu")):
         z = pcbnew.ZONE(b); z.SetLayer(b.GetLayerID(layer)); z.SetNet(nets["GND"]); z.SetZoneName("GND " + layer)
         o = z.Outline(); o.NewOutline()
         for x, y in ((X_MIN, Y_MIN), (X_MAX, Y_MIN), (X_MAX, Y_MAX), (X_MIN, Y_MAX)):
@@ -299,7 +301,10 @@ def write_board():
     for hx in (11.65, 34.8):          # keep the planes off the connector's peg holes (2.35 mm, unplated)
         z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowTracks(False)
         z.SetDoNotAllowVias(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
-        ls = pcbnew.LSET(); ls.AddLayer(pcbnew.In1_Cu); ls.AddLayer(pcbnew.In2_Cu); z.SetLayerSet(ls)
+        ls = pcbnew.LSET()
+        for l in ((pcbnew.In1_Cu, pcbnew.In2_Cu) if LAYERS == 4 else (pcbnew.F_Cu, pcbnew.B_Cu)):
+            ls.AddLayer(l)
+        z.SetLayerSet(ls)
         z.SetZoneName("peg hole, no plane")
         o = z.Outline(); o.NewOutline()
         for i in range(24):

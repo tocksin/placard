@@ -116,6 +116,20 @@ With pins and `j8_adapter_spacer_pins`:
 The spacer is the only loose part. Once the first wires are in it cannot move: the wires pass
 through it and the connector's end peg stands in its pocket.
 
+## Two-layer version
+
+`kicad/j8_adapter_2layer/` is the same board on two layers (`J8_LAYERS=2 python3
+src/scripts/gen_kicad_j8_adapter.py`). The signal tracks are the same ones: they were already
+all on the top and bottom with no vias. What changes is ground: with no inner planes, seven of
+the eight ground contacts get their own 0.15 mm track like a signal, and ground is poured on
+both sides wherever no track runs. B11 has no track (its path would cross the key-gap peg hole)
+and is reached by the pour. Design rule check, schematic parity and electrical rule check are
+all clean.
+
+What is given up: the solid ground plane under every signal. The tracks are 9 to 13 mm long,
+which is short next to the main board's own tracks, so this is expected to matter little, but
+it has not been measured.
+
 ## What is not known yet
 
 - Whether cartridge read timing has margin for the extra 15 to 20 mm of path. Video read
