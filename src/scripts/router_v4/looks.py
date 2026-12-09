@@ -4,7 +4,7 @@ judged pictures of human and autorouted boards (docs in README.md, "Tidiness sco
 on F.Cu and B.Cu. Nine measurements, each mapped to 0..1 between a "bad" and a "good" anchor, then weighted to 0..100:
   bends      corners per pin-to-pin connection (a 90-degree turn made of two 45s counts once)            weight 30
   parallel   share of track in straight runs >= RUN mm that have another net's track parallel beside it  weight 20
-  exits      pads left straight (>= EXIT mm before the first corner) and neighbor pins leaving together  weight 15
+  exits      pads left straight (>= EXIT mm before the first corner, or that corner only 45 degrees) and neighbor pins leaving together  weight 15
   vias       share of vias that sit in a row with another net's via (aligned, <= VROW mm apart)          weight 10
   space      share of track squeezed against a neighbor (gap <= TIGHT) with >= FREE mm empty on its other side   weight 10
   wander     share of track outside the box of the net's own pads (grown by BOX mm)                      weight 8
@@ -112,7 +112,8 @@ def measure(pcb):
                     out=lens[outlen_i]-inside
                     if out<=1e-3: break               # this piece never leaves the pad
                     d=ang(p0,p1); on45=abs(dturn(0,d)%45)<1 or abs(dturn(0,d)%45)>44
-                    straight=len(m)==2 or out>=EXIT   # no corner at all, or far enough before the first one
+                    first=abs(turns[0] if end==0 else turns[-1]) if turns else 0
+                    straight=len(m)==2 or out>=EXIT or first<=46   # no corner, far enough before the first one, or that corner is one 45-degree turn (Justin 2026-12-09)
                     exits[i].append((int(round(d/45))%8,L,bool(on45 and straight))); break
     track=sum(math.dist(a,e) for _,_,a,e,_ in runs)
     conns=sum(max(0,len(padsby[n])-1) for n in scope if any(r[0]==n for r in runs)) if runs else 0
