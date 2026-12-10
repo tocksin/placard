@@ -902,3 +902,32 @@ Not solved: the search is 8 times slower; fewer neighbor pins leave together and
 loop around a pin in places, since a turn next to a pin is the cheap kind. `TRUNK=N` (nets on N or more parts routed
 whole before the bands) was tried to close the open nets and did not help: 23 open with `TRUNK=5`, 29 with `TRUNK=8`,
 and only 129 to 144 of 388 band connections still fit afterwards (351 without).
+
+### Closing every net (2026-12-10)
+
+Justin: "If there's open nets then the job's not done." The 28 open nets were 104 stuck pieces, most of them pins of
+the expansion connectors J9-J12 and the cartridge slot J8 that earlier tracks had fenced in before their own track
+came. Three additions to `bundle.py`:
+
+- a way out for waiting pins: cells within `ER` (1.4 mm) of a pin of another net that still waits cost `ESC` more, and a
+  path that walls such a pin in (`WALL=1`) is refused and searched again with that stretch closed. 104 stuck pieces
+  became 62, and, more important, the lift-and-re-lay pass (`RIP`, which made things worse before) now converges;
+- `RELAY=1`: route and close everything with the fast per-cell search, then lift each connection in turn and lay it
+  again with the direction-aware search. The old path is still free, so the pass cannot open a net;
+- `SOFTFAST=1`: the crossing search of the lift-and-re-lay pass uses the per-cell search.
+
+Closing with the direction-aware search itself does not work: the lift-and-re-lay pass goes in circles (three runs of
+1.5 to 2 hours ended with 25 to 35 nets open after 180 lifts; the fast search needs 17).
+
+`RIP=40 RELAY=1 python bundle.py wb.kicad_pcb out.kicad_pcb`, whole board from scratch, 35 minutes on one core:
+
+| | open nets | collisions | track | vias | tidiness | bends / connection | jogs / m |
+|---|---|---|---|---|---|---|---|
+| rules of the section above | 28 | 0 | 39.33 m | 759 | 67.7 | 2.50 | 5.2 |
+| closed, fast search only | 0 | 0 | 50.48 m | 1154 | 59.0 | 4.32 | 22.4 |
+| closed and laid again (`RELAY=1`) | 0 | 0 | 50.01 m | 1151 | 65.0 | 3.26 | 10.9 |
+
+The price of closing is high: the hand layout has 41.85 m and 956 vias, router v4 39.5 m and 468. The last 104
+connections are forced through whatever is left, and the re-lay pass keeps each track's vias. Not done: a via-saving
+pass on this board (`tidy.py` knows nothing about bands), lanes tighter than 1 mm at the connectors (`PITCH=4` alone
+did not close more nets), KiCad DRC (score.py only).
