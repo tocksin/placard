@@ -1,4 +1,0 @@
-(fp_lib_table
-  (lib (name "placard")(type "KiCad")(uri "${KIPRJMOD}/../lib/placard.pretty")(options "")(descr "Placard project footprints"))
-  (lib (name "j8_adapter")(type "KiCad")(uri "${KIPRJMOD}/j8_adapter.pretty")(options "")(descr "Rev A cartridge slot adapter"))
-)
