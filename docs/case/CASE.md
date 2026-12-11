@@ -1,6 +1,6 @@
 # Case
 
-Date: 2026-11-24
+Date: 2026-12-10
 
 This is a concept for the PLACARD case. The case is black powder-coated
 aluminium, strong on the bottom and sides, with a clear acrylic top so the
@@ -512,18 +512,31 @@ calculation, which PETG takes.
 |---|--:|---|
 | M3 x 8 button head screw | 8 | Down through the top into the standoffs |
 | M3 x 12 button head screw | 8 | Up through the floor bosses and the board into the standoffs |
-| M3 female-female hex standoff, 27 mm | 8 | Board to the top |
+| M3 female-female hex standoff, 12 mm, 5.5 mm hex: Würth 970120321 (Digi-Key 732-10553-ND) | 8 | On the board, on the floor screw |
+| M3 male-female hex standoff, 15 mm, 6 mm stud, 5.5 mm hex: Würth 971150321 (Digi-Key 732-10415-ND) | 8 | Stud down into the 12 mm standoff, up to the top |
 | Rubber feet, 16 mm across, 10 mm tall, self-adhesive | 4 | As on the aluminium case |
 
 Black screws look best on the top.
+
+The board-to-top height is 27 mm, which is not a common standoff length,
+so each post is two stocked standoffs screwed together: 12 mm + 15 mm.
+Both were Active and in stock at Digi-Key on 2026-12-10 (2,030 and
+13,105). From Würth's data sheets (970120321 and 971150321, both
+revision 001.003): the 12 mm one is threaded right through, the 15 mm
+one has a 6 mm stud and a 7.5 mm deep thread. The floor screw goes 2.4 mm
+into the 12 mm standoff and the stud 6 mm, so they don't meet inside it.
+The top screw goes 4 mm into the 7.5 mm thread (the top is 4 mm thick). Each length is +/-0.2 mm
+(DIN ISO 2768-1m), so a post is 27 +/-0.4 mm at worst.
 
 ### Putting it together
 
 1. **Floor.** On a flat table, drop the two floor pieces into each other
    along the dovetail seam.
 2. **Board.** Set the board on the eight bosses. Put an M3 x 12 screw up
-   through each boss and the board, and spin a 27 mm standoff onto it.
-   This also ties the two floor pieces to the board.
+   through each boss and the board, and spin a 12 mm female-female
+   standoff onto it. This clamps the board and ties the two floor pieces
+   to it. Then screw a 15 mm male-female standoff, stud down, into the
+   top of each one.
 3. **Feet.** Stick the four feet on now. The spring fingers dip 1.2 mm
    below the floor as a wall goes in, so the floor has to be off the
    table for the next step.
