@@ -478,7 +478,7 @@ def fit_check(parts, pads, placed, model_solids):
             v = overlap(placed[a], placed[b])
             if v > 0.05:
                 bad.append("%s cuts into %s (%.2f mm3)" % (a, b, v))
-    # against the board, its parts and the 27 mm standoffs
+    # against the board, its parts and the standoff stacks (12 mm + 15 mm = 27 mm, 5.5 mm hex)
     hard = {"board": box(g.OFF, g.W - g.OFF, g.OFF, g.D - g.OFF, -g.PCB_T, 0)}
     for ref, m in model_solids.items():
         hard["part " + ref] = cq.Workplane().add(m)
@@ -555,7 +555,10 @@ def hardware(parts):
     return [
         ("M3 x 8 button head screw", nh, "down through the top into the standoffs"),
         ("M3 x 12 button head screw", nh, "up through the floor bosses and the board into the standoffs"),
-        ("M3 female-female hex standoff, 27 mm", nh, "board to the top"),
+        ("M3 female-female hex standoff, 12 mm, 5.5 mm hex (Wurth 970120321)", nh,
+         "on the board, on the floor screw"),
+        ("M3 male-female hex standoff, 15 mm, 6 mm stud, 5.5 mm hex (Wurth 971150321)", nh,
+         "stud down into the 12 mm standoff, up to the top"),
     ]
 
 

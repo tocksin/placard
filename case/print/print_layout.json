@@ -168,9 +168,14 @@
    "up through the floor bosses and the board into the standoffs"
   ],
   [
-   "M3 female-female hex standoff, 27 mm",
+   "M3 female-female hex standoff, 12 mm, 5.5 mm hex (Wurth 970120321)",
    8,
-   "board to the top"
+   "on the board, on the floor screw"
+  ],
+  [
+   "M3 male-female hex standoff, 15 mm, 6 mm stud, 5.5 mm hex (Wurth 971150321)",
+   8,
+   "stud down into the 12 mm standoff, up to the top"
   ]
  ],
  "floor_seam": 160.0,
