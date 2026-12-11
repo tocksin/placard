@@ -24,7 +24,7 @@ shells, screws) are added here.
     python3 src/scripts/gen_kicad_schematic.py    # after a part change
     python3 src/scripts/gen_bom.py
 
-Date: 2026-12-05
+Date: 2026-12-10
 """
 import csv
 import glob
@@ -35,7 +35,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicad_sch_lib as K  # noqa: E402
 
-DATE = "2026-12-05"
+DATE = "2026-12-10"
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 KDIR = os.path.join(ROOT, "kicad")
 
@@ -62,7 +62,7 @@ DESC_VALUE = {
     "AT28C256-15PU": "EEPROM, 32K x 8, 150 ns, PDIP-28 0.6\" (programmed)",
     "MCP1700-3302E/TO": "3.3 V LDO regulator, 250 mA, TO-92",
     "OKX-T/5-D12P-C": "Step-down module, 5 V (set by R1) 5 A, 8.3-13.8 V in, On/Off positive logic, SIP-5 through hole",
-    "LC2255OANP": "Reset button: push button, two poles (DPDT), momentary, right angle, through hole, 0.3 A 30 V",
+    "LC2259OANP": "Reset button: push button, two poles (DPDT), momentary, right angle, through hole, 0.3 A 30 V",
     "25.175 MHz": "Clock oscillator, 25.175 MHz, 5 V, full-size DIP-14 can",
     "PJ-102AH": "DC barrel jack, 2.0 mm center pin, 5.5 mm sleeve, 5 A, right angle, through hole (12 V in, center positive)",
     "3 A hold": "Polyfuse, 3 A hold, radial",
@@ -95,7 +95,7 @@ NOTES = {
     "EEU-FR1E471": "Low-impedance type, 25 V",
     "FG26X5R1H106KRT06": "U43's input capacitor: low-ESR ceramic, rated twice the input as Murata asks",
     "MFR-25FBF52-1K47": "Sets U43's output to 5.0 V",
-    "LC2255OANP": "Plunger out of the board's left edge. Only contacts 1-2 and 4-5 are used: one pole stops U43, the other drains +5V through R64",
+    "LC2259OANP": "Plunger out of the board's left edge. Only contacts 1-2 and 4-5 are used: one pole stops U43, the other drains +5V through R64",
     "1N5817-TP": "Black DO-41 Schottky, so it is not mixed up with the glass 1N4148s; any 1N5817 (MCC, onsemi, Diodes Inc.)",
     "WP7113ID": "D18 with R59 (1k, about 3 mA); any 5 mm LED fits, pick the color",
     "1N4148-TAP": "Any 1N4148 (Vishay, onsemi, Diodes Inc.)",
@@ -135,7 +135,7 @@ PRICES = {
     "OKX-T/5-D12P-C": (7.80, "Mouser", "2026-12-05, 1,279 in stock; Digi-Key about 2,000"),
     "EEU-FR1E471": (0.97, "Mouser", "2026-12-04"),
     "FG26X5R1H106KRT06": (1.33, "Mouser", "2026-12-05"),
-    "LC2255OANP": (1.16, "Mouser", "2026-12-05, 554 in stock"),
+    "LC2259OANP": (1.12, "Digi-Key", "2026-12-10, 2,418 in stock"),
     "KMDGX-6S/6S-S4N": (3.72, "Mouser", ""),
     "MF-RG300-0": (0.73, "Mouser", ""),
     "ANT11TFHQE": (4.50, "est.", "Digi-Key; Mouser has no stock"),

@@ -1,10 +1,10 @@
 # Bill of materials: main board assembly PLC-2001
 
-Date: 2026-12-05
+Date: 2026-12-10
 
 The main board, built: the bare PCB, every part on the schematic, and the sockets, jumper shunts that are not drawn.  It is one line of the case assembly.
 
-57 lines, 177 parts on the schematic.  Cost: **$208.94** for one assembly at these quantities, **$197.42** without the optional parts (expansion slot sockets J9-J12).  30 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_MAIN_PCB.csv](BOM_MAIN_PCB.csv).  The other BOMs are listed in [BOM.md](BOM.md).
+57 lines, 177 parts on the schematic.  Cost: **$208.90** for one assembly at these quantities, **$197.38** without the optional parts (expansion slot sockets J9-J12).  30 lines are estimates (*est.*).  Written by `src/scripts/gen_bom.py`; the same list is in [BOM_MAIN_PCB.csv](BOM_MAIN_PCB.csv).  The other BOMs are listed in [BOM.md](BOM.md).
 
 | Qty | References | Part number | Manufacturer | Description | Value | Unit $ | Total $ | Price from | Notes |
 |--:|---|---|---|---|---|--:|--:|---|---|
@@ -28,7 +28,7 @@ The main board, built: the bare PCB, every part on the schematic, and the socket
 | 4 | J9-J12 | 87715-9106 | Molex | Expansion slot: card edge, 64 contacts, 1.0 mm, keyed (PCIe x4 style), vertical TH, as the cartridge slot |  | 2.88 | 11.52 | Mouser | Optional (Justin, 2026-10-22): fit only the slots a card will go in; the computer runs with none.  The same connector as the cartridge slot (EXPANSION.md) |
 | 1 | J13 | PJ-102AH | Same Sky | DC barrel jack, 2.0 mm center pin, 5.5 mm sleeve, 5 A, right angle, through hole (12 V in, center positive) |  | 0.83 | 0.83 | Mouser: 2026-12-04 |  |
 | 1 | SW1 | ANT11TFHQE | CIT Relay and Switch | Power on/off: SPDT on-on toggle, 5 A 28 V DC, right-angle PCB, 1/4-40 bushing |  | 4.50 | 4.50 | est.: Digi-Key; Mouser has no stock |  |
-| 1 | SW2 | LC2255OANP | E-Switch | Reset button: push button, two poles (DPDT), momentary, right angle, through hole, 0.3 A 30 V |  | 1.16 | 1.16 | Mouser: 2026-12-05, 554 in stock | Plunger out of the board's left edge. Only contacts 1-2 and 4-5 are used: one pole stops U43, the other drains +5V through R64 |
+| 1 | SW2 | LC2259OANP | E-Switch | Reset button: push button, two poles (DPDT), momentary, right angle, through hole, 0.3 A 30 V |  | 1.12 | 1.12 | Digi-Key: 2026-12-10, 2,418 in stock | Plunger out of the board's left edge. Only contacts 1-2 and 4-5 are used: one pole stops U43, the other drains +5V through R64 |
 | 10 | D1-D6, D9-D11, D19 | 1N5817-TP | Micro Commercial Co | Schottky diode, 1 A, DO-41 (black) | 1N5817 | 0.15 | 1.50 | est.: MCC 1N5817-TP | Black DO-41 Schottky, so it is not mixed up with the glass 1N4148s; any 1N5817 (MCC, onsemi, Diodes Inc.) |
 | 6 | D12-D17 | 1N4148-TAP | Vishay | Small-signal diode, DO-35 (glass) | 1N4148 | 0.26 | 1.56 | Mouser: Vishay 1N4148-TAP | Any 1N4148 (Vishay, onsemi, Diodes Inc.) |
 | 1 | D18 | WP7113ID | Kingbright | Power LED, 5 mm, red diffused, through hole (on +5V) |  | 0.21 | 0.21 | Mouser | D18 with R59 (1k, about 3 mA); any 5 mm LED fits, pick the color |

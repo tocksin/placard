@@ -1,6 +1,6 @@
 # Bill of materials: 32K cartridge assembly PLC-2002
 
-Date: 2026-12-05
+Date: 2026-12-10
 
 The 32K ROM cartridge, built: the bare PCB, its parts and sockets, and its shell and screw.  The machine's cartridge: it holds the released 32K ROM.
 
