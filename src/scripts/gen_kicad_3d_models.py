@@ -35,7 +35,7 @@ clearances in KiCad's 3D viewer and the case; replace one with the maker's
 STEP file of the same name if it is wanted exact.  KiCad's models are CC-BY-SA
 4.0 with the KiCad libraries' exception (designs using them are unaffected).
 
-Date: 2026-12-05
+Date: 2026-12-10
 """
 
 import math
@@ -312,14 +312,14 @@ def relay():
 
 
 def push_dpdt():
-    # E-Switch LC2255OANP (drawing P020101): body 12.0 x 7.2 mm, 9.6 mm tall, front face at x 0; the
-    # 3.3 mm square plunger on an axis 5.5 mm over the board reaches 13.0 mm out (-x), with a 6.5 mm
-    # flange 6 to 7 mm out
-    name = "SW_Push_DPDT_Angled_E-Switch_LC2255"
-    body = box(0.0, -3.6, 12.0, 3.6, 0.0, 9.6).edges("|Z").fillet(0.4)
-    stem = box(-13.0, -1.65, 0.0, 1.65, 3.85, 7.15)
-    flange = cq.Workplane("YZ").workplane(offset=-7.0).center(0, 5.5).circle(3.25).extrude(1.0)
-    save(name, [("body", BLACK, [body]), ("plunger", GREY, [stem, flange]), ("pins", TIN, pins(name, 2.8))])
+    # E-Switch LC2259OANP (drawing P020100): body 12.0 x 6.6 mm, 8.3 mm tall, front face at x 0; the
+    # plunger on an axis 3.7 mm over the board reaches 10.0 mm out (-x): a 2.8 mm square tip, and
+    # 4.8 mm across for the first 6.0 mm
+    name = "SW_Push_DPDT_Angled_E-Switch_LC2259"
+    body = box(0.0, -3.3, 12.0, 3.3, 0.0, 8.3).edges("|Z").fillet(0.4)
+    stem = box(-10.0, -1.4, 0.0, 1.4, 2.3, 5.1)
+    collar = cq.Workplane("YZ").workplane(offset=-6.0).center(0, 3.7).circle(2.4).extrude(6.0)
+    save(name, [("body", BLACK, [body]), ("plunger", GREY, [stem, collar]), ("pins", TIN, pins(name, 2.8))])
 
 
 def okx_t5():

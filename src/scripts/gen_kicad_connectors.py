@@ -26,7 +26,7 @@ have no edge.
 | DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG | VGA J7 (pads from Assmann's drawing ASS 4897 CO; rows 2.54 mm apart) | 1-15, 0 the two board locks |
 | Jack_3.5mm_Tensility_54-00174_Horizontal | audio line out jack J6 | T (two legs), R1, R2, S |
 | USB_C_Receptacle_GCT_USB4125_6P_HandSolder | USB-C power J13 | A5 A9 A12 B5 B9 B12, S1 |
-| SW_Push_DPDT_Angled_E-Switch_LC2255 | rev B reset button SW2 (E-Switch LC2255OANP, right angle, two poles; plunger out the board's left edge) | 1-3 pole A, 4-6 pole B as the maker's drawing (P020101); pressed closes 1-2 and 4-5; MP frame legs (both diagonals) |
+| SW_Push_DPDT_Angled_E-Switch_LC2259 | rev B reset button SW2 (E-Switch LC2259OANP, right angle, two poles; plunger out the board's left edge) | 1-3 pole A, 4-6 pole B as the maker's drawing (P020100); pressed closes 1-2 and 4-5; MP frame legs (both diagonals) |
 | Relay_SPDT_CIT_J107 | reset relay K1 (Omron G5LE-1 DC5 now; drawn for the CIT J107 first, same pads) | 1 COM, 2/5 coil, 3 NO, 4 NC (as the G5LE) |
 
 Copies of KiCad's own footprints, unchanged but for the 3D model path (and,
@@ -54,7 +54,7 @@ Silkscreen: the body outline in silk is cut back around the pads and holes
 (SILK_PAD_GAP) and stops SILK_EDGE_GAP inside the board edge on an edge
 connector, so DRC's silk-over-mask and silk-to-edge checks pass.
 
-Date: 2026-12-05
+Date: 2026-12-10
 """
 
 import os
@@ -467,26 +467,28 @@ def relay():
 
 
 def push_dpdt():
-    # E-Switch LC2255OANP (drawing P020101 rev C), right-angle push button, DPDT momentary.  Drawn with
-    # the plunger pointing -x and the body's front face at x 0.  "Recommend P.C.B. holes": eight 1.2 mm
-    # holes; the six contacts in two rows 3.0 mm apart at 3.2 mm pitch, the first 2.5 mm behind the
-    # front frame leg, and the frame legs 6.0 mm apart across and 11.4 mm apart along.  The legs sit on
-    # one diagonal, which the drawing does not tie to the plunger, so both diagonals get a hole.
-    # Terminals 3 and 6 are next to the plunger (front view), 3 on the +y side; released, the
-    # contacts close 2-3 and 5-6, pressed 1-2 and 4-5.  Body 12.0 x 7.2 mm, 9.6 mm tall; the
-    # plunger (3.3 mm square, a 6.5 mm flange 6 to 7 mm out) reaches 13.0 mm past the front face.
-    # Checked again 2026-12-08 against E-Switch's LC series catalog page (LC 2255, "P.C. MOUNTING"):
-    # pitch 3.20, rows 3.00, legs 6.00 and 5.70 + 5.70 agree; that page asks for 1.30 mm holes
-    # (8 places) for the 1.00 x 0.50 mm terminals, so the holes are 1.3 mm.  It does not show
-    # which end of the contact row is at the plunger: that still rests on the P020101 reading.
-    xs = {3: 2.5, 2: 5.7, 1: 8.9}
-    pads = [pad(str(n), x, 1.5, 2.1, 1.3) for n, x in xs.items()]
-    pads += [pad(str(n + 3), x, -1.5, 2.1, 1.3) for n, x in xs.items()]
-    pads += [pad("MP", x, y, 2.1, 1.3) for x in (0.0, 11.4) for y in (-3.0, 3.0)]
-    plunger = rect(-13.0, -1.65, 0.0, 1.65, "F.Fab", 0.1) + rect(-7.0, -3.25, -6.0, 3.25, "F.Fab", 0.1)
-    footprint("SW_Push_DPDT_Angled_E-Switch_LC2255",
-              "E-Switch LC2255 push button, DPDT momentary, right angle, body 12.0 x 7.2 mm, plunger 13.0 mm past the front face (x 0)",
-              (0.0, -3.6, 12.0, 3.6), pads, extra=plunger, crtyd=(-13.25, -4.25, 12.65, 4.25), checked=True)
+    # E-Switch LC2259OANP (drawing P020100 rev C), right-angle push button, DPDT momentary.  Drawn with
+    # the plunger pointing -x and the body's front face at x 0.  "Recommend P.C.B. holes": six 0.9 mm
+    # holes for the contacts (0.6 x 0.4 mm terminals) in two rows 2.5 mm apart at 2.5 mm pitch, and two
+    # 1.35 mm holes for the frame legs, 4.2 mm apart across and 5.7 + 5.7 mm along, the middle
+    # contacts halfway between them.  The legs are 0.6 mm thick at the two ends of the 12.0 mm body
+    # (side view), so their centers are 0.3 and 11.7 mm behind the front face and the contacts are
+    # 3.5, 6.0 and 8.5 mm behind it.  The legs sit on one diagonal, which the drawing does not tie to
+    # the plunger, so both diagonals get a hole.  Side view: terminals 4, 5, 6 with 6 next to the
+    # plunger; front view: 6 on the left, 3 on the right, so 1-3 are the +y row.  Contact diagram:
+    # released, 2-3 and 5-6 are closed; pressed, 1-2 and 4-5.  Body 12.0 x 6.6 mm, 8.3 mm tall; the
+    # plunger reaches 10.0 mm past the front face, its last 4.0 mm a 2.8 mm square tip, behind that
+    # 4.8 mm across, on an axis 3.7 mm over the board (4.6 mm under the top).
+    # Until 2026-12-10 SW2 was the LC2255OANP (drawing P020101: 3.2 mm pitch, rows 3.0 mm apart, legs
+    # 6.0 mm apart, plunger 13.0 mm); it went out of stock, and its footprint does not take this part.
+    xs = {3: 3.5, 2: 6.0, 1: 8.5}
+    pads = [pad(str(n), x, 1.25, 1.6, 0.9) for n, x in xs.items()]
+    pads += [pad(str(n + 3), x, -1.25, 1.6, 0.9) for n, x in xs.items()]
+    pads += [pad("MP", x, y, 2.1, 1.35) for x in (0.3, 11.7) for y in (-2.1, 2.1)]
+    plunger = rect(-10.0, -1.4, 0.0, 1.4, "F.Fab", 0.1) + rect(-6.0, -2.4, 0.0, 2.4, "F.Fab", 0.1)
+    footprint("SW_Push_DPDT_Angled_E-Switch_LC2259",
+              "E-Switch LC2259 push button, DPDT momentary, right angle, body 12.0 x 6.6 mm, plunger 10.0 mm past the front face (x 0)",
+              (0.0, -3.3, 12.0, 3.3), pads, extra=plunger, crtyd=(-10.25, -3.95, 12.65, 3.95), checked=True)
 
 
 def okx_t5():

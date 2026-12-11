@@ -16,7 +16,7 @@ The other parts come from KiCad's libraries (kicad/README.md lists which).
 Rerunning this overwrites the library, so make changes here, not in KiCad's
 symbol editor.  The pinouts are from CHIPS.md, EXPANSION.md and IO.md.
 
-Date: 2026-12-05
+Date: 2026-12-10
 """
 
 import os
@@ -236,7 +236,7 @@ def circle(x, y, r):
 
 def push_dpdt():
     # Two-pole push button with changeover contacts, drawn released.  The pin numbers are the
-    # E-Switch LC2255's terminals (drawing P020101): pole A = 1, 2, 3 and pole B = 4, 5, 6, commons
+    # E-Switch LC2259's terminals (drawing P020100): pole A = 1, 2, 3 and pole B = 4, 5, 6, commons
     # 2 and 5; pressing closes 1-2 and 4-5.  The board uses only those four pins.
     g = ""
     for y, (com, no, nc) in ((5.08, (2, 1, 3)), (-5.08, (5, 4, 6))):
@@ -252,7 +252,7 @@ def push_dpdt():
     return raw_symbol("SW_Push_DPDT", "SW", "SW_Push_DPDT",
                       "Push button, two poles, changeover contacts, momentary (pressed: 1-2 and 4-5 closed)",
                       "switch push button DPDT momentary reset Placard",
-                      "placard:SW_Push_DPDT_Angled_E-Switch_LC2255", g, pins,
+                      "placard:SW_Push_DPDT_Angled_E-Switch_LC2259", g, pins,
                       (-7.62, 12.7), (-7.62, 10.795), flags=" (pin_names (offset 0) hide)")
 
 

@@ -1,6 +1,6 @@
 # Board releases
 
-Date: 2026-12-07
+Date: 2026-12-10
 
 Board revisions use letters from A (skipping I, O, Q, S, X, Z). The letter is
 in each board's title block, on its silkscreen ("PLC-100x REV n"), in the
@@ -131,9 +131,12 @@ outputs; regenerate them before ordering rev B.
     15 V with no load and kill the module.  C41 was the 220 uF bulk
     capacitor on +5V.
   - Reset: relay K1 and its diode are gone.  SW2 is a two-pole push button
-    (E-Switch LC2255OANP, right angle, its plunger out of the left
+    (E-Switch LC2259OANP, right angle, its plunger out of the left
     edge).  Pressed, it closes contacts 1-2 and 4-5 (read from the
-    maker's contact diagram; check with a meter when it arrives).  One pole grounds
+    maker's contact diagram; check with a meter when it arrives).
+    Until 2026-12-10 it was the LC2255OANP, which went out of stock at
+    Digi-Key (14 weeks); the LC2259OANP is the same kind of switch in a
+    smaller body with its own hole pattern (see below).  One pole grounds
     U43's ON/OFF pin, the other drains +5V through R64 (now 68 ohm) to
     under the 0.7 V the PLDs need for a clean power-up reset.  After
     release the module waits about 6 ms before its output rises, past the
@@ -146,8 +149,8 @@ outputs; regenerate them before ordering rev B.
   - Done: power sheet, `schematics/placard_main.pdf`, library symbols and
     footprints (`BarrelJack_CUI_PJ-102AH_Horizontal`,
     `CP_Radial_D10.0mm_P5.00mm`, `C_Disc_D7.5mm_W5.0mm_P5.00mm`, and the
-    project's own `SW_Push_DPDT_Angled_E-Switch_LC2255`, drawn from
-    E-Switch drawing P020101 (frame-leg holes on both diagonals, since
+    project's own `SW_Push_DPDT_Angled_E-Switch_LC2259`, drawn from
+    E-Switch drawing P020100 (frame-leg holes on both diagonals, since
     the drawing doesn't say which one the legs use), and `Converter_DCDC_Murata_OKX-T5_SIP5`, drawn from
     the recommended footprint in Murata's data sheet), BOM.
   - Board: the power corner is laid out (old USB-C, F1, R1, R2, K1, D7,
@@ -161,7 +164,7 @@ outputs; regenerate them before ordering rev B.
     and the 160-read line mode nets on the board.  The case: the back
     wall's USB-C opening becomes a round one for the jack, and the left
     wall's reset hole moves from 37.75 to 45 mm from the back edge and
-    to the new plunger height (about 5.5 mm over the board).  BRINGUP.md is still the rev A guide.
+    to the new plunger height (3.7 mm over the board).  BRINGUP.md is still the rev A guide.
   - To check before ordering: the PJ-102AH's 2.0 mm pin and 5 A rating
     are from memory, not read from its datasheet; the plug size above
     follows from the jack's pin.  The module's lifecycle status is not
@@ -217,6 +220,24 @@ outputs; regenerate them before ordering rev B.
   match; holes widened from 1.2 to the 1.30 mm the page asks for.  The
   board file still has the 1.2 mm holes: Update Footprints from Library
   for SW2.
+- Reset button SW2 changed to the E-Switch LC2259OANP (2026-12-10):
+  the LC2255OANP went out of stock at Digi-Key with a 14 week lead
+  time.  The LC2259OANP is the same two-pole momentary right-angle
+  button (0.3 A 30 V) but does not fit the LC2255's holes.  New library
+  footprint `SW_Push_DPDT_Angled_E-Switch_LC2259` and 3D model, drawn
+  from E-Switch drawing P020100 rev C ("Recommend P.C.B. holes"): six
+  0.9 mm contact holes at 2.5 mm pitch in two rows 2.5 mm apart, and
+  1.35 mm frame-leg holes 4.2 mm apart across and 11.4 mm apart along
+  (on both diagonals, since the drawing does not say which one the legs
+  use).  The body is 12.0 x 6.6 mm and 8.3 mm tall; the plunger reaches
+  10.0 mm past it (the LC2255: 13.0 mm) on an axis 3.7 mm over the
+  board.  The old footprint and model are removed.  Schematic, BOM and
+  board are changed: on the board SW2 sits 3 mm nearer the left edge
+  (its front face 4.5 mm in), so the plunger tip is where it was, 5.5 mm
+  outside the board and 45 mm from the back edge; its two tracks are
+  rerouted and the "Reset" and R64 labels moved.  Design rule check: no
+  new items.  Main board BOM $208.90.  The paragraph above about the
+  LC2255's holes no longer applies.
 - SD socket J4: footprint (KiCad's own for the Hirose DM1AA-SF-PEJ(82))
   checked against Hirose drawing EDC3-153736-02 sheet 1, "PCB layout
   (Mounting side)", on 2026-12-08.  The two 1.3 mm holes, the nine

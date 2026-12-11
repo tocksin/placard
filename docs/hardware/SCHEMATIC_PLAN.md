@@ -1,6 +1,6 @@
 # Schematic rules
 
-Date: 2026-12-07
+Date: 2026-12-10
 
 The KiCad schematic (`kicad/`) is drawn by
 `src/scripts/gen_kicad_schematic.py` (with `kicad_sch_lib.py` and the router
@@ -193,7 +193,7 @@ Choices made while drawing that a revision should not undo by accident:
   (470 uF) on +5V.  U43 takes 8.3 to 13.8 V (15 V absolute max), so the
   adapter must be a regulated 12 V one.
 - Reset (Justin, 2026-12-04: no relay): SW2 is a two-pole push button
-  (E-Switch LC2255OANP, right angle, pressed: 1-2 and 4-5 closed).  One
+  (E-Switch LC2259OANP, right angle, pressed: 1-2 and 4-5 closed).  One
   pole grounds U43's ON/OFF pin (positive logic: open = on, below 0.4 V =
   off), which stops the module; the other puts R64 (68 ohm; the contacts
   are rated 0.3 A) across +5V, so the rail falls under the 0.7 V an
