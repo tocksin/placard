@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Printed spacer for the rev A cartridge slot adapter (kicad/j8_adapter/, gen_kicad_j8_adapter.py).
+"""Printed spacer for the rev A cartridge slot adapter (kicad/j8_adapter_2layer/, gen_kicad_j8_adapter.py).
 
 It sits between the main board and the adapter board: it sets the 4 mm gap, takes the push when a
 cartridge goes in (at the two ends of the connector and along its pin side; the space under the

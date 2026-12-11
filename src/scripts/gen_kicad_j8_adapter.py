@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rev A cartridge slot adapter (kicad/j8_adapter/): schematic, footprint, symbol and routed board.
+"""Rev A cartridge slot adapter (kicad/j8_adapter_2layer/): schematic, footprint, symbol and routed board.
 
-Rev A's J8 footprint does not take the Molex 87715-9106 (RELEASES.md).  This small 4-layer board
+Rev A's J8 footprint does not take the Molex 87715-9106 (RELEASES.md).  This small 2-layer board
 carries the connector on the checked library footprint, 10 mm to one side of a copy of the rev A
 hole pattern, and joins each contact to its own hole.  Sixty-four straight 0.5 mm wires go from
 those holes down into the main board's J8 holes, through a printed spacer (gen_j8_adapter_spacer.py).
@@ -17,7 +17,8 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KDIR = os.path.join(HERE, "..", "..", "kicad")
-LAYERS = int(os.environ.get("J8_LAYERS", "4"))     # J8_LAYERS=2 writes the two-layer version (kicad/j8_adapter_2layer/)
+LAYERS = int(os.environ.get("J8_LAYERS", "2"))     # the board is two layers; J8_LAYERS=4 writes the removed four-layer
+                                                   # version (inner ground planes) into kicad/j8_adapter/ again
 PROJ = "j8_adapter" if LAYERS == 4 else "j8_adapter_2layer"
 PDIR = os.path.join(KDIR, PROJ)
 LIB = "j8_adapter"        # the footprint and symbol library keep this name in both projects

@@ -1,3 +1,0 @@
-(sym_lib_table
-  (lib (name "j8_adapter")(type "KiCad")(uri "${KIPRJMOD}/j8_adapter.kicad_sym")(options "")(descr "Rev A cartridge slot adapter"))
-)

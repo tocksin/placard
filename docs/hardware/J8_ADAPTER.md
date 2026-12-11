@@ -15,7 +15,7 @@ It is only for rev A boards. Rev B has the corrected footprint.
 
 | Part | What it is | Files |
 |---|---|---|
-| Adapter board | 41.5 x 20.1 mm, 4 layers, 1.6 mm | `kicad/j8_adapter/` (schematic, board, footprint, symbol) |
+| Adapter board | 41.5 x 20.1 mm, 2 layers, 1.6 mm | `kicad/j8_adapter_2layer/` (schematic, board, footprint, symbol) |
 | Printed spacer | 41.5 x 20.1 x 4 mm | made by `src/scripts/gen_j8_adapter_spacer.py` |
 | Connector | Molex 87715-9106, the one in the main board's parts list | |
 | Pins | 64 x Mill-Max 3128-1-00-15-00-00-08-0 (0.51 mm round, 1.17 mm shoulder, 2.54 mm and 6.35 mm ends) | spacer version `j8_adapter_spacer_pins` |
@@ -40,9 +40,10 @@ is fine on the bench and does not line up with the case.
 
 - The B-side contacts run on the top layer and the A-side contacts on the bottom layer. One
   pattern repeats every 2 mm, with two tracks in each gap between holes. No vias.
-- Both inner layers are ground planes. The eight ground contacts (1, 11, 21 and 31 on each
-  side) join the planes and have no tracks. The two +5 V contacts (A2, B2) are joined on the
-  top layer.
+- Ground is poured on both sides wherever no track runs. Seven of the eight ground contacts
+  (1, 11, 21 and 31 on each side) also get their own 0.15 mm track like a signal; B11 has no
+  track (its path would cross the key-gap peg hole) and is reached by the pour. The two +5 V
+  contacts (A2, B2) are joined on the top layer.
 - Tracks are 0.15 mm with 0.15 mm gaps, 0.35 mm from every hole. Each signal is 8.6 to 13.2 mm
   long on the adapter, plus about 7 mm of wire.
 - Checks run with KiCad 9.0.8: design rule check 0 errors and 0 warnings, electrical rule
@@ -116,34 +117,28 @@ With pins and `j8_adapter_spacer_pins`:
 The spacer is the only loose part. Once the first wires are in it cannot move: the wires pass
 through it and the connector's end peg stands in its pocket.
 
-## Two-layer version
+## Why two layers
 
-`kicad/j8_adapter_2layer/` is the same board on two layers (`J8_LAYERS=2 python3
-src/scripts/gen_kicad_j8_adapter.py`). The signal tracks are the same ones: they were already
-all on the top and bottom with no vias. What changes is ground: with no inner planes, seven of
-the eight ground contacts get their own 0.15 mm track like a signal, and ground is poured on
-both sides wherever no track runs. B11 has no track (its path would cross the key-gap peg hole)
-and is reached by the pour. Design rule check, schematic parity and electrical rule check are
-all clean.
-
-What is given up: the solid ground plane under every signal. The tracks are 9 to 13 mm long,
-which is short next to the main board's own tracks, so this is expected to matter little, but
-it has not been measured.
+The board was first drawn with four layers, the inner two as ground planes. The signal tracks
+were already all on the top and bottom with no vias, so the board was redone on two layers and
+the four-layer project was removed (2026-12-11). What was given up is the solid ground plane
+under every signal. The tracks are 9 to 13 mm long, which is short next to the main board's own
+tracks, so this is expected to matter little, but it has not been measured.
 
 ## Checked against JLCPCB
 
 Limits from JLCPCB's capabilities page (jlcpcb.com/capabilities/pcb-capabilities, read
 2026-12-09), 1 oz copper:
 
-| Item | Board | JLCPCB, two layers | JLCPCB, multilayer |
-|---|---|---|---|
-| Track width and gap | 0.15 / 0.15 mm | 0.10 / 0.10 | 0.09 / 0.09 |
-| Ring round a plated hole | 0.25 mm | 0.18 least, 0.25 recommended | 0.15 least, 0.20 recommended |
-| Plated hole to track | 0.35 mm or more | 0.28 least, 0.35 recommended | same |
-| Unplated hole to track | 0.35 mm or more | 0.20 | same |
-| Copper to board edge | 1.0 mm pours and 1.3 mm pads on two layers (inner planes 0.5 mm on four) | 0.20 | same |
-| Plated hole size | 0.65 and 0.70 mm | 0.15 to 6.3, tolerance +0.13 / -0.08 | same |
-| Silkscreen text | 1.2 mm high, 0.18 line | 1.0 high, 0.15 line | same |
+| Item | Board | JLCPCB, two layers |
+|---|---|---|
+| Track width and gap | 0.15 / 0.15 mm | 0.10 / 0.10 |
+| Ring round a plated hole | 0.25 mm | 0.18 least, 0.25 recommended |
+| Plated hole to track | 0.35 mm or more | 0.28 least, 0.35 recommended |
+| Unplated hole to track | 0.35 mm or more | 0.20 |
+| Copper to board edge | 1.0 mm pours, 1.3 mm pads | 0.20 |
+| Plated hole size | 0.65 and 0.70 mm | 0.15 to 6.3, tolerance +0.13 / -0.08 |
+| Silkscreen text | 1.2 mm high, 0.18 line | 1.0 high, 0.15 line |
 
 The ring was 0.15 mm at first (rev A's pad size), which is under JLCPCB's two-layer minimum.
 It is now their recommended 0.25 mm, and every hole is their recommended 0.35 mm from the
