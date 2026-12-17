@@ -1,6 +1,6 @@
 # KiCad project
 
-Date: 2026-12-05
+Date: 2026-12-17
 
 The Placard schematic and PCB layout, one KiCad project for the main board
 and one for each cartridge.  The files are saved by KiCad 9, so open them
@@ -53,7 +53,8 @@ alone unless given `--force`).  The first placement drawings are in
 The footprints KiCad has no part for (cartridge slot, expansion slots,
 PS/2, SNES, the power switch, the relay) are written by
 `src/scripts/gen_kicad_connectors.py`.  The SNES sockets were measured from
-the part; the others are drawn from typical dimensions for the part family,
+the part (rev A had their two pin groups swapped end for end, fixed in the
+library 2026-12-17); the others are drawn from typical dimensions for the part family,
 so check them against the parts when the rev A boards arrive.
 Their 3D models (`src/scripts/gen_kicad_3d_models.py`) are drawn at typical
 dimensions too, with the leads put on the footprint pads.  J4 (SD), J7 (VGA),

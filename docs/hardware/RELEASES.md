@@ -1,6 +1,6 @@
 # Board releases
 
-Date: 2026-12-10
+Date: 2026-12-17
 
 Board revisions use letters from A (skipping I, O, Q, S, X, Z). The letter is
 in each board's title block, on its silkscreen ("PLC-100x REV n"), in the
@@ -45,6 +45,13 @@ fab outputs in `kicad/fab/`.
   back rows of pins need bending about 0.5 mm toward the middle row to go
   in, and by the drawing the flange stands about 6.5 mm outside the board
   edge. [BRINGUP.md](BRINGUP.md) step 5 says what to do.
+- Found on the first build (2026-12-17), main board: the SNES sockets J2
+  and J3 only fit upside down. The footprint's pin spacing is right (it
+  was measured on the part), but its two pin groups are swapped end for
+  end: the 4-pin group at the flat end of the plug outline is where the
+  3-pin group at the round end belongs. On rev A the sockets go on the
+  bottom of the board with their pins soldered on top; the wiring is then
+  right. [BRINGUP.md](BRINGUP.md) step 23 says what to do.
 
 ## Rev B (working)
 
@@ -246,6 +253,18 @@ outputs; regenerate them before ordering rev B.
   than the drawing has them; moved out to the drawing's position in the
   library.  The board file is not yet changed: Update Footprints from
   Library for J4.
+- SNES sockets J2 and J3 (found on the first build, 2026-12-17): the
+  library footprint `SNES_Pad_Socket_Horizontal` and its 3D model now
+  have the flat end's pins 1-4 at +x and the round end's pins 5-7 at -x
+  (rev A had them the other way round), so the socket sits on top of the
+  board.  Pitch, gap, hole size and the row's distance from the edge are
+  unchanged, and so are the pad names.  There is no maker's drawing for
+  this replacement part: the pins were measured on the part, which end
+  is which comes from the rev A fit and from photos of the part, and
+  pin 1 (+5 V) at the flat end is the usual SNES numbering, not checked
+  on the part.  The board file is not yet changed: Update Footprints
+  from Library for J2 and J3, then reroute their seven tracks each to
+  the moved pads (the sockets themselves stay where they are).
 - Planned, not yet in the schematic or on the board (Justin, 2026-12-07):
   the eight data bus series resistors R5-R12 (47 ohm) become two SIP-8
   packs of four isolated resistors each (for example Bourns
