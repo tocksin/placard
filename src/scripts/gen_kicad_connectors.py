@@ -21,7 +21,7 @@ have no edge.
 | Molex_87715-9106_PCIe_x4_Vertical | cartridge slot J8 (+ cartridge shell keepout) | A1-A32, B1-B32, 1.0 mm, key after 11 |
 | Molex_87715-9106_Expansion_Slot | expansion slots J9-J12: the cartridge's connector, offset 7.63 mm so the card keepout stays where the 2 x 20 slot had it (+ card shell keepout) | A1-A32, B1-B32, 1.0 mm, key after 11 |
 | PS2_Kycon_KMDGX-6S-6S-S4N | stacked PS/2 J5 (pads from Kycon's drawing rev B10) | A1-A6 (upper socket), B1-B6 (lower socket), SH |
-| SNES_Pad_Socket_Horizontal | SNES pad ports J2, J3 (pins measured: 4 + 3, 4 mm, 6.5 mm gap) | 1-7 |
+| SNES_Pad_Socket_Horizontal | SNES pad ports J2, J3 (pins measured: 4 + 3, 4 mm, 6.5 mm gap; flat end 1-4 at +x) | 1-7 |
 | SW_Toggle_CIT_ANT11TFHQE | power switch SW1 (pads from CIT's ANT catalog, option H; ON/OFF on the silkscreen) | 1 on throw, 2 common, 3 unused throw, MP bracket legs |
 | DSUB-15-HD_Female_Horizontal_Assmann_A-HDF15A-KG | VGA J7 (pads from Assmann's drawing ASS 4897 CO; rows 2.54 mm apart) | 1-15, 0 the two board locks |
 | Jack_3.5mm_Tensility_54-00174_Horizontal | audio line out jack J6 | T (two legs), R1, R2, S |
@@ -54,7 +54,7 @@ Silkscreen: the body outline in silk is cut back around the pads and holes
 (SILK_PAD_GAP) and stops SILK_EDGE_GAP inside the board edge on an edge
 connector, so DRC's silk-over-mask and silk-to-edge checks pass.
 
-Date: 2026-12-10
+Date: 2026-12-17
 """
 
 import os
@@ -363,19 +363,27 @@ def ps2_stacked():
               (-7.0, 0.0, 7.0, 20.0), pads, edge=0.0, extra=hole(0, 4.7, 2.3), checked=True)
 
 
-# SNES pad port pins, measured by Justin on the part (2026-11-02, no datasheet): two
-# groups, pins 1-4 at the flat end of the plug outline (-x) and 5-7 at the round end
-# (+x), 4 mm apart in a group with 6.5 mm from pin 4 to pin 5, 1 mm pins; no
-# locating pegs
+# SNES pad port pins, measured by Justin on the part (2026-11-02, no maker's drawing
+# exists for this replacement part): two groups, 4 mm apart in a group with 6.5 mm
+# from pin 4 to pin 5, 1 mm pins; no locating pegs.
+# Which end is which (Justin, first build, 2026-12-17: the rev A footprint took the
+# part only upside down; and his photos of the part): with the part on top of the
+# board and seen from above with its opening toward you, the round end of the plug
+# outline and its 3 pins are on the LEFT and the flat end and its 4 pins on the
+# RIGHT.  The footprint's opening is toward -y, so the flat end's pins 1-4 are at +x
+# and the round end's pins 5-7 at -x.  Rev A had the two ends swapped.
+# NOT VERIFIED on the part: that pin 1 (+5 V) is the outermost pin of the flat end
+# (the usual SNES numbering, no drawing to check it against).
 SNES_PITCH = 4.0
 SNES_GAP = 6.5
 SNES_HALF = 21.4        # shell just under 43 mm long (Justin), 16 mm high
 
 
 def snes_pin_x(n):
-    """x of SNES port pin n (1-7), the row centred on the footprint origin."""
-    x0 = -(5 * SNES_PITCH + SNES_GAP) / 2
-    return x0 + (n - 1) * SNES_PITCH + (SNES_GAP - SNES_PITCH if n > 4 else 0)
+    """x of SNES port pin n (1-7), the row centred on the footprint origin: pin 1 at
+    +x (flat end), pin 7 at -x (round end)."""
+    x0 = (5 * SNES_PITCH + SNES_GAP) / 2
+    return x0 - (n - 1) * SNES_PITCH - (SNES_GAP - SNES_PITCH if n > 4 else 0)
 
 
 def snes():
@@ -385,9 +393,13 @@ def snes():
     # 16 above the board + 5 of pin below)
     # 1 mm pins (Justin): 1.3 mm drill, 2.0 mm pad (0.35 mm ring)
     pads = [pad(str(n), snes_pin_x(n), 14.0, 2.0, 1.3) for n in range(1, 8)]
+    extra = text("user", "ROUND END", -15.0, 9.0, "F.Fab", size=0.8)
+    extra += text("user", "FLAT END", 15.0, 9.0, "F.Fab", size=0.8)
     footprint("SNES_Pad_Socket_Horizontal",
-              "SNES controller port, PCB mount, right angle, 7 pins (4 + 3, 4 mm pitch, 6.5 mm gap)",
-              (-SNES_HALF, -0.5, SNES_HALF, 15.5), pads, edge=0.0)
+              "SNES controller port, PCB mount, right angle, 7 pins (4 + 3, 4 mm pitch, 6.5 mm gap), "
+              "flat end pins 1-4 at +x, round end pins 5-7 at -x; pins measured on the part, "
+              "no maker's drawing; pin 1 at the flat end is the usual numbering, not verified",
+              (-SNES_HALF, -0.5, SNES_HALF, 15.5), pads, edge=0.0, extra=extra, checked=True)
 
 
 def toggle():

@@ -35,7 +35,7 @@ clearances in KiCad's 3D viewer and the case; replace one with the maker's
 STEP file of the same name if it is wanted exact.  KiCad's models are CC-BY-SA
 4.0 with the KiCad libraries' exception (designs using them are unaffected).
 
-Date: 2026-12-10
+Date: 2026-12-17
 """
 
 import math
@@ -200,25 +200,30 @@ def stadium(x0, x1, z0, z1, y0, y1, rc):
 
 def snes():
     # SNES controller port, PCB mount, right angle, as Justin's photos of the
-    # replacement part: grey body with a flange round the plug opening (round end
-    # at +x, flat end at -x), two pin blocks in the opening (3 holes at the round
-    # end, 4 at the flat end), a ribbed top, and 7 pins that leave the back wall,
+    # replacement part: grey body with a flange round the plug opening, two pin
+    # blocks in the opening (3 holes at the round end, 4 at the flat end), a ribbed
+    # top, and 7 pins that leave the back wall,
     # run back over a slotted ledge and bend down into the board.  Envelope
     # 42.8 x 16 x 21 mm including pins (Justin measured the shell just under 43 x 16):
     # 42.8 along the edge, 16 deep, 16 high above the board + 5 mm of pin below
+    # Which end is which (Justin's first build 2026-12-17 and his photos): seen from
+    # above with the opening toward you, the round end (3 pins) is on the left and
+    # the flat end (4 pins) on the right, so in the footprint (opening at -y) the
+    # round end is at -x and the flat end at +x.  stadium() draws its round end at
+    # +x, so the three outline prisms are mirrored in x here.
     name = "SNES_Pad_Socket_Horizontal"
-    flange = stadium(-21.4, 21.4, 0, 16.0, -0.5, 2.0, 3.0)
-    body = stadium(-20.4, 20.4, 0.6, 15.2, 2.0, 12.0, 2.5)
+    flange = stadium(-21.4, 21.4, 0, 16.0, -0.5, 2.0, 3.0).mirror("YZ")
+    body = stadium(-20.4, 20.4, 0.6, 15.2, 2.0, 12.0, 2.5).mirror("YZ")
     xs = [x for num, x, y, w, h, plated in pads(name) if plated is True]
     ledge = box(min(xs) - 1.5, 12.0, max(xs) + 1.5, 15.5, 0.6, 5.5)
     for x in xs:
         ledge = ledge.cut(box(x - 0.7, 12.5, x + 0.7, 15.6, 0.5, 5.6))
     ribs = [box(x - 0.6, 2.5, x + 0.6, 11.5, 15.2, 15.6) for x in (-13.0, 13.0)]
     shell = flange.union(body)
-    shell = shell.cut(stadium(-18.9, 18.9, 3.0, 13.0, -0.6, 9.0, 1.5))
+    shell = shell.cut(stadium(-18.9, 18.9, 3.0, 13.0, -0.6, 9.0, 1.5).mirror("YZ"))
     blocks = []
-    # the plug's holes line up with the pins: 4 at the flat end, 3 at the round end
-    for group in (sorted(xs)[:4], sorted(xs)[4:]):
+    # the plug's holes line up with the pins: 3 at the round end (-x), 4 at the flat end
+    for group in (sorted(xs)[:3], sorted(xs)[3:]):
         blk = box(group[0] - 2.0, 1.5, group[-1] + 2.0, 9.0, 5.5, 10.5)
         for x in group:
             blk = blk.cut(cyl_y(x, 8.0, 2.4, 1.4, 7.5))

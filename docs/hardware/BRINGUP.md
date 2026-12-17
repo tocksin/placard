@@ -1,6 +1,6 @@
 # Bring-up: build order and a test for each chip
 
-Date: 2026-12-07
+Date: 2026-12-17
 
 This is the order to put the chips in, with a quick test after each one.
 Every test needs only a multimeter with DC volts and a frequency counter
@@ -1540,6 +1540,25 @@ sockets and fit their parts ([IO.md](../architecture/IO.md)):
   (10k MISO pull-up to 3.3 V; MISO goes straight to U38 pin 13).
   Turn on the power switch and, before plugging the SD card in, check 3.2 to 3.4 V at
 U40's output lead (pin 3, marked in the picture).
+
+**J2 and J3 on a rev A board.**  The rev A footprint has the socket's two
+pin groups swapped end for end (the 4-pin group where the 3-pin group
+belongs), so a SNES socket does not go in from the top of the board.  It
+does fit from underneath.  Fit each socket on the bottom of the board,
+with its opening out past the front edge and its pins coming up through
+the holes, and solder the pins on the top side.  Mounted this way every
+pin is in the hole meant for it, so the wiring is right and nothing has
+to be cut or crossed.  Two things follow from it: the board has to stand
+at least 17 mm clear of the bench (the socket is 16 mm tall), and a pad
+plugs in with its buttons facing down, so give its cable a half turn.
+After soldering, with the power on and no pad plugged in, check 4.75 to
+5.25 V between R40's lead on +5V and the ground loop TP1, then with the
+power off check under 1 ohm from the outermost pin at the flat end of
+each socket to that same R40 lead (that pin is +5V) and from the
+outermost pin at the round end to TP1 (ground).  The pin order (+5V at
+the flat end) is the usual SNES numbering; it has not been checked
+against a drawing of this socket, so do this check before plugging a pad
+in.  (Rev B swaps the two pin groups so that the socket sits on top.)
 
 - **Port PLD high level.**  The port register drives the pads' CLOCK and
   LATCH (CMOS, high at least 3.5 V) and the SD dividers; the ATF22V10C
