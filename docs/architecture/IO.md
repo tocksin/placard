@@ -1,6 +1,6 @@
 # I/O: SNES pads, SD card, PS/2 keyboard and mouse
 
-Date: 2026-11-16
+Date: 2026-12-17
 
 Both SNES pads, the SD card, a PS/2 mouse and a PS/2 keyboard share one
 port at x5200-x52FF.  They are polled, never used at the same moment, so
@@ -129,6 +129,22 @@ Two 7-pin SNES sockets: +5 V, CLOCK (latch bit 0), LATCH (latch bit 1),
 DATA, GND.  The DATA lines have 10k pull-ups and go to the port PLD's
 PAD1 and PAD2 inputs.  The pads' DATA lines are never tri-stated and read
 low after the 16th bit, so they can't share the key rows.
+
+Where the pin assignments come from (looked up 2026-12-17; there is no
+Nintendo drawing in this project): Jim Christy's "Super Nintendo
+Entertainment System: pinouts & protocol" FAQ, the controller section of
+which he measured on his own console with a meter and a scope
+([copy at repairfaq.org](https://mail.repairfaq.org/REPAIR/F_SNES.html)).
+It has pins 1-4 in the group of four at the flat end of the plug outline
+and 5-7 in the group of three at the round end: 1 +5 V (white wire in a
+pad's cable), 2 clock (yellow), 3 latch (orange), 4 data (red), 5 and 6
+not wired in a pad, 7 ground (brown).  The numbering is his own, as he
+could not find Nintendo's.  The
+[SNESdev wiki](https://snes.nesdev.org/wiki/Controller_connector) and the
+[Super Famicom wiki](https://wiki.superfamicom.org/schematics-ports-and-pinouts)
+give the same signals and wire colors.  Not checked on this project's
+own sockets and pads: open a pad and its five wires' colors give the
+check.
 
 `pad_read` reads both pads in one pass, about 1,100 clocks before the PS/2
 driver listens to a device, about 3,700 after (`ps2_pause` holds the PS/2
