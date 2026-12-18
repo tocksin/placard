@@ -10,6 +10,7 @@ Runs on the Raspberry Pi that the XGecu programmer is plugged into
     pld_program.py U15                    program and verify main board U15
     pld_program.py cart:U1                the cartridge's loader PLD
     pld_program.py U13 --rev b            the rev B equations
+    pld_program.py U15 --test 2clk        a test build from src/pld/test_2clk
     pld_program.py U15 --verify-only      compare a chip, write nothing
     pld_program.py cart:U2 --rom rom_32k.bin    the cartridge EEPROM
 
@@ -242,6 +243,8 @@ def main():
     ap.add_argument("--rev", choices=["a", "b"], default="a", help="board revision (default a)")
     ap.add_argument("--jed-dir", default=JED_DIR, help="JED folder (default src/pld/jed)")
     ap.add_argument("--jed", help="use this JED file instead of the one in the JED folder")
+    ap.add_argument("--test", metavar="NAME",
+                    help="a test build: source in src/pld/test_NAME, JED in its jed subfolder (e.g. --test 2clk)")
     ap.add_argument("--rom", help="ROM image for cart:U2")
     ap.add_argument("--verify-only", action="store_true", help="compare the chip, write nothing")
     ap.add_argument("--dry-run", action="store_true", help="do the checks and print the commands only")
@@ -283,6 +286,14 @@ def main():
     src, is_b = source_for(chip, a.rev)
     base = os.path.splitext(os.path.basename(src))[0] + ".jed"
     jed = a.jed or os.path.join(a.jed_dir, "rev_b" if is_b else "", base)
+    if a.test:
+        # a test build keeps the release file names in its own folder
+        tdir = os.path.join(PLD_DIR, "test_" + a.test)
+        src, is_b = os.path.join(tdir, os.path.basename(src)), False
+        if not os.path.exists(src):
+            die(f"test build '{a.test}' has no {os.path.basename(src)} in {os.path.relpath(tdir, REPO)}")
+        jed = a.jed or os.path.join(tdir, "jed", base)
+        print(f"TEST BUILD {a.test}: not a release file")
     if not os.path.exists(jed):
         die(f"no JED file at {jed}; compile {os.path.relpath(src, REPO)} "
             "in WinCUPL and put the .jed there")
