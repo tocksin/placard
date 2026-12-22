@@ -14,6 +14,7 @@ connector's tails and pegs are from Molex SD-87715-207 rev J4 (tail 2.54 +0.25/-
 
   pip install cadquery;  python3 src/scripts/gen_j8_adapter_spacer.py OUTDIR
 """
+import math
 import os
 import sys
 
@@ -53,6 +54,10 @@ PIN_D, SHOULDER_D, SHOULDER_T, PIN_SHORT, PIN_LONG = 0.51, 1.17, 0.51, 2.54, 6.3
 RECESS = 0.7                  # depth of the recess for the shoulders
 BOARD_T = 1.6
 PIN_CONE_D = 1.4              # guide cone mouth in the recess floor: stays inside the recess at the edge rows
+# A hole with few holes beside it prints tighter than one in a group (six prints 2026-12-21: at drawn 1.1 the
+# grouped holes were good, the four that stand alone or nearly alone were closed).  Those are drawn wider.
+NEAR = 2.2                    # holes closer than this count as neighbors (the pattern's nearest spacings are 2.0 and 2.15)
+LONE_D = {0: 1.4, 1: 1.3}     # drawn size by number of neighbors; two or more get HOLE_D (cone mouth stays PIN_CONE_D)
 
 
 # Contacts that carry a net on rev A's J8 (the J8 table in gen_kicad_j8_adapter.py, read from the rev A
@@ -73,12 +78,21 @@ def wire_xy(used_only=False):
             yield x, -y
 
 
+def sized_holes(used_only=False):
+    """Each hole with its drawn size: wider where it has fewer than two neighbors within NEAR."""
+    pts = list(wire_xy(used_only))
+    for x, y in pts:
+        n = sum(1 for q in pts if q != (x, y) and math.hypot(q[0] - x, q[1] - y) < NEAR)
+        yield x, y, LONE_D.get(n, HOLE_D)
+
+
 def wire_hole(x, y, d=None, h=H, over=0.5, cone=None):
     """One guided hole as a solid to cut away: cone on top, straight bore, small chamfer at the bed."""
     d = d or HOLE_D
     cone = cone or CONE_D
     c = (cone - d) / 2
-    prof = [(0, -0.5), (d / 2 + FOOT + 0.5, -0.5), (d / 2, FOOT), (d / 2, h - c), (cone / 2, h), (cone / 2, h + over), (0, h + over)]
+    top = [(d / 2, h - c), (cone / 2, h)] if c > 0.01 else []       # no cone when the bore is as wide as its mouth
+    prof = [(0, -0.5), (d / 2 + FOOT + 0.5, -0.5), (d / 2, FOOT)] + top + [(max(cone, d) / 2, h + over), (0, h + over)]
     return cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((x, y, 0))
 
 
@@ -91,8 +105,8 @@ def build(holes=False, pins=False, used_only=False):
     if pins:
         for y0, y1 in PIN_WIN:
             s = s.cut(box(WX0, WX1, y0, y1, H - RECESS, H + 1))
-        for x, y in wire_xy(used_only):
-            s = s.cut(wire_hole(x, y, h=H - RECESS, over=0.1, cone=PIN_CONE_D))
+        for x, y, d in sized_holes(used_only):
+            s = s.cut(wire_hole(x, y, d, h=H - RECESS, over=0.1, cone=PIN_CONE_D))
     elif holes:
         for x, y in wire_xy():
             s = s.cut(wire_hole(x, y))
@@ -145,6 +159,10 @@ def fit_check():
     rows.append(("pin version: shoulder (1.17 mm) to the recess sides", PIN_WIN[0][1] - 2.9 - SHOULDER_D / 2))
     rows.append(("pin version: shoulder to the recess ends", min(0 - WX0, WX1 - 33) - SHOULDER_D / 2))
     rows.append(("pin version: recess depth less the shoulder (0.51 mm)", RECESS - SHOULDER_T))
+    lone = [(x, y, d) for x, y, d in sized_holes(True) if d != HOLE_D]
+    pts = list(wire_xy(True))
+    rows.append(("pin version, used holes: wall beside a widened hole, less 0.7 mm",
+                 min(math.hypot(q[0] - x, q[1] - y) - d / 2 - HOLE_D / 2 for x, y, d in lone for q in pts if q != (x, y)) - 0.7))
     rows.append(("pin version: short end out of the top of the adapter board", PIN_SHORT - BOARD_T))
     rows.append(("pin version: long end out of the bottom of the main board", PIN_LONG - (H - SHOULDER_T) - BOARD_T))
     ok = True
