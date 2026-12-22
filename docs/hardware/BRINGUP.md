@@ -1,6 +1,6 @@
 # Bring-up: build order and a test for each chip
 
-Date: 2026-12-17
+Date: 2026-12-22
 
 This is the order to put the chips in, with a quick test after each one.
 Every test needs only a multimeter with DC volts and a frequency counter
@@ -614,6 +614,9 @@ address, which holds still while PC, D, X and Y are missing (each mux
 input keeps whatever level it powered up at).  Turn off the power switch.
 Insert U7-U10 into their sockets.  Turn on the power switch.
 
+**Screen: no change from step 6** (one color or fine vertical stripes,
+whatever the color decoder's inputs power up at).
+
 Measure A15:A0 at the mux outputs, pins 20-23 (LO0, LO1, HI0, HI1) of
 each mux: U7 gives A0, A1, A8, A9; U8 A2, A3, A10, A11; U9 A4, A5, A12,
 A13; and U10 A6, A7, A14, A15.  The exact readings depend on
@@ -863,8 +866,12 @@ that writes the RAM.
 
 U11 now drives /RAM_OE low for the whole clock of each video read and high
 the rest of the time (the map is clear, so no CPU read is of RAM), and
-keeps /ROM_OE high.  The picture is the same as in step 11.  The
-/RAM_OE reading is for a screen with no blank lines; random mode bytes
+keeps /ROM_OE high.
+
+**Screen: no change from step 11** (random colored noise with black
+lines; the pattern itself is new at every power-on).
+
+The /RAM_OE reading is for a screen with no blank lines; random mode bytes
 may blank some lines, which lowers it a little.
 
 | Pin | Frequency | Duty | DC average |
@@ -923,9 +930,12 @@ them.
 
 Turn off the power switch.  Solder the JP1 header, put the shunt on
 JP1 (JP2 stays without one), then insert the State PLD U1 and the instruction register U17
-into their sockets.  Turn on the power switch.  The picture is the same
-as in step 12.  The instruction register holds 02h and the State PLD
-cycles:
+into their sockets.  Turn on the power switch.
+
+**Screen: no change from step 11** (random colored noise with black
+lines; the pattern itself is new at every power-on).
+
+The instruction register holds 02h and the State PLD cycles:
 
 | Pin | Frequency | DC average |
 |---|---|---|
@@ -971,6 +981,9 @@ Turn off the power switch.  Insert U3 into its socket.  Turn on the
 power switch.  PC low is a binary counter: every bit reads 1.75 to 2.85 V and each
 bit's frequency is half that of the bit below.
 
+**Screen: no change from step 11** (random colored noise with black
+lines; the pattern itself is new at every power-on).
+
 | Pin | Frequency | DC average |
 |---|---|---|
 | Q0 (pin 15) | 4 to 6.3 MHz | 1.75 to 2.85 V |
@@ -1006,6 +1019,9 @@ the same file as U3; verify and label it.
 Turn off the power switch.  Insert U4 into its socket.  Turn on the
 power switch.  PC high carries on from PC low: Q0 is half of PC low's Q7,
 and each bit is half the one below.
+
+**Screen: no change from step 11** (random colored noise with black
+lines; the pattern itself is new at every power-on).
 
 | Pin | Frequency | DC average |
 |---|---|---|
@@ -1046,6 +1062,9 @@ instruction register still reads 02h (step 13) and PC high still counts
 (step 15).  If they changed, U26 is driving the bus when it shouldn't:
 check its /OE1 (Branch /SRC_EN, pin 16) and /OE2 (instruction register
 PLD I1, pin 15).
+
+**Screen: no change from step 11** (random colored noise with black
+lines; the pattern itself is new at every power-on).
 
 Then check each chip sits in the right socket, the right way round, with
 its control pins connected.  Measure at the chips' own pins:
@@ -1119,7 +1138,7 @@ that lands anywhere in the page ends in the loop.
 The meter is needed for steps 17 to 19.  From step 20 the ROM can reach
 the screen memory, so the monitor shows where it is waiting: faintly at
 step 20, in plain text from step 21 on.  Before that the picture stays as
-it was in step 12, because every write to the RAM takes its address from
+it was in step 11, because every write to the RAM takes its address from
 the X and Y registers and they aren't in yet.
 
 ### Step 17: the cartridge with the bring-up ROM (J8)
@@ -1166,7 +1185,10 @@ off) and plug the cartridge into J8.  Turn on the power switch.
 
 The CPU runs a few instructions in page 0 that need none of the missing
 chips and then meets stage 1, which needs the accumulator and the ALU.
-They aren't in, so it stops there:
+They aren't in, so it stops there.
+
+**Screen: no change from step 11** (random colored noise with black
+lines; the pattern itself is new at every power-on).
 
 | Pin | Reading |
 |---|---|
@@ -1211,7 +1233,10 @@ cartridge and for U18 and U26 from step 16.  If it is anything else:
 Turn off the power switch.  Insert U19, U5 and U6 into their sockets.
 Turn on the power switch.  Stage 1 loads constants into the accumulator
 and checks them with the flags and every ALU function, passes, and the
-CPU stops in stage 2, which needs the AC source buffer:
+CPU stops in stage 2, which needs the AC source buffer.
+
+**Screen: no change from step 11** (random colored noise with black
+lines; the pattern itself is new at every power-on).
 
 | Pin | Reading |
 |---|---|
@@ -1249,7 +1274,10 @@ got lost inside the stage, so start with the first row.)
 Turn off the power switch.  Insert U27 into its socket.  Turn on the
 power switch.  Stage 2 clears and shifts the accumulator, which puts AC on
 the bus through U27, then branches to an address held in AC.  It passes,
-and the CPU stops in stage 3, which needs the Y register:
+and the CPU stops in stage 3, which needs the Y register.
+
+**Screen: no change from step 11** (random colored noise with black
+lines; the pattern itself is new at every power-on).
 
 | Pin | Reading |
 |---|---|
