@@ -87,7 +87,8 @@ Printed flat with the main-board face on the bed. No supports.
   hole and no pin. A hole with fewer than two holes beside it prints tighter than one in a
   group (six PLA prints on 2026-12-21: grouped holes good, the lone ones closed), so the
   script draws those wider: 1.4 mm with no hole within 2.2 mm (B12, B27, B31) and 1.3 mm
-  with one (A11, B16, B21). The widened sizes have not been printed yet.
+  with one (A11, B16, B21). Printed in PLA on 2026-12-22: every one of the
+  43 holes took its pin, and the pins dropped into the adapter and the main board.
 - Material: PETG is the suggestion, for the heat of soldering next to it (not tested).
 
 Print checks (results in the delivery folder): watertight, no overhangs, no islands, no narrow
