@@ -84,7 +84,10 @@ Printed flat with the main-board face on the bed. No supports.
   drawn 0.65 mm and a finished one has not been measured.
 - `j8_adapter_spacer_pins_used` is the pin version with holes only for the 43 contacts that
   carry a net on rev A's J8 (33 signals, 8 grounds, 2 for +5 V). The 21 spare contacts get no
-  hole and no pin.
+  hole and no pin. A hole with fewer than two holes beside it prints tighter than one in a
+  group (six PLA prints on 2026-12-21: grouped holes good, the lone ones closed), so the
+  script draws those wider: 1.4 mm with no hole within 2.2 mm (B12, B27, B31) and 1.3 mm
+  with one (A11, B16, B21). The widened sizes have not been printed yet.
 - Material: PETG is the suggestion, for the heat of soldering next to it (not tested).
 
 Print checks (results in the delivery folder): watertight, no overhangs, no islands, no narrow
