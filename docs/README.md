@@ -18,6 +18,7 @@ The design documents, grouped by subject.  Drawings sit next to the document tha
 ## [timing/](timing/)
 
 - [TIMING.md](timing/TIMING.md): every timing path at 25.175 MHz, from the datasheets and on the routed main board
+- [PREORDER_TESTS.md](timing/PREORDER_TESTS.md): which tests on the layout, PLD files and datasheets would have caught the rev A faults before the order, and what else they flag
 - [ALU_TIMING.md](timing/ALU_TIMING.md), [FETCH_TIMING.md](timing/FETCH_TIMING.md), [VIDEO_TIMING.md](timing/VIDEO_TIMING.md), [WE_TIMING.md](timing/WE_TIMING.md), [XY_TIMING.md](timing/XY_TIMING.md): individual paths
 
 ## [video/](video/) and [sound/](sound/)
